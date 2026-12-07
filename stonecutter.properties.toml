@@ -16,7 +16,7 @@ deps.jupiter = "6.1.3"
 deps.slf4j = "2.0.7"
 deps.log4j = "2.19.0"
 
-deps.slib = "4.1.0.5"
+deps.slib = "4.1.0"
 deps.jankson = "1.2.3"
 
 publish.modrinth_id = ""
@@ -36,7 +36,7 @@ mod.mc_releases = ["1.20.1"]
 deps.yacl = "3.6.6+1.20.1"
 
 [fabric."1.20.1"]
-mod.mc_compat = "~1.20.1"
+mod.mc_compat = "1.20.1"
 deps.fabric_api = "0.92.9+1.20.1"
 deps.modmenu = "7.2.2"
 deps.tierify = "curse.maven:tierify-974356:5803071"
@@ -64,11 +64,11 @@ runtime.emi = ["emi"]
 
 
 ["1.20.4"]
-mod.mc_releases = ["1.20.2", "1.20.3", "1.20.4"]
+mod.mc_releases = ["1.20.3", "1.20.4"]
 deps.yacl = "3.6.6+1.20.4"
 
 [fabric."1.20.4"]
-mod.mc_compat = ">=1.20.2 <=1.20.4"
+mod.mc_compat = ">=1.20.3 <=1.20.4"
 deps.fabric_api = "0.97.1+1.20.4"
 deps.modmenu = "9.2.0"
 deps.legendary_tooltips = "maven.modrinth:legendary-tooltips:y08hPXLb"
@@ -137,12 +137,26 @@ runtime.legendary_tooltips = ["legendary_tooltips", "iceberg", "prism"]
 runtime.emi = ["emi"]
 
 
+["1.21.3"]
+mod.mc_releases = ["1.21.2", "1.21.3"]
+deps.yacl = "3.8.1+1.21.3"
+
+[fabric."1.21.3"]
+mod.mc_compat = ">=1.21.2 <=1.21.3"
+deps.fabric_api = "0.114.1+1.21.3"
+deps.modmenu = "12.0.1"
+
+[neoforge."1.21.3"]
+mod.mc_compat = "[1.21.2, 1.21.3]"
+deps.neo_loader = "21.3.100"
+
+
 ["1.21.4"]
-mod.mc_releases = ["1.21.2", "1.21.3", "1.21.4"]
+mod.mc_releases = ["1.21.4"]
 deps.yacl = "3.8.1+1.21.4"
 
 [fabric."1.21.4"]
-mod.mc_compat = ">=1.21.2 <=1.21.4"
+mod.mc_compat = "1.21.4"
 deps.fabric_api = "0.115.0+1.21.4"
 deps.modmenu = "13.0.4"
 deps.legendary_tooltips = "maven.modrinth:legendary-tooltips:7xI8xla5"
@@ -152,7 +166,7 @@ deps.forge_config_api_port = "maven.modrinth:forge-config-api-port:SSKF75hc"
 runtime.legendary_tooltips = ["legendary_tooltips", "iceberg", "prism", "forge_config_api_port"]
 
 [neoforge."1.21.4"]
-mod.mc_compat = "[1.21.2, 1.21.4]"
+mod.mc_compat = "[1.21.4]"
 deps.neo_loader = "21.4.150"
 deps.legendary_tooltips = "maven.modrinth:legendary-tooltips:6KgbcZvj"
 deps.iceberg = "maven.modrinth:iceberg:LXZoNxtR"
