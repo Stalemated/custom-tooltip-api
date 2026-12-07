@@ -24,7 +24,7 @@ class IconAlignerTest {
     }
 
     private static Component lineWithIcon(ChatFormatting color) {
-        return Component.literal("Damage ✔").withStyle(color);
+        return Component.literal("Damage \u2714").withStyle(color);
     }
 
     private static TextColor colorOf(String word, Component line) {

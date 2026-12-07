@@ -7,7 +7,6 @@ import com.stalemated.customtooltips.config.CustomTooltipsConfigRegistry;
 import com.stalemated.customtooltips.core.ItemConditions;
 import com.stalemated.customtooltips.core.TooltipLook;
 import com.stalemated.customtooltips.core.TooltipRuntimeCache;
-import com.stalemated.customtooltips.core.position.LinePlacement;
 import com.stalemated.customtooltips.core.text.TextFormatter;
 import com.stalemated.lib.config.annotation.EnabledIf;
 import com.stalemated.lib.config.annotation.ItemDropdown;
@@ -132,20 +131,12 @@ public class TooltipEntry {
         return this.target + ":" + hash;
     }
 
-    public boolean hasCustomBorder() {
-        return TooltipLook.setsBorderColors(this) || this.borderOpacity != UNCHANGED_OPACITY;
-    }
-
     public boolean hasCustomBackground() {
         return TooltipLook.setsBackground(this) || this.backgroundOpacity != UNCHANGED_OPACITY;
     }
 
     public void invalidateCaches() {
         this.runtimeCache = null;
-    }
-
-    public void initCaches() {
-        runtimeCache();
     }
 
     public boolean matches(ItemStack stack) {
@@ -170,9 +161,5 @@ public class TooltipEntry {
 
     public List<Component> getTextComponents(ItemStack stack) {
         return TextFormatter.getOrGenerateComponents(this, stack);
-    }
-
-    public int getLineOffset(int size) {
-        return LinePlacement.lineOffset(this, size);
     }
 }

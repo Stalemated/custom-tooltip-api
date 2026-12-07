@@ -36,7 +36,6 @@ public class TooltipListWidget extends ObjectSelectionList<TooltipListWidget.Ent
         super(client, width, height, top, bottom, itemHeight);
         //?}
         this.screen = screen;
-        this.updateEntries();
     }
 
     public void updateEntries(String searchText) {
@@ -60,10 +59,6 @@ public class TooltipListWidget extends ObjectSelectionList<TooltipListWidget.Ent
                 this.addEntry(new TooltipListWidget.Entry(entry));
             }
         }
-    }
-
-    public void updateEntries() {
-        this.updateEntries("");
     }
 
     private boolean entryMatchesSearch(TooltipEntry entry, String lowerSearch) {
