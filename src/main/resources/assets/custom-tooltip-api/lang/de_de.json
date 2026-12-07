@@ -138,7 +138,7 @@
   "customtooltips.toast.pasted.title": "Eintrag aus der Zwischenablage eingefügt!",
   "customtooltips.toast.pasted.desc": "Der Eintrag %s wurde erfolgreich aus der Zwischenablage eingefügt",
   "customtooltips.toast.save_failed.title": "Tooltips konnten nicht gespeichert werden",
-  "customtooltips.toast.save_failed.desc": "Aktiv, wird beim folgenden Speichern geschrieben. Siehe latest.log",
+  "customtooltips.toast.save_failed.desc": "Die Liste bleibt wie vorher. Siehe latest.log",
 
   "customtooltips.resource_pack.title": "Custom Tooltip API: Hintergrundbilder und Schriftarten",
 

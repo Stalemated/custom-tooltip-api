@@ -11,12 +11,14 @@ public final class TooltipListChanges {
     private TooltipListChanges() {
     }
 
-    public static void save(Consumer<TooltipConfig> change) {
+    public static boolean save(Consumer<TooltipConfig> change) {
         try {
             CustomTooltipsConfigRegistry.CONFIG.modify(change);
+            return true;
         } catch (UncheckedIOException e) {
-            LOGGER.error("Kept a tooltip list change in memory: {}", e.getMessage());
+            LOGGER.error("Did not apply a tooltip list change because the config could not be saved: {}", e.getMessage());
             TooltipListToasts.showSaveFailedToast();
+            return false;
         }
     }
 }

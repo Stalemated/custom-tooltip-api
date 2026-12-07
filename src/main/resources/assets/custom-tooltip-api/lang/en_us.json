@@ -138,7 +138,7 @@
   "customtooltips.toast.pasted.title": "Entry pasted from clipboard!",
   "customtooltips.toast.pasted.desc": "Successfully pasted entry %s from clipboard",
   "customtooltips.toast.save_failed.title": "Could not save the tooltips",
-  "customtooltips.toast.save_failed.desc": "Applied for now, saved with the next change. See latest.log",
+  "customtooltips.toast.save_failed.desc": "The change was not applied. See latest.log",
 
   "customtooltips.resource_pack.title": "Custom Tooltip API: backgrounds and fonts",
 

@@ -84,7 +84,7 @@ final class TooltipListControls {
 
         buttons.add(iconButton(screen, 5, GuiIcon.PASTE.text(), Component.translatable("customtooltips.tooltip_list_screen.paste_button"), button ->
                 TooltipClipboard.paste().ifPresent(pasted -> {
-                    TooltipListChanges.save(config -> config.entries.add(pasted));
+                    if (!TooltipListChanges.save(config -> config.entries.add(pasted))) return;
                     screen.refreshList();
 
                     TooltipListToasts.showPastedToast(TargetName.of(pasted));
@@ -118,7 +118,7 @@ final class TooltipListControls {
         boolean initialValue = getter.get();
         return iconButton(screen, slot, icon.apply(initialValue), tooltip.apply(initialValue), button -> {
             boolean newValue = !getter.get();
-            TooltipListChanges.save(config -> setter.accept(config, newValue));
+            if (!TooltipListChanges.save(config -> setter.accept(config, newValue))) return;
             button.setMessage(icon.apply(newValue));
             button.setTooltip(Tooltip.create(tooltip.apply(newValue)));
         });

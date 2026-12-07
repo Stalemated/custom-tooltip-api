@@ -92,7 +92,7 @@ public class RowActionsWidget {
             newEntry.apiEntry = false;
             newEntry.apiId = null;
 
-            TooltipListChanges.save(config -> config.entries.add(newEntry));
+            if (!TooltipListChanges.save(config -> config.entries.add(newEntry))) return;
 
             TooltipListToasts.showDuplicatedToast(TargetName.of(entry));
             refreshList.run();
