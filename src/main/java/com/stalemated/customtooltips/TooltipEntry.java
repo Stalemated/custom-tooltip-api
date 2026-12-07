@@ -165,8 +165,6 @@ public class TooltipEntry {
     public TooltipEntry copy() {
         TooltipEntry clone = CustomTooltipsConfigRegistry.CONFIG.fromJson(CustomTooltipsConfigRegistry.CONFIG.toJson(this), TooltipEntry.class);
         clone.uuid = UUID.randomUUID();
-        clone.dynamicTextProvider = this.dynamicTextProvider;
-        clone.displayCondition = this.displayCondition;
         return clone;
     }
 

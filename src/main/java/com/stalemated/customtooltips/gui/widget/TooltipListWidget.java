@@ -132,7 +132,7 @@ public class TooltipListWidget extends ObjectSelectionList<TooltipListWidget.Ent
             String targetText = TargetName.of(this.tooltipEntry).getString();
             if (this.tooltipEntry.apiEntry) targetText += "  (" + this.tooltipEntry.getIdentifier() + ")";
 
-            rowActions.render(context, x, y, entryWidth, mouseX, mouseY, tickDelta, this.tooltipEntry.apiEntry);
+            rowActions.render(context, x, y, entryWidth, mouseX, mouseY, tickDelta);
 
             int textStartX = x;
             if (CustomTooltipsConfigRegistry.CONFIG.get().sort_mode == SortMode.MANUAL_ORDER && !TooltipListScreen.showsApiEntries() && !this.tooltipEntry.apiEntry) {

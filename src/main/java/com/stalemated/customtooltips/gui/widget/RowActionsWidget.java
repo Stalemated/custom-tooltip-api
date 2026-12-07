@@ -30,8 +30,7 @@ import net.minecraft.network.chat.Component;
 *///?}
 
 public class RowActionsWidget {
-    private final List<Button> buttons = new ArrayList<>();
-    private final List<Button> apiButtons = new ArrayList<>();
+    private final List<Button> visibleButtons;
 
     private final int BUTTON_STEP = 24;
 
@@ -40,6 +39,7 @@ public class RowActionsWidget {
         String identifier = entry.getIdentifier();
         boolean isDisabled = TooltipRegistry.isDisabled(entry);
 
+        List<Button> buttons = new ArrayList<>();
         buttons.add(Button.builder(GuiIcon.DELETE.text().withStyle(ChatFormatting.RED), button -> {
             //? if >=26.2 {
             /*Screen currentScreen = client.gui.screen();
@@ -78,7 +78,8 @@ public class RowActionsWidget {
                 .tooltip(Tooltip.create(Component.translatable("customtooltips.tooltip_list_widget.edit_button")))
                 .build()));
 
-        apiButtons.add(Button.builder(getCopyIcon(), btn -> {
+        List<Button> apiButtons = new ArrayList<>();
+        apiButtons.add(Button.builder(GuiIcon.COPY.text(), btn -> {
             TooltipClipboard.copy(entry);
 
             TooltipListToasts.showCopiedToast(TargetName.of(entry));
@@ -112,16 +113,15 @@ public class RowActionsWidget {
                 .build());
 
         buttons.addAll(apiButtons);
+        this.visibleButtons = entry.apiEntry ? apiButtons : buttons;
     }
 
     //? if >=26.1 {
-    /*public void render(GuiGraphicsExtractor context, int x, int y, int entryWidth, int mouseX, int mouseY, float tickDelta, boolean isApiEntry) {
+    /*public void render(GuiGraphicsExtractor context, int x, int y, int entryWidth, int mouseX, int mouseY, float tickDelta) {
     *///?} else {
-    public void render(GuiGraphics context, int x, int y, int entryWidth, int mouseX, int mouseY, float tickDelta, boolean isApiEntry) {
+    public void render(GuiGraphics context, int x, int y, int entryWidth, int mouseX, int mouseY, float tickDelta) {
     //?}
         int currentX = x + entryWidth;
-
-        List<Button> visibleButtons = isApiEntry ? apiButtons : buttons;
 
         for (Button button : visibleButtons) {
             currentX -= BUTTON_STEP;
@@ -138,14 +138,14 @@ public class RowActionsWidget {
 
     //? if >=1.21.9 {
     /*public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        for (Button btn : buttons) {
+        for (Button btn : visibleButtons) {
             if (btn.mouseClicked(event, doubleClick)) return true;
         }
         return false;
     }
     *///?} else {
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        for (Button btn : buttons) {
+        for (Button btn : visibleButtons) {
             if (btn.mouseClicked(mouseX, mouseY, button)) return true;
         }
         return false;
@@ -153,8 +153,7 @@ public class RowActionsWidget {
     //?}
 
     public int getWidth() {
-        int btnAmount = buttons.size();
-        return (buttons.size() * BUTTON_STEP) - btnAmount;
+        return visibleButtons.size() * (BUTTON_STEP - 1);
     }
 
     private Component getDisabledEntryIcon(boolean isDisabled) {
@@ -163,9 +162,5 @@ public class RowActionsWidget {
 
     private Tooltip getDisabledEntryTooltip(boolean isDisabled) {
         return Tooltip.create(Component.translatable(isDisabled ? "customtooltips.tooltip_list_widget.disabled_button" : "customtooltips.tooltip_list_widget.enabled_button"));
-    }
-
-    private Component getCopyIcon() {
-        return GuiIcon.COPY.text();
     }
 }
