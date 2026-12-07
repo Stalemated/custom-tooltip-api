@@ -15,6 +15,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class TooltipTextParserTest {
     //? if fabric {
@@ -49,6 +50,13 @@ class TooltipTextParserTest {
     @Test
     void aLineBreakSplitsTheLine() {
         assertEquals(List.of("first", "second", "third"), parse("first\nsecond", "third"));
+    }
+
+    @Test
+    void aPlaceholderKeyTheTextCannotNameIsRejected() {
+        IllegalArgumentException digits = assertThrows(IllegalArgumentException.class, () -> CustomTooltipApi.registerPlaceholder("mana2", stack -> ""));
+        assertEquals("placeholder key must be letters and underscores, got 'mana2'", digits.getMessage());
+        assertThrows(IllegalArgumentException.class, () -> CustomTooltipApi.registerPlaceholder("my-key", stack -> ""));
     }
 
     @Test

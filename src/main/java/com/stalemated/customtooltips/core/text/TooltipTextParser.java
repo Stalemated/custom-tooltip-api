@@ -15,7 +15,7 @@ public final class TooltipTextParser {
     private static final Pattern FORMATTING_CODE = Pattern.compile("(?i)&(&|[0-9a-fk-or])");
     private static final Pattern TRANSLATION = Pattern.compile("<translate:([^>]+)>");
     private static final Pattern KEYBIND = Pattern.compile("<key:([^>]+)>");
-    private static final Pattern PLACEHOLDER = Pattern.compile("%([a-zA-Z_]+)%");
+    private static final Pattern PLACEHOLDER = Pattern.compile("%(" + PlaceholderRegistry.KEY.pattern() + ")%");
     private static final List<Pattern> CHANGING_PARTS = List.of(TRANSLATION, KEYBIND, PLACEHOLDER);
 
     private TooltipTextParser() {
