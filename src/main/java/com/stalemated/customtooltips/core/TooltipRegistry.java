@@ -54,7 +54,7 @@ public final class TooltipRegistry {
         List<TooltipEntry> entries = new ArrayList<>(API_ENTRIES);
         entries.addAll(userEntries);
         entries.removeIf(Objects::isNull);
-        entries.forEach(TooltipEntry::initCaches);
+        entries.forEach(TooltipEntry::runtimeCache);
 
         disabledIds = Set.copyOf(LegacyApiIds.replaceIn(savedDisabledIds, API_ENTRIES));
         activeEntries = new ActiveEntries(entries, disabledIds);
