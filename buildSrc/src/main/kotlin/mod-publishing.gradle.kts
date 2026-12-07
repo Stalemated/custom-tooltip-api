@@ -15,7 +15,6 @@ val dryRunRequested = dryPublishRequested()
 
 val loaderNames = mapOf("fabric" to "Fabric", "forge" to "Forge", "neoforge" to "NeoForge")
 val loaderRequirements = mapOf("fabric" to listOf("fabric-api"))
-val curseforgeSides = mapOf("both" to (true to true), "client" to (true to false), "server" to (false to true))
 val modrinthEnvironments = enumEntries<ModrinthEnvironment>().associateBy { it.name.lowercase() }
 val dryRunProjectIds = mapOf("publish.modrinth_id" to "dry-run", "publish.curseforge_id" to "0")
 
@@ -57,10 +56,7 @@ publishMods {
     val loaderName = requireNotNull(loaderNames[loader]) {
         "loader must be one of ${loaderNames.keys.toList()}, got '$loader'"
     }
-    val modEnvironment = sc.properties.get<String>("mod.environment")
-    val (clientSide, serverSide) = requireNotNull(curseforgeSides[modEnvironment]) {
-        "mod.environment must be one of ${curseforgeSides.keys.toList()}, got '$modEnvironment'"
-    }
+    val sides = modSides(sc.properties.get<String>("mod.environment"))
     val modrinthEnvironmentName = sc.properties.get<String>("publish.modrinth_environment")
     val modrinthEnvironment = requireNotNull(modrinthEnvironments[modrinthEnvironmentName]) {
         "publish.modrinth_environment must be one of ${modrinthEnvironments.keys.toList()}, got '$modrinthEnvironmentName'"
@@ -103,8 +99,8 @@ publishMods {
         accessToken = providers.environmentVariable("cf_token")
         minecraftVersions.addAll(releasedVersions)
         javaVersions.add(javaVersion)
-        client = clientSide
-        server = serverSide
+        client = sides.onClient
+        server = sides.onServer
         changelogType = "markdown"
         requires(*requiredProjects.toTypedArray())
         optional(*optionalProjects.toTypedArray())

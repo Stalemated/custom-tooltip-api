@@ -14,33 +14,32 @@ ${description}
 ${icon_key} = "assets/custom-tooltip-api/icon.png"
 displayURL = "https://www.curseforge.com/minecraft/mc-mods/custom-tooltip-api"
 
-[[mixins]]
-config = "${id}.mixins.json"
+${mixins}
 
 [[dependencies.${id}]]
 modId = "neoforge"
 type = "required"
 versionRange = "${neoforge}"
 ordering = "NONE"
-side = "CLIENT"
+side = "${dependency_side}"
 
 [[dependencies.${id}]]
 modId = "minecraft"
 type = "required"
 versionRange = "${minecraft}"
 ordering = "NONE"
-side = "CLIENT"
+side = "${dependency_side}"
 
 [[dependencies.${id}]]
 modId = "s_lib"
 type = "required"
 versionRange = "[${slib},)"
 ordering = "AFTER"
-side = "CLIENT"
+side = "${dependency_side}"
 
 [[dependencies.${id}]]
 modId = "yet_another_config_lib_v3"
 type = "optional"
-versionRange = "[3.6.6,)"
+versionRange = "[${yacl_min},)"
 ordering = "AFTER"
-side = "CLIENT"
+side = "${dependency_side}"

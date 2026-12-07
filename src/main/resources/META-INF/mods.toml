@@ -2,7 +2,7 @@ modLoader = "javafml"
 loaderVersion = "[47,)"
 issueTrackerURL = "${sources}/issues"
 license = "MIT"
-clientSideOnly = true
+clientSideOnly = ${client_side_only}
 
 [[mods]]
 modId = "${id}"
@@ -15,33 +15,32 @@ ${description}
 logoFile = "assets/custom-tooltip-api/icon.png"
 displayURL = "https://www.curseforge.com/minecraft/mc-mods/custom-tooltip-api"
 
-[[mixins]]
-config = "${id}.mixins.json"
+${mixins}
 
 [[dependencies.${id}]]
 modId = "forge"
 mandatory = true
 versionRange = "[47,)"
 ordering = "NONE"
-side = "CLIENT"
+side = "${dependency_side}"
 
 [[dependencies.${id}]]
 modId = "minecraft"
 mandatory = true
 versionRange = "${minecraft}"
 ordering = "NONE"
-side = "CLIENT"
+side = "${dependency_side}"
 
 [[dependencies.${id}]]
 modId = "s_lib"
 mandatory = true
 versionRange = "[${slib},)"
 ordering = "AFTER"
-side = "CLIENT"
+side = "${dependency_side}"
 
 [[dependencies.${id}]]
 modId = "yet_another_config_lib_v3"
 mandatory = false
-versionRange = "[3.6.6,)"
+versionRange = "[${yacl_min},)"
 ordering = "AFTER"
-side = "CLIENT"
+side = "${dependency_side}"

@@ -67,7 +67,7 @@ if (providers.systemProperty("idea.sync.active").orNull == "true") {
 
 tasks {
     processResources {
-        exclude("fabric.mod.json", "META-INF/mods.toml", "pack.mcmeta", "*-fabric.mixins.json")
+        exclude("fabric.mod.json", "META-INF/mods.toml", "pack.mcmeta")
 
         if (sc.current.parsed < "1.20.5") {
             filesMatching("META-INF/neoforge.mods.toml") { path = "META-INF/mods.toml" }

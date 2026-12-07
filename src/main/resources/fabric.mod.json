@@ -20,10 +20,6 @@
             "com.stalemated.customtooltips.CustomTooltipsClient"
         ]
     },
-    "mixins": [
-        "${id}.mixins.json",
-        "${id}-fabric.mixins.json"
-    ],
     "depends": {
         "fabricloader": ">=${fabric_loader}",
         "minecraft": "${minecraft}",
@@ -34,5 +30,8 @@
     "suggests": {
         "modmenu": "*",
         "yet_another_config_lib_v3": "*"
+    },
+    "breaks": {
+        "yet_another_config_lib_v3": "<${yacl_min}"
     }
 }

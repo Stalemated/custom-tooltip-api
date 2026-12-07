@@ -40,7 +40,7 @@ fun loadAsProductionJars(coordinates: List<String>) {
 
     val productionJarsDir = layout.buildDirectory.dir("dev-mods")
     val syncProductionJars = tasks.register<Sync>("syncDevMods") {
-        description = "Syncs Test Mod jar files."
+        description = "Copies this node's dev mods to build/dev-mods, where runClient loads them as production jars"
         from(productionJars)
         into(productionJarsDir)
     }
@@ -64,4 +64,5 @@ val devModLoaders: Map<String, (List<String>) -> Unit> = mapOf(
 val loadDevMods = requireNotNull(devModLoaders[loader]) {
     "loader must be one of ${devModLoaders.keys.toList()}, got '$loader'"
 }
-loadDevMods(coordinatesByMod.values.flatten().distinct())
+val devModCoordinates = coordinatesByMod.values.flatten().distinct()
+if (devModCoordinates.isNotEmpty()) loadDevMods(devModCoordinates)
