@@ -23,7 +23,10 @@ class TooltipClipboardTest {
             "{\"font\": {}}",
             "{\"uuid\": \"not-a-uuid\"}",
             "{\"borderColors\": [\"not a color\"]}",
-            "{\"target\": {}}"
+            "{\"target\": {}}",
+            "{\"target\": \"minecraft:stick\", \"style\": null}",
+            "{\"target\": \"minecraft:stick\", \"style\": \"RAINBOWW\"}",
+            "{\"target\": \"minecraft:stick\", \"borderColors\": null}"
     })
     void textThatIsNotATooltipEntryIsRejected(String clipboard) {
         assertTrue(TooltipClipboard.read(clipboard, config).isEmpty());

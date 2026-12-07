@@ -49,4 +49,13 @@ class TooltipEntryBuilderImplTest {
 
         assertEquals("mutantskeletweaks:skull_multishot", builder.id("mutantskeletweaks:skull_multishot").build().apiId);
     }
+
+    @Test
+    void aMissingStyleIsRejectedWhenSet() {
+        TooltipEntryBuilderImpl builder = new TooltipEntryBuilderImpl("minecraft:stick");
+
+        NullPointerException style = assertThrows(NullPointerException.class, () -> builder.style(null));
+        assertEquals("style cannot be null", style.getMessage());
+        assertThrows(NullPointerException.class, () -> builder.backgroundTexture(null));
+    }
 }

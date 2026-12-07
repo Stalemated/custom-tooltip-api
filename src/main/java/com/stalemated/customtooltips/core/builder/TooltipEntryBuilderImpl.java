@@ -8,6 +8,7 @@ import com.stalemated.customtooltips.api.enums.TooltipStyle;
 import com.stalemated.lib.util.ResourceIds;
 import java.awt.Color;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import net.minecraft.network.chat.TextColor;
@@ -42,7 +43,7 @@ public class TooltipEntryBuilderImpl implements TooltipBuilder {
 
     @Override
     public TooltipBuilder style(TooltipStyle style) {
-        this.entry.style = style;
+        this.entry.style = Objects.requireNonNull(style, "style cannot be null");
         return this;
     }
 
@@ -84,13 +85,13 @@ public class TooltipEntryBuilderImpl implements TooltipBuilder {
 
     @Override
     public TooltipBuilder backgroundType(BackgroundType backgroundType) {
-        this.entry.backgroundType = backgroundType;
+        this.entry.backgroundType = Objects.requireNonNull(backgroundType, "background type cannot be null");
         return this;
     }
 
     @Override
     public TooltipBuilder backgroundTexture(String backgroundTexture) {
-        this.entry.backgroundTexture = backgroundTexture;
+        this.entry.backgroundTexture = Objects.requireNonNull(backgroundTexture, "background texture cannot be null");
         return this;
     }
 
@@ -114,7 +115,7 @@ public class TooltipEntryBuilderImpl implements TooltipBuilder {
 
     @Override
     public TooltipBuilder position(TooltipPosition position) {
-        this.entry.position = position;
+        this.entry.position = Objects.requireNonNull(position, "position cannot be null");
         return this;
     }
 
@@ -192,7 +193,7 @@ public class TooltipEntryBuilderImpl implements TooltipBuilder {
 
     @Override
     public TooltipBuilder font(ResourceLocation fontIdentifier) {
-        this.entry.font = fontIdentifier;
+        this.entry.font = Objects.requireNonNull(fontIdentifier, "font cannot be null");
         return this;
     }
 
