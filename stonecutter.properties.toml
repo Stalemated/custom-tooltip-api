@@ -20,8 +20,8 @@ deps.log4j = "2.19.0"
 deps.slib = "4.1.0"
 deps.jankson = "1.2.3"
 
-publish.modrinth_id = ""
-publish.curseforge_id = ""
+publish.modrinth_id = "RGKUGobH"
+publish.curseforge_id = "1508021"
 publish.type = "stable"
 publish.modrinth_environment = "client_only"
 publish.requires = ["s-lib"]
