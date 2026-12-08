@@ -2,7 +2,7 @@ mod.id = "customtooltips"
 mod.name = "Custom Tooltip API"
 mod.group = "com.stalemated.cta"
 mod.artifact = "custom_tooltip_api"
-mod.version = "5.3.0.1"
+mod.version = "6.0.0"
 mod.description = "A completely customizable, tag-based tooltip manager for developers and modpack makers."
 mod.author = "Stalemated"
 mod.sources = "https://github.com/Stalemated/custom-tooltip-api"
@@ -26,6 +26,7 @@ publish.type = "stable"
 publish.modrinth_environment = "client_only"
 publish.requires = ["s-lib"]
 publish.optional = ["yacl"]
+publish.nodes = ["1.20.1-fabric", "1.20.1-forge", "1.21.1-fabric", "1.21.1-neoforge"]
 
 dev.tierify = true
 dev.legendary_tooltips = true

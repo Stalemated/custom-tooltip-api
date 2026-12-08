@@ -1,5 +1,67 @@
 # Changelog
 
+## 6.0.0
+
+**CTA now needs S-Lib 4.1.0 or later.**
+
+### Breaking changes
+
+- Background and border opacity now go from 0 to 1 and scale the alpha of their colors or texture
+- Saved opacities are not converted, so custom ones load as 1 and need to be set again
+- Textures draw at full opacity by default, instead of 94%
+
+### Additions
+
+- Backgrounds and fonts from the config folder load without enabling a resource pack, and F3+T reloads them without restarting
+- Options that don't apply to the chosen style, position or background type are grayed out
+- API entries can show their own id in the tooltip list, and the search finds it
+
+### Changes
+
+- When several entries change the same item, the one further down the list wins for background and border, and your entries win over API ones
+- Entries that only add text no longer block the background of other entries
+- The "Creation Date" sort is now called "Manual order"
+- Lines added at the top of the tooltip and changes to the item name follow the list order
+- With Require Keybind, Hide Vanilla Tooltip only hides the vanilla lines while the key is held
+- On Forge, a custom background replaces the vanilla one instead of being drawn under it
+- Solid backgrounds use the top color for the whole background
+- `&&` writes a literal `&`
+- The old `Custom Tooltip API - Resources` resource pack is no longer used and can be deleted
+- Clearer option descriptions in English, Spanish, and German
+- YACL is marked as incompatible under 3.6.6 on 1.20.1 and under 3.8.0 on 1.21 and 1.21.1
+
+### Fixes
+
+#### Fixed crashes:
+- Pressing Edit or Add New without YACL, which are now grayed out
+- The tooltip list failing to save the config
+- Drawing pasted entries with a missing style or colors
+- Invalid background texture ids
+- Mods that build tooltips in the background, such as EMI's search
+
+#### Fixed:
+- Custom backgrounds making distant blocks look noisy
+- Changed or deleted background and font files not updating, and `.PNG` or `.TTF` files not loading
+- The thin lines around the background looking different on each loader and with Tierify
+- One-line tooltips on Forge having a background taller than their border
+- Icon alignment giving the same color to two lines with the same text
+- Placeholders from other mods showing the same value on every item
+- `<key:...>` showing the old key after rebinding it
+- API entries losing their disabled state when their mod changes the text
+- Untranslated text in the tooltip list, the delete dialog, and the toasts
+- Duplicated API entries keeping the dynamic text and conditions of the original until a restart
+- Rows of API entries in the list leaving space for buttons they don't have
+
+### API
+
+- `backgroundOpacity` and `borderOpacity` take a float from 0 to 1
+- `colors`, `borderColors` and `backgroundColors` throw on colors they can't read, and read 8-digit hex as `AARRGGBB`
+- `style`, `position`, `backgroundType`, `backgroundTexture` and `font` throw on `null`
+- `registerPlaceholder` only accepts keys made of letters and underscores
+- `TooltipBuilder.id("modid:name")` gives an entry its own id, and entries without one log a warning
+- `TooltipEntry.getLineOffset`, `hasCustomBorder` and `initCaches` were removed
+- The `custom_tooltip_api-common` artifact is gone: use the `-fabric`, `-forge` or `-neoforge` one
+
 ## 5.2.1+1.20.1
 
 ### Fix
@@ -168,12 +230,12 @@
 
 - The color input now supports hex codes, legacy formatting codes (e.g., `&c`), and Minecraft colors. This allows for the removal of 2 extra text boxes from the config screen.
 
-- The animation tickrate is now calculated using more intuitive values (100 is the default speed, closer to 1 is faster and vice versa)
+- The animation tickrate is now calculated using more intuitive values (100 is the default speed, closer to 1 is faster, and vice versa)
 
 ### Developer API
 - Completely rewrote tooltip creation. Developers can now use `TooltipEntry.builder("id").(...).register();`.
 
-- Added `.dynamicText(stack -> ...)` to the builder, allowing developers to inject real-time text that changes every frame (like energy, mana or any custom NBT).
+- Added `.dynamicText(stack -> ...)` to the builder, allowing developers to inject real-time text that changes every frame (like energy, mana, or any custom NBT).
 
 - Developers can now register their own variables using `CustomTooltipApi.registerPlaceholder("%mana%", stack -> ...);`.
 
@@ -197,7 +259,7 @@ This completely removes Cloth Config as dependency in favor of YACL (Yet Another
 - Added a small horizontal text scrolling feature for item ids/tags that are too long to be displayed in the config menu
 - Added a Double click to select all text in a textbox feature, can be toggled on/off in the config
 - Added a proper custom text list that can be reordered instead of the old one
-- Added 4 color pickers, 2 visual and 2 advanced: visual ones use a visual color picker, while advanced uses the old logic of either legacy codes, minecraft color names and hex codes, this overrides the visual picker
+- Added 4 color pickers, 2 visual and 2 advanced: visual ones use a visual color picker, while advanced uses the old logic of either legacy codes, minecraft color names, and hex codes, this overrides the visual picker
 - Changed default primary color from gray to `#FFFFFF` (white)
 - Loosened structure of color hex codes, now accepts prefixes (`0x`, `0X`, `x`, `X`, `#` and none)
 
@@ -242,7 +304,7 @@ Added a small tooltip to indicate the player to press shift when a tooltip is av
 
 ## 1.1.0
 
-**This update adds an API for developers, some QOL additions and an important bug fix.**
+**This update adds an API for developers, some QOL additions, and an important bug fix.**
 
 ### Additions:
 
