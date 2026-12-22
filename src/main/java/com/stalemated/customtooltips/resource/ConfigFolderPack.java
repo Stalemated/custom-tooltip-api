@@ -2,6 +2,8 @@ package com.stalemated.customtooltips.resource;
 
 import com.stalemated.customtooltips.CustomTooltips;
 import com.stalemated.customtooltips.config.CustomTooltipsConfigRegistry;
+import com.stalemated.customtooltips.core.frame.FrameDefinitionReader;
+import com.stalemated.customtooltips.core.frame.TooltipFrames;
 import com.stalemated.lib.client.resource.PackFiles;
 import com.stalemated.lib.client.resource.SLibResourcePacks;
 import com.stalemated.lib.helper.PlatformHelper;
@@ -35,14 +37,16 @@ public final class ConfigFolderPack {
     public static void register() {
         Path backgrounds = PathUtils.buildPath(CustomTooltipsConfigRegistry.CONFIG_FOLDER, "backgrounds");
         Path fonts = PathUtils.buildPath(CustomTooltipsConfigRegistry.CONFIG_FOLDER, "fonts");
+        Path frames = PathUtils.buildPath(CustomTooltipsConfigRegistry.CONFIG_FOLDER, "frames");
         createFolder(backgrounds);
         createFolder(fonts);
+        createFolder(frames);
         warnAboutOldPack();
         SLibResourcePacks.registerClientPack(ResourceIds.of(CustomTooltips.MOD_ID, "resources"),
-                Component.translatable("customtooltips.resource_pack.title"), files -> collect(files, backgrounds, fonts));
+                Component.translatable("customtooltips.resource_pack.title"), files -> collect(files, backgrounds, fonts, frames));
     }
 
-    static void collect(PackFiles files, Path backgrounds, Path fonts) throws IOException {
+    static void collect(PackFiles files, Path backgrounds, Path fonts, Path frames) throws IOException {
         for (Map.Entry<String, Path> background : byCleanName(backgrounds, ".png").entrySet()) {
             String path = BACKGROUNDS_FOLDER + "/" + background.getKey() + ".png";
             Path png = background.getValue();
@@ -54,6 +58,12 @@ public final class ConfigFolderPack {
             String name = font.getKey();
             files.file(packId(FONTS_FOLDER + "/" + name + ".ttf"), font.getValue());
             files.bytes(packId(FONTS_FOLDER + "/" + name + ".json"), fontDefinition(name));
+        }
+        for (Map.Entry<String, Path> texture : byCleanName(frames, ".png").entrySet()) {
+            files.file(packId(FrameDefinitionReader.TEXTURE_FOLDER + "/" + texture.getKey() + ".png"), texture.getValue());
+        }
+        for (Map.Entry<String, Path> definition : byCleanName(frames, ".json").entrySet()) {
+            files.file(packId(TooltipFrames.FOLDER + "/" + definition.getKey() + ".json"), definition.getValue());
         }
     }
 

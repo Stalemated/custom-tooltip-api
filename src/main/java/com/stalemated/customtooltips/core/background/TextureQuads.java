@@ -1,5 +1,8 @@
 package com.stalemated.customtooltips.core.background;
 
+import com.stalemated.customtooltips.core.frame.FramePiece;
+import com.stalemated.customtooltips.core.frame.FramePieceRegion;
+import com.stalemated.customtooltips.core.frame.TooltipFrame;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -54,6 +57,22 @@ public final class TextureQuads {
 
                 // Center
                 new TexturedQuad(x + scaledCorner, y + scaledCorner, width - scaledCorner * 2, height - scaledCorner * 2, minU + cornerU, minV + cornerV, maxU - cornerU, maxV - cornerV)
+        );
+    }
+
+    public static List<TexturedQuad> frame(TooltipFrame frame, int left, int top, int width, int height) {
+        return frame.pieces().entrySet().stream()
+                .map(piece -> framePiece(frame, piece.getKey(), piece.getValue(), left, top, width, height))
+                .toList();
+    }
+
+    private static TexturedQuad framePiece(TooltipFrame frame, FramePiece piece, FramePieceRegion region, int left, int top, int width, int height) {
+        float textureWidth = frame.textureWidth();
+        float textureHeight = frame.textureHeight();
+        return new TexturedQuad(
+                piece.left(left, width, region), piece.top(top, height, region), region.width(), region.height(),
+                region.u() / textureWidth, region.v() / textureHeight,
+                (region.u() + region.width()) / textureWidth, (region.v() + region.height()) / textureHeight
         );
     }
 

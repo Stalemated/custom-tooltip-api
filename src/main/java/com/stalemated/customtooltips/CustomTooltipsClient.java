@@ -4,6 +4,7 @@ import com.stalemated.customtooltips.config.CustomTooltipsConfigRegistry;
 import com.stalemated.customtooltips.core.IconAligner;
 import com.stalemated.customtooltips.core.TooltipProcessor;
 import com.stalemated.customtooltips.core.background.TooltipBackgroundAtlas;
+import com.stalemated.customtooltips.core.frame.TooltipFrames;
 import com.stalemated.customtooltips.gui.screen.TooltipListScreen;
 import com.stalemated.customtooltips.registry.KeybindRegistry;
 import com.stalemated.customtooltips.resource.AssetChoices;
@@ -187,6 +188,7 @@ implements ClientModInitializer
         IconAligner.clearCache();
         CustomTooltipsConfigRegistry.EXTERNAL_BACKGROUNDS.reload();
         AssetChoices.reload(manager);
+        TooltipFrames.reload(manager);
     }
 
     private static void onItemTooltip(ItemStack stack, List<Component> lines) {

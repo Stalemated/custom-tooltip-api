@@ -39,6 +39,7 @@ public record TooltipRuntimeCache(
         int backgroundColorEnd,
         ResourceLocation backgroundTexture,
         ResourceLocation backgroundSprite,
+        ResourceLocation frame,
         AtomicReference<List<Component>> staticText
 ) {
     private static final int DEFAULT_TICKRATE = 100;
@@ -69,6 +70,7 @@ public record TooltipRuntimeCache(
                 backgroundColorEnd,
                 backgroundTexture,
                 backgroundTexture != null ? atlasSpriteOf(entry.backgroundTexture) : null,
+                frameOf(entry),
                 new AtomicReference<>()
         );
     }
@@ -78,6 +80,14 @@ public record TooltipRuntimeCache(
         if (ResourceIds.isValid(entry.backgroundTexture)) return ResourceIds.parse(entry.backgroundTexture);
 
         LOGGER.warn("Tooltip background texture '{}' is invalid, the entry fills its background with its color instead", entry.backgroundTexture);
+        return null;
+    }
+
+    private static ResourceLocation frameOf(TooltipEntry entry) {
+        if (entry.frame == null || entry.frame.isEmpty()) return null;
+        if (ResourceIds.isValid(entry.frame)) return ResourceIds.parse(entry.frame);
+
+        LOGGER.warn("Tooltip frame '{}' is invalid, the entry draws no frame", entry.frame);
         return null;
     }
 

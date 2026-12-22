@@ -68,6 +68,19 @@ class ConfigFolderPackTest {
     }
 
     @Test
+    void aFrameIsServedWithItsTexture() throws IOException {
+        Path definition = create("frames/Relic.json");
+        Path texture = create("frames/Relic.png");
+
+        collect();
+
+        assertEquals(Map.of(
+                ResourceIds.of("custom_tooltip_api", "custom_tooltip_api/frames/relic.json"), definition,
+                ResourceIds.of("custom_tooltip_api", "textures/gui/tooltip_frames/relic.png"), texture
+        ), served.files);
+    }
+
+    @Test
     void aMissingFolderIsSkipped() throws IOException {
         Path ttf = create("fonts/pixel.ttf");
 
@@ -77,7 +90,7 @@ class ConfigFolderPackTest {
     }
 
     private void collect() throws IOException {
-        ConfigFolderPack.collect(served, config.resolve("backgrounds"), config.resolve("fonts"));
+        ConfigFolderPack.collect(served, config.resolve("backgrounds"), config.resolve("fonts"), config.resolve("frames"));
     }
 
     private Path create(String relativePath) throws IOException {

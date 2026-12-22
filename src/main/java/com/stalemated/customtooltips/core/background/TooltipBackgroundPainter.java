@@ -34,7 +34,7 @@ public final class TooltipBackgroundPainter {
     *///?} else {
     public static boolean paint(GuiGraphics graphics, TooltipLook look, int x, int y, int width, int height, TooltipPalette base) {
     //?}
-        if (look.isVanilla()) return false;
+        if (look.keepsVanillaBackground()) return false;
 
         TooltipPalette palette = TooltipColors.palette(look, base);
         int left = x - PADDING;

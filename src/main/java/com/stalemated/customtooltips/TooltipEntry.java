@@ -62,6 +62,8 @@ public class TooltipEntry {
     @EnabledIf(value = "backgroundType", equals = {"TEXTURE", "REPEATING_TEXTURE"})
     public int backgroundScale = 100;
 
+    public String frame = "";
+
     @Title("position_animation")
     public TooltipPosition position = TooltipPosition.BOTTOM;
 

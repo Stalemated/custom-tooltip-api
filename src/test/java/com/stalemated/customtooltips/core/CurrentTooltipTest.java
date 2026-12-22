@@ -14,7 +14,7 @@ class CurrentTooltipTest {
 
     @Test
     void aTooltipDrawnLaterKeepsTheLookItWasSetWith() {
-        TooltipLook halfOpacity = new TooltipLook(null, 0.5f, null, UNCHANGED_OPACITY);
+        TooltipLook halfOpacity = new TooltipLook(null, 0.5f, null, UNCHANGED_OPACITY, null);
         AtomicReference<TooltipLook> lookWhileDrawing = new AtomicReference<>();
         AtomicReference<Runnable> later = new AtomicReference<>();
 

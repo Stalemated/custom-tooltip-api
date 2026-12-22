@@ -1,0 +1,53 @@
+package com.stalemated.customtooltips.core.background;
+
+import com.stalemated.customtooltips.core.TooltipLook;
+import com.stalemated.customtooltips.core.frame.TooltipFrame;
+import com.stalemated.customtooltips.core.frame.TooltipFrames;
+//? if >=26.1 {
+/*import net.minecraft.client.gui.GuiGraphicsExtractor;
+*///?} else {
+import net.minecraft.client.gui.GuiGraphics;
+//?}
+
+public final class TooltipFramePainter {
+    private static final int OUTLINE = 4;
+    private static final float OPAQUE = 1.0f;
+
+    private TooltipFramePainter() {
+    }
+
+    //? if <1.21.6 {
+    public static void paintAtDepth(GuiGraphics graphics, TooltipLook look, int x, int y, int width, int height, int z) {
+        TooltipFrame frame = frameOf(look);
+        if (frame == null) return;
+
+        graphics.pose().pushPose();
+        graphics.pose().translate(0, 0, z);
+        draw(graphics, frame, x, y, width, height);
+        graphics.pose().popPose();
+    }
+    //?}
+
+    //? if >=26.1 {
+    /*public static void paint(GuiGraphicsExtractor graphics, TooltipLook look, int x, int y, int width, int height) {
+    *///?} else {
+    public static void paint(GuiGraphics graphics, TooltipLook look, int x, int y, int width, int height) {
+    //?}
+        TooltipFrame frame = frameOf(look);
+        if (frame != null) draw(graphics, frame, x, y, width, height);
+    }
+
+    private static TooltipFrame frameOf(TooltipLook look) {
+        return look.frame() != null ? TooltipFrames.find(look.frame()) : null;
+    }
+
+    //? if >=26.1 {
+    /*private static void draw(GuiGraphicsExtractor graphics, TooltipFrame frame, int x, int y, int width, int height) {
+    *///?} else {
+    private static void draw(GuiGraphics graphics, TooltipFrame frame, int x, int y, int width, int height) {
+    //?}
+        int outlineWidth = width + OUTLINE * 2;
+        int outlineHeight = height + OUTLINE * 2;
+        BackgroundTextureDrawer.draw(graphics, frame.texture(), OPAQUE, TextureQuads.frame(frame, x - OUTLINE, y - OUTLINE, outlineWidth, outlineHeight));
+    }
+}
