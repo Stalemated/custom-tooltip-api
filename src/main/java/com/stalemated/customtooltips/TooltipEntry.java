@@ -111,6 +111,8 @@ public class TooltipEntry {
     public transient boolean apiEntry = false;
     public transient String apiId = null;
     public transient Function<ItemStack, List<String>> dynamicTextProvider = null;
+    public transient Function<ItemStack, List<Color>> dynamicBorderColors = null;
+    public transient Function<ItemStack, ResourceLocation> dynamicFrame = null;
     public transient Predicate<ItemStack> displayCondition = stack -> true;
 
     public TooltipEntry() {}

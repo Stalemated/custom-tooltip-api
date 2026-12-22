@@ -7,6 +7,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 
 import static com.stalemated.customtooltips.core.TooltipColors.UNCHANGED_OPACITY;
 import static com.stalemated.lib.util.color.VanillaTooltipColors.BACKGROUND_GRADIENT;
@@ -17,7 +18,7 @@ public record TooltipLook(TooltipEntry background, float backgroundOpacity, Bord
 
     private static final Set<BackgroundType> TEXTURED = EnumSet.of(BackgroundType.TEXTURE, BackgroundType.SIMPLE_TEXTURE, BackgroundType.REPEATING_TEXTURE);
 
-    public static TooltipLook of(List<TooltipEntry> shown) {
+    public static TooltipLook of(List<TooltipEntry> shown, ItemStack stack) {
         TooltipEntry background = null;
         float backgroundOpacity = UNCHANGED_OPACITY;
         BorderColors border = null;
@@ -28,12 +29,24 @@ public record TooltipLook(TooltipEntry background, float backgroundOpacity, Bord
         for (TooltipEntry entry : shown) {
             if (setsBackground(entry)) background = entry;
             if (entry.backgroundOpacity != UNCHANGED_OPACITY) backgroundOpacity = entry.backgroundOpacity;
-            if (setsBorderColors(entry)) border = new BorderColors(entry.runtimeCache().borderColorStart(), entry.runtimeCache().borderColorEnd());
+            BorderColors entryBorder = borderOf(entry, stack);
+            if (entryBorder != null) border = entryBorder;
             if (entry.borderOpacity != UNCHANGED_OPACITY) borderOpacity = entry.borderOpacity;
-            if (entry.runtimeCache().frame() != null) frame = entry.runtimeCache().frame();
+            ResourceLocation entryFrame = frameOf(entry, stack);
+            if (entryFrame != null) frame = entryFrame;
             if (entry.itemModel != null && entry.itemModel != ItemModelDisplay.DEFAULT) itemModel = entry.itemModel;
         }
         return new TooltipLook(background, backgroundOpacity, border, borderOpacity, frame, itemModel);
+    }
+
+    private static BorderColors borderOf(TooltipEntry entry, ItemStack stack) {
+        if (entry.dynamicBorderColors != null) return BorderColors.of(entry.dynamicBorderColors.apply(stack));
+        if (!setsBorderColors(entry)) return null;
+        return new BorderColors(entry.runtimeCache().borderColorStart(), entry.runtimeCache().borderColorEnd());
+    }
+
+    private static ResourceLocation frameOf(TooltipEntry entry, ItemStack stack) {
+        return entry.dynamicFrame != null ? entry.dynamicFrame.apply(stack) : entry.runtimeCache().frame();
     }
 
     public static boolean setsBackground(TooltipEntry entry) {

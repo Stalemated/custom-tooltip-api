@@ -35,9 +35,9 @@ public final class TooltipPreview {
         /*ItemStack stack = ItemStack.EMPTY;
         *///?}
         //? if >=1.21.6 {
-        /*CurrentTooltip.render(TooltipLook.of(List.of(entry)), stack, () -> SharedTooltipState.withCustomDimensions(() -> context.setComponentTooltipForNextFrame(Minecraft.getInstance().font, lines, mouseX, mouseY)));
+        /*CurrentTooltip.render(TooltipLook.of(List.of(entry), stack), stack, () -> SharedTooltipState.withCustomDimensions(() -> context.setComponentTooltipForNextFrame(Minecraft.getInstance().font, lines, mouseX, mouseY)));
         *///?} else {
-        CurrentTooltip.render(TooltipLook.of(List.of(entry)), stack, () -> SharedTooltipState.withCustomDimensions(() -> context.renderComponentTooltip(Minecraft.getInstance().font, lines, mouseX, mouseY)));
+        CurrentTooltip.render(TooltipLook.of(List.of(entry), stack), stack, () -> SharedTooltipState.withCustomDimensions(() -> context.renderComponentTooltip(Minecraft.getInstance().font, lines, mouseX, mouseY)));
         //?}
     }
 }

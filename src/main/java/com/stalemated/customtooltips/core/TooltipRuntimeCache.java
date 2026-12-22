@@ -95,7 +95,7 @@ public record TooltipRuntimeCache(
         return ResourceIds.parse(backgroundTexture.replace(".png", "").replace("textures/", ""));
     }
 
-    private static int colorAt(List<Color> colors, int index, int fallback) {
+    static int colorAt(List<Color> colors, int index, int fallback) {
         return colors != null && colors.size() > index && colors.get(index) != null ? colors.get(index).getRGB() : fallback;
     }
 }

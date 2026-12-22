@@ -221,6 +221,10 @@ public interface TooltipBuilder {
 
     TooltipBuilder frame(String frameId);
 
+    TooltipBuilder dynamicFrame(Function<ItemStack, ResourceLocation> provider);
+
+    TooltipBuilder dynamicBorderColors(Function<ItemStack, List<Color>> provider);
+
     TooltipBuilder itemModel(boolean itemModel);
 
     /**

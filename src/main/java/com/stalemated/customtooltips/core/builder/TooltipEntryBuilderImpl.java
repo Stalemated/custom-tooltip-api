@@ -116,6 +116,18 @@ public class TooltipEntryBuilderImpl implements TooltipBuilder {
     }
 
     @Override
+    public TooltipBuilder dynamicFrame(Function<ItemStack, ResourceLocation> provider) {
+        this.entry.dynamicFrame = provider;
+        return this;
+    }
+
+    @Override
+    public TooltipBuilder dynamicBorderColors(Function<ItemStack, List<Color>> provider) {
+        this.entry.dynamicBorderColors = provider;
+        return this;
+    }
+
+    @Override
     public TooltipBuilder itemModel(boolean itemModel) {
         this.entry.itemModel = itemModel ? ItemModelDisplay.SHOW : ItemModelDisplay.HIDE;
         return this;
