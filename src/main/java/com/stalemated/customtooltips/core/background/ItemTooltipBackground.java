@@ -16,13 +16,22 @@ public final class ItemTooltipBackground {
     }
 
     public static boolean paintAtDepth(GuiGraphics graphics, int x, int y, int width, int height, int z, TooltipPalette base) {
+        TooltipConfig config = CustomTooltipsConfigRegistry.CONFIG.get();
         TooltipLook look = CurrentTooltip.look();
-        if (CurrentTooltip.isItem()) {
-            TooltipConfig config = CustomTooltipsConfigRegistry.CONFIG.get();
-            if (config.tooltip_shadow) TooltipShadow.paintAtDepth(graphics, x, y, width, height, z);
-            if (config.rarity_border) look = look.withDefaultBorder(RarityBorder.of(CurrentTooltip.stack()));
-        }
+        if (CurrentTooltip.isItem() && config.rarity_border) look = look.withDefaultBorder(RarityBorder.of(CurrentTooltip.stack()));
+        return paint(graphics, look, x, y, width, height, z, base, config);
+    }
 
+    public static boolean paintWithTierColors(GuiGraphics graphics, int x, int y, int width, int height, int z, TooltipPalette tierColors) {
+        return paintWithTierColors(graphics, x, y, width, height, z, tierColors, CustomTooltipsConfigRegistry.CONFIG.get());
+    }
+
+    static boolean paintWithTierColors(GuiGraphics graphics, int x, int y, int width, int height, int z, TooltipPalette tierColors, TooltipConfig config) {
+        return paint(graphics, CurrentTooltip.look(), x, y, width, height, z, tierColors, config);
+    }
+
+    private static boolean paint(GuiGraphics graphics, TooltipLook look, int x, int y, int width, int height, int z, TooltipPalette base, TooltipConfig config) {
+        if (CurrentTooltip.isItem() && config.tooltip_shadow) TooltipShadow.paintAtDepth(graphics, x, y, width, height, z);
         CurrentTooltip.recordBackground(x, width, TooltipColors.palette(look, base));
         return TooltipBackgroundPainter.paintAtDepth(graphics, look, x, y, width, height, z, base);
     }
