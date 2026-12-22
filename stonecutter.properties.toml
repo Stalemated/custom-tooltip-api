@@ -17,7 +17,7 @@ deps.jupiter = "6.1.3"
 deps.slf4j = "2.0.7"
 deps.log4j = "2.19.0"
 
-deps.slib = "4.1.0"
+deps.slib = "4.1.1.2"
 deps.jankson = "1.2.3"
 
 publish.modrinth_id = "RGKUGobH"
@@ -29,7 +29,7 @@ publish.optional = ["yacl"]
 publish.nodes = ["1.20.1-fabric", "1.20.1-forge", "1.21.1-fabric", "1.21.1-neoforge"]
 
 dev.tierify = true
-dev.legendary_tooltips = true
+dev.legendary_tooltips = false
 dev.emi = true
 
 

@@ -10,7 +10,7 @@ You don't need to write code: everything can be set up in game or in the config 
 
 *   **Icon Alignment:** Align tooltip icons from external resource packs to the start of the line so the position stays consistent!
 
-*   **Advanced Targeting:** Target specific item IDs (`minecraft:diamond_sword`), tag groups (`#c:swords`), entire mod namespaces (`minecraft:*`), Regex patterns (`regex:.*_sword`), or every item at once (`*`). Start a target with `!` to match every other item (`!#c:swords`).
+*   **Advanced Targeting:** Target specific item IDs (`minecraft:diamond_sword`), tag groups (`#c:swords`), entire mod namespaces (`minecraft:*`), Regex patterns (`regex:.*_sword`), rarities (`rarity:epic`, the rarity the tooltip shows, which goes up when the item is enchanted), or every item at once (`*`). Start a target with `!` to match every other item (`!#c:swords`).
 
 *   **Dynamic Placeholders:** Embed real-time item data into your text using variables like `%durability%`, `%max_durability%`, `%weapon_damage%`, or `%enchantments%`. You can also embed keybind hints using the format `<key:key.jump>` -> `[Space]`.
 
