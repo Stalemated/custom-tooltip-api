@@ -28,6 +28,12 @@ public class TooltipConfig {
     @RangeInt(min = 0, max = 360)
     public int item_model_rotation_speed = 45;
 
+    @Comment("Draws a shadow to the right of item tooltips and below them.")
+    public boolean tooltip_shadow = false;
+
+    @Comment("Gives the tooltip's border the color of the item's rarity, unless an entry sets the border. Common items keep the border they have.")
+    public boolean rarity_border = false;
+
     @Comment("Enables double click to select text in textboxes throughout the entire game.")
     public boolean enable_double_click_selection = true;
 

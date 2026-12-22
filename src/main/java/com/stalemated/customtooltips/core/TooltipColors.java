@@ -33,12 +33,12 @@ public final class TooltipColors {
     }
 
     public static int borderStart(TooltipLook look, int baseColor) {
-        int color = look.border() != null ? look.border().runtimeCache().borderColorStart() : baseColor;
+        int color = look.border() != null ? look.border().top() : baseColor;
         return scaleAlpha(color, look.borderOpacity());
     }
 
     public static int borderEnd(TooltipLook look, int baseColor) {
-        int color = look.border() != null ? look.border().runtimeCache().borderColorEnd() : baseColor;
+        int color = look.border() != null ? look.border().bottom() : baseColor;
         return scaleAlpha(color, look.borderOpacity());
     }
 }

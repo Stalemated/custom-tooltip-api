@@ -12,7 +12,7 @@ import static com.stalemated.customtooltips.core.TooltipColors.UNCHANGED_OPACITY
 import static com.stalemated.lib.util.color.VanillaTooltipColors.BACKGROUND_GRADIENT;
 import static com.stalemated.lib.util.color.VanillaTooltipColors.BORDER;
 
-public record TooltipLook(TooltipEntry background, float backgroundOpacity, TooltipEntry border, float borderOpacity, ResourceLocation frame, ItemModelDisplay itemModel) {
+public record TooltipLook(TooltipEntry background, float backgroundOpacity, BorderColors border, float borderOpacity, ResourceLocation frame, ItemModelDisplay itemModel) {
     public static final TooltipLook VANILLA = new TooltipLook(null, UNCHANGED_OPACITY, null, UNCHANGED_OPACITY, null, ItemModelDisplay.DEFAULT);
 
     private static final Set<BackgroundType> TEXTURED = EnumSet.of(BackgroundType.TEXTURE, BackgroundType.SIMPLE_TEXTURE, BackgroundType.REPEATING_TEXTURE);
@@ -20,7 +20,7 @@ public record TooltipLook(TooltipEntry background, float backgroundOpacity, Tool
     public static TooltipLook of(List<TooltipEntry> shown) {
         TooltipEntry background = null;
         float backgroundOpacity = UNCHANGED_OPACITY;
-        TooltipEntry border = null;
+        BorderColors border = null;
         float borderOpacity = UNCHANGED_OPACITY;
         ResourceLocation frame = null;
         ItemModelDisplay itemModel = ItemModelDisplay.DEFAULT;
@@ -28,7 +28,7 @@ public record TooltipLook(TooltipEntry background, float backgroundOpacity, Tool
         for (TooltipEntry entry : shown) {
             if (setsBackground(entry)) background = entry;
             if (entry.backgroundOpacity != UNCHANGED_OPACITY) backgroundOpacity = entry.backgroundOpacity;
-            if (setsBorderColors(entry)) border = entry;
+            if (setsBorderColors(entry)) border = new BorderColors(entry.runtimeCache().borderColorStart(), entry.runtimeCache().borderColorEnd());
             if (entry.borderOpacity != UNCHANGED_OPACITY) borderOpacity = entry.borderOpacity;
             if (entry.runtimeCache().frame() != null) frame = entry.runtimeCache().frame();
             if (entry.itemModel != null && entry.itemModel != ItemModelDisplay.DEFAULT) itemModel = entry.itemModel;
@@ -52,6 +52,11 @@ public record TooltipLook(TooltipEntry background, float backgroundOpacity, Tool
 
         TooltipRuntimeCache cache = entry.runtimeCache();
         return !List.of(cache.borderColorStart(), cache.borderColorEnd()).equals(BORDER);
+    }
+
+    public TooltipLook withDefaultBorder(BorderColors defaultBorder) {
+        if (this.border != null || defaultBorder == null) return this;
+        return new TooltipLook(this.background, this.backgroundOpacity, defaultBorder, this.borderOpacity, this.frame, this.itemModel);
     }
 
     public boolean keepsVanillaBackground() {

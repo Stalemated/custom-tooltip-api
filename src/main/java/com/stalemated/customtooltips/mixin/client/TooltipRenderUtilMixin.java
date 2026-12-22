@@ -2,7 +2,11 @@ package com.stalemated.customtooltips.mixin.client;
 
 import com.stalemated.customtooltips.core.CurrentTooltip;
 import com.stalemated.customtooltips.core.TooltipPalette;
-import com.stalemated.customtooltips.core.background.TooltipBackgroundPainter;
+//? if <1.21.2 {
+import com.stalemated.customtooltips.core.background.ItemTooltipBackground;
+//?} else {
+/*import com.stalemated.customtooltips.core.background.TooltipBackgroundPainter;
+*///?}
 import com.stalemated.customtooltips.core.background.TooltipFramePainter;
 //? if >=26.1 {
 /*import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -50,8 +54,7 @@ public abstract class TooltipRenderUtilMixin {
     *///?} elif fabric {
     @WrapMethod(method = "renderTooltipBackground(Lnet/minecraft/client/gui/GuiGraphics;IIIII)V")
     private static void customtooltips$paintBackground(GuiGraphics graphics, int x, int y, int width, int height, int z, Operation<Void> original) {
-        CurrentTooltip.recordBackground(x, width, TooltipPalette.VANILLA);
-        boolean painted = TooltipBackgroundPainter.paintAtDepth(graphics, CurrentTooltip.look(), x, y, width, height, z, TooltipPalette.VANILLA);
+        boolean painted = ItemTooltipBackground.paintAtDepth(graphics, x, y, width, height, z, TooltipPalette.VANILLA);
         if (!painted) original.call(graphics, x, y, width, height, z);
         TooltipFramePainter.paintAtDepth(graphics, CurrentTooltip.look(), x, y, width, height, z);
     }
@@ -62,8 +65,7 @@ public abstract class TooltipRenderUtilMixin {
     private static void customtooltips$paintBackground(GuiGraphics graphics, int x, int y, int width, int height, int z,
                                                        int backgroundTop, int backgroundBottom, int borderTop, int borderBottom, CallbackInfo ci) {
         TooltipPalette eventColors = new TooltipPalette(backgroundTop, backgroundBottom, borderTop, borderBottom);
-        CurrentTooltip.recordBackground(x, width, eventColors);
-        if (!TooltipBackgroundPainter.paintAtDepth(graphics, CurrentTooltip.look(), x, y, width, height, z, eventColors)) return;
+        if (!ItemTooltipBackground.paintAtDepth(graphics, x, y, width, height, z, eventColors)) return;
         TooltipFramePainter.paintAtDepth(graphics, CurrentTooltip.look(), x, y, width, height, z);
         ci.cancel();
     }

@@ -28,8 +28,8 @@ public final class CurrentTooltip {
         return separator;
     }
 
-    public static void recordBackground(int x, int width, TooltipPalette base) {
-        separator = TitleSeparator.across(x, width, TooltipColors.palette(look(), base));
+    public static void recordBackground(int x, int width, TooltipPalette palette) {
+        separator = TitleSeparator.across(x, width, palette);
     }
 
     public static void renderItem(ItemStack stack, Runnable render) {
