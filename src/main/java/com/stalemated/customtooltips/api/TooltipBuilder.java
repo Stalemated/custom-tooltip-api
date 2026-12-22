@@ -219,6 +219,8 @@ public interface TooltipBuilder {
      */
     TooltipBuilder backgroundScale(int backgroundScale);
 
+    TooltipBuilder frame(String frameId);
+
     /**
      * Sets the tooltip's border opacity, a multiplier on the alpha of the border colors, or of the vanilla ones if the entry keeps them.
      * <p>

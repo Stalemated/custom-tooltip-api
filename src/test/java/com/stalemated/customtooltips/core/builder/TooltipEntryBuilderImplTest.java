@@ -58,4 +58,14 @@ class TooltipEntryBuilderImplTest {
         assertEquals("style cannot be null", style.getMessage());
         assertThrows(NullPointerException.class, () -> builder.backgroundTexture(null));
     }
+
+    @Test
+    void aFrameIdWithoutNamespaceIsRejectedWithItsValue() {
+        TooltipEntryBuilderImpl builder = new TooltipEntryBuilderImpl("minecraft:stick");
+
+        IllegalArgumentException noNamespace = assertThrows(IllegalArgumentException.class, () -> builder.frame("relic"));
+
+        assertEquals("frame id must be namespace:path, got 'relic'", noNamespace.getMessage());
+        assertEquals("mymod:relic", builder.frame("mymod:relic").build().frame);
+    }
 }

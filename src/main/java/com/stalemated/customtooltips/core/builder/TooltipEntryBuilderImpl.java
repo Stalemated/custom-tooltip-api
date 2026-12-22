@@ -108,6 +108,13 @@ public class TooltipEntryBuilderImpl implements TooltipBuilder {
     }
 
     @Override
+    public TooltipBuilder frame(String frameId) {
+        if (frameId == null || frameId.indexOf(':') < 1 || !ResourceIds.isValid(frameId)) throw new IllegalArgumentException("frame id must be namespace:path, got '" + frameId + "'");
+        this.entry.frame = frameId;
+        return this;
+    }
+
+    @Override
     public TooltipBuilder borderOpacity(float borderOpacity) {
         this.entry.borderOpacity = requireOpacity("border opacity", borderOpacity);
         return this;

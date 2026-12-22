@@ -1,6 +1,7 @@
 package com.stalemated.customtooltips.core;
 
 import com.stalemated.customtooltips.TooltipEntry;
+import com.stalemated.lib.util.ResourceIds;
 import org.junit.jupiter.api.Test;
 
 import java.awt.Color;
@@ -10,6 +11,7 @@ import static com.stalemated.customtooltips.core.TooltipColors.UNCHANGED_OPACITY
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class TooltipLookTest {
 
@@ -46,6 +48,23 @@ class TooltipLookTest {
         assertSame(rarityBorder, look.border());
         assertEquals(UNCHANGED_OPACITY, look.borderOpacity());
         assertNull(TooltipLook.of(List.of(halfOpacity)).background());
+    }
+
+    @Test
+    void theLastFrameWinsAndAFrameAloneKeepsTheVanillaBackground() {
+        TooltipEntry rare = frame("custom_tooltip_api:rare");
+        TooltipEntry molten = frame("prominent:molten");
+
+        TooltipLook look = TooltipLook.of(List.of(rare, new TooltipEntry(), molten));
+
+        assertEquals(ResourceIds.parse("prominent:molten"), look.frame());
+        assertTrue(look.keepsVanillaBackground());
+    }
+
+    private static TooltipEntry frame(String frameId) {
+        TooltipEntry entry = new TooltipEntry();
+        entry.frame = frameId;
+        return entry;
     }
 
     private static TooltipEntry background(int argb) {
