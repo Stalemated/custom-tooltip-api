@@ -1,7 +1,6 @@
 package com.stalemated.customtooltips.gui.screen;
 
 import com.stalemated.customtooltips.config.CustomTooltipsConfigRegistry;
-import com.stalemated.customtooltips.config.TooltipConfig;
 import com.stalemated.customtooltips.gui.EditButtons;
 import com.stalemated.customtooltips.gui.GuiIcon;
 import com.stalemated.customtooltips.gui.TargetName;
@@ -10,15 +9,13 @@ import com.stalemated.customtooltips.gui.TooltipListChanges;
 import com.stalemated.customtooltips.gui.TooltipListToasts;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.BiConsumer;
-import java.util.function.Function;
-import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 final class TooltipListControls {
@@ -26,7 +23,7 @@ final class TooltipListControls {
     private static final int BUTTON_SIZE = 20;
     private static final int SPACING = 4;
     private static final int START_Y = 24;
-    private static final int ACTION_BAR_BUTTON_AMOUNT = 5;
+    private static final int ACTION_BAR_BUTTON_AMOUNT = 4;
 
     private TooltipListControls() {
     }
@@ -46,25 +43,10 @@ final class TooltipListControls {
     static List<Button> createActionButtons(TooltipListScreen screen) {
         List<Button> buttons = new ArrayList<>();
 
-        buttons.add(createToggleButton(
-            screen, 4,
-            () -> CustomTooltipsConfigRegistry.CONFIG.get().align_attribute_icons,
-            (config, newVal) -> config.align_attribute_icons = newVal,
-            (isOn) -> GuiIcon.ALIGN_ICONS.text().withStyle(isOn ? ChatFormatting.GREEN : ChatFormatting.RED),
-            (isOn) -> Component.translatable("customtooltips.tooltip_list_screen.align_icons")
-                    .append("\n")
-                    .append(getOnOffText(isOn))
-        ));
-
-        buttons.add(createToggleButton(
-            screen, 3,
-            () -> CustomTooltipsConfigRegistry.CONFIG.get().enable_double_click_selection,
-            (config, newVal) -> config.enable_double_click_selection = newVal,
-            (isOn) -> GuiIcon.DOUBLE_CLICK.text().withStyle(isOn ? ChatFormatting.GREEN : ChatFormatting.RED),
-            (isOn) -> Component.translatable("customtooltips.tooltip_list_screen.double_click_selection")
-                    .append("\n")
-                    .append(getOnOffText(isOn))
-        ));
+        buttons.add(EditButtons.requireYacl(
+                iconButton(screen, 3, GuiIcon.OPTIONS.text(), Component.translatable("customtooltips.tooltip_list_screen.options"),
+                        button -> openScreen(OptionsScreen.create(screen))),
+                "customtooltips.tooltip_list_screen.options_yacl_missing"));
 
         buttons.add(iconButton(screen, 2, getSortIcon(), getSortTooltip(), button -> {
             TooltipListChanges.save(config -> config.sort_mode = config.sort_mode.next());
@@ -82,7 +64,7 @@ final class TooltipListControls {
             screen.refreshList();
         }));
 
-        buttons.add(iconButton(screen, 5, GuiIcon.PASTE.text(), Component.translatable("customtooltips.tooltip_list_screen.paste_button"), button ->
+        buttons.add(iconButton(screen, 4, GuiIcon.PASTE.text(), Component.translatable("customtooltips.tooltip_list_screen.paste_button"), button ->
                 TooltipClipboard.paste().ifPresent(pasted -> {
                     if (!TooltipListChanges.save(config -> config.entries.add(pasted))) return;
                     screen.refreshList();
@@ -99,11 +81,7 @@ final class TooltipListControls {
         int btnY = screen.height - 28;
 
         buttons.add(EditButtons.requireYacl(Button.builder(Component.translatable("customtooltips.tooltip_list_screen.add_new_tooltip"),
-                        //? if >=26.2 {
-                        /*button -> Minecraft.getInstance().gui.setScreen(TooltipEditScreen.add(screen)))
-                        *///?} else {
-                        button -> Minecraft.getInstance().setScreen(TooltipEditScreen.add(screen)))
-                        //?}
+                        button -> openScreen(TooltipEditScreen.add(screen)))
                 .bounds(screen.width / 2 - 155, btnY, btnWidth, BUTTON_SIZE)
                 .build()));
 
@@ -114,14 +92,12 @@ final class TooltipListControls {
         return buttons;
     }
 
-    private static Button createToggleButton(TooltipListScreen screen, int slot, Supplier<Boolean> getter, BiConsumer<TooltipConfig, Boolean> setter, Function<Boolean, Component> icon, Function<Boolean, Component> tooltip) {
-        boolean initialValue = getter.get();
-        return iconButton(screen, slot, icon.apply(initialValue), tooltip.apply(initialValue), button -> {
-            boolean newValue = !getter.get();
-            if (!TooltipListChanges.save(config -> setter.accept(config, newValue))) return;
-            button.setMessage(icon.apply(newValue));
-            button.setTooltip(Tooltip.create(tooltip.apply(newValue)));
-        });
+    private static void openScreen(Screen screen) {
+        //? if >=26.2 {
+        /*Minecraft.getInstance().gui.setScreen(screen);
+        *///?} else {
+        Minecraft.getInstance().setScreen(screen);
+        //?}
     }
 
     private static Button iconButton(TooltipListScreen screen, int slot, Component icon, Component tooltip, Button.OnPress onPress) {
@@ -137,10 +113,6 @@ final class TooltipListControls {
 
     private static int getButtonsWidth() {
         return ACTION_BAR_BUTTON_AMOUNT * BUTTON_SIZE + ACTION_BAR_BUTTON_AMOUNT * SPACING;
-    }
-
-    private static Component getOnOffText(boolean isOn) {
-        return Component.translatable(isOn ? "options.on" : "options.off").withStyle(isOn ? ChatFormatting.GREEN : ChatFormatting.RED);
     }
 
     private static Component getSortIcon() {

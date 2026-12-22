@@ -22,7 +22,8 @@ public enum GuiIcon {
     ENABLED("\uDAC1\uDF30"),
     CODE("\uDAC1\uDF31"),
     COPY("\uDAC1\uDF32"),
-    PASTE("\uDAC1\uDF33");
+    PASTE("\uDAC1\uDF33"),
+    OPTIONS("\uDAC1\uDF34");
 
     //? if >=1.21.9 {
     /*private static final FontDescription FONT = new FontDescription.Resource(ResourceIds.of(CustomTooltips.ASSETS_NAMESPACE, "icons"));

@@ -10,10 +10,14 @@ public final class EditButtons {
     }
 
     public static Button requireYacl(Button button) {
+        return requireYacl(button, "customtooltips.tooltip_list_screen.yacl_missing");
+    }
+
+    public static Button requireYacl(Button button, String missingYaclKey) {
         if (SLibYacl.isAvailable()) return button;
 
         button.active = false;
-        button.setTooltip(Tooltip.create(Component.translatable("customtooltips.tooltip_list_screen.yacl_missing")));
+        button.setTooltip(Tooltip.create(Component.translatable(missingYaclKey)));
         return button;
     }
 }

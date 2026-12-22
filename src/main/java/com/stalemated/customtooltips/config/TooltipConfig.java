@@ -4,6 +4,7 @@ import com.stalemated.customtooltips.TooltipEntry;
 import com.stalemated.customtooltips.core.header.ItemModelMode;
 import com.stalemated.customtooltips.core.sorting.SortMode;
 import com.stalemated.lib.config.annotation.Comment;
+import com.stalemated.lib.config.annotation.ItemDropdown;
 import com.stalemated.lib.config.annotation.Nest;
 import com.stalemated.lib.config.annotation.RangeInt;
 
@@ -22,6 +23,7 @@ public class TooltipConfig {
     public ItemModelMode item_model = ItemModelMode.OFF;
 
     @Comment("Items (minecraft:clock) and tags (#minecraft:boats) that show the box whatever 'item_model' says. With ! in front (!minecraft:bow) they hide it. If several match an item, the last one decides. The 'item_model' of an entry goes over this list.")
+    @ItemDropdown
     public List<String> item_model_targets = new ArrayList<>();
 
     @Comment("Degrees per second that the item in the box turns. 0 keeps it still.")
