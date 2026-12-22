@@ -26,6 +26,21 @@ class CurrentTooltipTest {
     }
 
     @Test
+    void onlyATooltipSetWhileAnItemIsShownBelongsToAnItem() {
+        AtomicBoolean itemWhileDrawing = new AtomicBoolean();
+        AtomicReference<Runnable> itemTooltip = new AtomicReference<>();
+        Runnable recordItem = () -> itemWhileDrawing.set(CurrentTooltip.isItem());
+
+        CurrentTooltip.render(TooltipLook.VANILLA, () -> itemTooltip.set(CurrentTooltip.drawLater(recordItem)));
+        Runnable buttonTooltip = CurrentTooltip.drawLater(recordItem);
+
+        itemTooltip.get().run();
+        assertTrue(itemWhileDrawing.get());
+        buttonTooltip.run();
+        assertFalse(itemWhileDrawing.get());
+    }
+
+    @Test
     void aTooltipDrawnLaterKeepsTheCustomSizeRequest() {
         AtomicBoolean customSizeWhileDrawing = new AtomicBoolean();
         AtomicReference<Runnable> later = new AtomicReference<>();

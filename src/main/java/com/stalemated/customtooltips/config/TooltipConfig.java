@@ -13,6 +13,9 @@ public class TooltipConfig {
     @Comment("Aligns icons from resource packs at the start of the line so they stay aligned.")
     public boolean align_attribute_icons = false;
 
+    @Comment("Draws a line under the item's name, in the color of the tooltip's border.")
+    public boolean title_separator = false;
+
     @Comment("Enables double click to select text in textboxes throughout the entire game.")
     public boolean enable_double_click_selection = true;
 

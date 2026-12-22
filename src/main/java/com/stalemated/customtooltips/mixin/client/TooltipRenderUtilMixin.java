@@ -50,6 +50,7 @@ public abstract class TooltipRenderUtilMixin {
     *///?} elif fabric {
     @WrapMethod(method = "renderTooltipBackground(Lnet/minecraft/client/gui/GuiGraphics;IIIII)V")
     private static void customtooltips$paintBackground(GuiGraphics graphics, int x, int y, int width, int height, int z, Operation<Void> original) {
+        CurrentTooltip.recordBackground(x, width, TooltipPalette.VANILLA);
         boolean painted = TooltipBackgroundPainter.paintAtDepth(graphics, CurrentTooltip.look(), x, y, width, height, z, TooltipPalette.VANILLA);
         if (!painted) original.call(graphics, x, y, width, height, z);
         TooltipFramePainter.paintAtDepth(graphics, CurrentTooltip.look(), x, y, width, height, z);
@@ -61,6 +62,7 @@ public abstract class TooltipRenderUtilMixin {
     private static void customtooltips$paintBackground(GuiGraphics graphics, int x, int y, int width, int height, int z,
                                                        int backgroundTop, int backgroundBottom, int borderTop, int borderBottom, CallbackInfo ci) {
         TooltipPalette eventColors = new TooltipPalette(backgroundTop, backgroundBottom, borderTop, borderBottom);
+        CurrentTooltip.recordBackground(x, width, eventColors);
         if (!TooltipBackgroundPainter.paintAtDepth(graphics, CurrentTooltip.look(), x, y, width, height, z, eventColors)) return;
         TooltipFramePainter.paintAtDepth(graphics, CurrentTooltip.look(), x, y, width, height, z);
         ci.cancel();

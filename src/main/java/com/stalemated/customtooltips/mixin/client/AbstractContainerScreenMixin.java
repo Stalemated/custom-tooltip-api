@@ -3,7 +3,6 @@ package com.stalemated.customtooltips.mixin.client;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.stalemated.customtooltips.core.CurrentTooltip;
-import com.stalemated.customtooltips.core.TooltipLook;
 //? if >=26.1 {
 /*import net.minecraft.client.gui.GuiGraphicsExtractor;
 *///?} else {
@@ -27,7 +26,10 @@ public abstract class AbstractContainerScreenMixin {
     @WrapMethod(method = "renderTooltip")
     private void customtooltips$renderWithEntry(GuiGraphics context, int x, int y, Operation<Void> original) {
     //?}
-        TooltipLook look = this.hoveredSlot != null && this.hoveredSlot.hasItem() ? CurrentTooltip.lookFor(this.hoveredSlot.getItem()) : TooltipLook.VANILLA;
-        CurrentTooltip.render(look, () -> original.call(context, x, y));
+        if (this.hoveredSlot == null || !this.hoveredSlot.hasItem()) {
+            original.call(context, x, y);
+            return;
+        }
+        CurrentTooltip.render(CurrentTooltip.lookFor(this.hoveredSlot.getItem()), () -> original.call(context, x, y));
     }
 }
