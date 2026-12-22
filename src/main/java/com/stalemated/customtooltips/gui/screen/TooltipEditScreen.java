@@ -42,7 +42,7 @@ public class TooltipEditScreen {
     }
 
     private static Screen create(Screen parent, ConfigManager<TooltipEntry> entryManager) {
-        return builder(parent, entryManager, AssetChoices.fonts(), AssetChoices.backgrounds()).generateScreen();
+        return builder(parent, entryManager, AssetChoices.fonts(), AssetChoices.backgrounds(), AssetChoices.frames()).generateScreen();
     }
 
     //? if >=26.1 {
@@ -58,7 +58,7 @@ public class TooltipEditScreen {
         TooltipPreview.render(preview, new ArrayList<>(preview.getTextComponents(ItemStack.EMPTY)), context, mouseX, mouseY);
     }
 
-    static YaclScreenBuilder builder(Screen parent, ConfigManager<TooltipEntry> entryManager, List<String> fonts, List<String> backgrounds) {
+    static YaclScreenBuilder builder(Screen parent, ConfigManager<TooltipEntry> entryManager, List<String> fonts, List<String> backgrounds, List<String> frames) {
         TooltipEntry preview = entryManager.cloneConfig(entryManager.get());
         TextColor white = TextColor.fromLegacyFormat(ChatFormatting.WHITE);
         Color vanillaBackground = new Color(VanillaTooltipColors.BACKGROUND, true);
@@ -107,6 +107,13 @@ public class TooltipEditScreen {
                                 .listElement("borderColors", 0, "borderTopColor", new Color(VanillaTooltipColors.BORDER_TOP, true))
                                 .listElement("borderColors", 1, "borderBottomColor", new Color(VanillaTooltipColors.BORDER_BOTTOM, true))
                         )
+                        .group("frame", grp -> grp.dropdown("frame", frames, TooltipEditScreen::frameName))
                 );
+    }
+
+    private static Component frameName(String frameId) {
+        if (frameId.equals(AssetChoices.NO_FRAME)) return Component.translatable("customtooltips.option.frame.value.none");
+        if (frameId.startsWith(AssetChoices.CONFIG_FRAME_PREFIX)) return Component.literal(frameId.substring(AssetChoices.CONFIG_FRAME_PREFIX.length()));
+        return Component.literal(frameId);
     }
 }

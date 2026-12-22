@@ -3,9 +3,11 @@ package com.stalemated.customtooltips.resource;
 import com.stalemated.customtooltips.CustomTooltips;
 import com.stalemated.customtooltips.config.CustomTooltipsConfigRegistry;
 import com.stalemated.customtooltips.config.ExternalBackgroundsConfig;
+import com.stalemated.customtooltips.core.frame.TooltipFrames;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Stream;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 
@@ -13,6 +15,8 @@ import static com.stalemated.customtooltips.CustomTooltips.LOGGER;
 
 public final class AssetChoices {
     public static final String BACKGROUND_PREFIX = CustomTooltips.PACK_NAMESPACE + ":" + ConfigFolderPack.BACKGROUNDS_FOLDER + "/";
+    public static final String CONFIG_FRAME_PREFIX = CustomTooltips.PACK_NAMESPACE + ":";
+    public static final String NO_FRAME = "";
     private static final String DEFAULT_FONT = "minecraft:default";
 
     private static volatile List<String> backgrounds = List.of();
@@ -27,6 +31,10 @@ public final class AssetChoices {
 
     public static List<String> fonts() {
         return fonts;
+    }
+
+    public static List<String> frames() {
+        return Stream.concat(Stream.of(NO_FRAME), TooltipFrames.ids().stream().map(ResourceLocation::toString)).toList();
     }
 
     public static void reload(ResourceManager resources) {
