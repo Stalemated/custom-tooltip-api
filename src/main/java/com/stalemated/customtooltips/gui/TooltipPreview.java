@@ -13,6 +13,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 //?}
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 
 public final class TooltipPreview {
 
@@ -28,10 +29,15 @@ public final class TooltipPreview {
             lines.add(0, Component.nullToEmpty(entry.target));
         }
 
+        //? if <1.21.2 {
+        ItemStack stack = PreviewItem.of(entry);
+        //?} else {
+        /*ItemStack stack = ItemStack.EMPTY;
+        *///?}
         //? if >=1.21.6 {
-        /*CurrentTooltip.render(TooltipLook.of(List.of(entry)), () -> SharedTooltipState.withCustomDimensions(() -> context.setComponentTooltipForNextFrame(Minecraft.getInstance().font, lines, mouseX, mouseY)));
+        /*CurrentTooltip.render(TooltipLook.of(List.of(entry)), stack, () -> SharedTooltipState.withCustomDimensions(() -> context.setComponentTooltipForNextFrame(Minecraft.getInstance().font, lines, mouseX, mouseY)));
         *///?} else {
-        CurrentTooltip.render(TooltipLook.of(List.of(entry)), () -> SharedTooltipState.withCustomDimensions(() -> context.renderComponentTooltip(Minecraft.getInstance().font, lines, mouseX, mouseY)));
+        CurrentTooltip.render(TooltipLook.of(List.of(entry)), stack, () -> SharedTooltipState.withCustomDimensions(() -> context.renderComponentTooltip(Minecraft.getInstance().font, lines, mouseX, mouseY)));
         //?}
     }
 }

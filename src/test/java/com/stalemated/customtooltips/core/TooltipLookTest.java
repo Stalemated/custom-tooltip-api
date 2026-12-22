@@ -1,6 +1,7 @@
 package com.stalemated.customtooltips.core;
 
 import com.stalemated.customtooltips.TooltipEntry;
+import com.stalemated.customtooltips.api.enums.ItemModelDisplay;
 import com.stalemated.lib.util.ResourceIds;
 import org.junit.jupiter.api.Test;
 
@@ -59,6 +60,17 @@ class TooltipLookTest {
 
         assertEquals(ResourceIds.parse("prominent:molten"), look.frame());
         assertTrue(look.keepsVanillaBackground());
+    }
+
+    @Test
+    void theLastEntryThatShowsOrHidesTheModelWins() {
+        TooltipEntry shows = new TooltipEntry();
+        shows.itemModel = ItemModelDisplay.SHOW;
+        TooltipEntry hides = new TooltipEntry();
+        hides.itemModel = ItemModelDisplay.HIDE;
+
+        assertEquals(ItemModelDisplay.HIDE, TooltipLook.of(List.of(shows, hides, new TooltipEntry())).itemModel());
+        assertEquals(ItemModelDisplay.DEFAULT, TooltipLook.of(List.of(new TooltipEntry())).itemModel());
     }
 
     private static TooltipEntry frame(String frameId) {

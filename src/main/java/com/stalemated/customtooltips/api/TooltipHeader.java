@@ -8,4 +8,6 @@ public interface TooltipHeader extends ClientTooltipComponent {
     List<ClientTooltipComponent> title();
 
     TooltipHeader withTitle(List<ClientTooltipComponent> title);
+
+    int modelWidth();
 }

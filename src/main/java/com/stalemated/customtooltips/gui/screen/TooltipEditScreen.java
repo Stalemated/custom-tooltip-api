@@ -108,6 +108,9 @@ public class TooltipEditScreen {
                                 .listElement("borderColors", 1, "borderBottomColor", new Color(VanillaTooltipColors.BORDER_BOTTOM, true))
                         )
                         .group("frame", grp -> grp.dropdown("frame", frames, TooltipEditScreen::frameName))
+                        //? if <1.21.2 {
+                        .group("item_model", grp -> grp.include("itemModel"))
+                        //?}
                 );
     }
 

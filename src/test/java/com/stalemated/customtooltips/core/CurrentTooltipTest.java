@@ -1,8 +1,10 @@
 package com.stalemated.customtooltips.core;
 
+import com.stalemated.customtooltips.api.enums.ItemModelDisplay;
 import com.stalemated.lib.util.state.SharedTooltipState;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
+import net.minecraft.world.item.ItemStack;
 import org.junit.jupiter.api.Test;
 
 import static com.stalemated.customtooltips.core.TooltipColors.UNCHANGED_OPACITY;
@@ -11,14 +13,15 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CurrentTooltipTest {
+    private static final ItemStack NO_STACK = null;
 
     @Test
     void aTooltipDrawnLaterKeepsTheLookItWasSetWith() {
-        TooltipLook halfOpacity = new TooltipLook(null, 0.5f, null, UNCHANGED_OPACITY, null);
+        TooltipLook halfOpacity = new TooltipLook(null, 0.5f, null, UNCHANGED_OPACITY, null, ItemModelDisplay.DEFAULT);
         AtomicReference<TooltipLook> lookWhileDrawing = new AtomicReference<>();
         AtomicReference<Runnable> later = new AtomicReference<>();
 
-        CurrentTooltip.render(halfOpacity, () -> later.set(CurrentTooltip.drawLater(() -> lookWhileDrawing.set(CurrentTooltip.look()))));
+        CurrentTooltip.render(halfOpacity, NO_STACK, () -> later.set(CurrentTooltip.drawLater(() -> lookWhileDrawing.set(CurrentTooltip.look()))));
         later.get().run();
 
         assertSame(halfOpacity, lookWhileDrawing.get());
@@ -31,7 +34,7 @@ class CurrentTooltipTest {
         AtomicReference<Runnable> itemTooltip = new AtomicReference<>();
         Runnable recordItem = () -> itemWhileDrawing.set(CurrentTooltip.isItem());
 
-        CurrentTooltip.render(TooltipLook.VANILLA, () -> itemTooltip.set(CurrentTooltip.drawLater(recordItem)));
+        CurrentTooltip.render(TooltipLook.VANILLA, NO_STACK, () -> itemTooltip.set(CurrentTooltip.drawLater(recordItem)));
         Runnable buttonTooltip = CurrentTooltip.drawLater(recordItem);
 
         itemTooltip.get().run();

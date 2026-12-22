@@ -1,6 +1,7 @@
 package com.stalemated.customtooltips;
 
 import com.stalemated.customtooltips.api.enums.BackgroundType;
+import com.stalemated.customtooltips.api.enums.ItemModelDisplay;
 import com.stalemated.customtooltips.api.enums.TooltipPosition;
 import com.stalemated.customtooltips.api.enums.TooltipStyle;
 import com.stalemated.customtooltips.config.CustomTooltipsConfigRegistry;
@@ -64,6 +65,9 @@ public class TooltipEntry {
 
     @Title("frame")
     public String frame = "";
+
+    @Title("item_model")
+    public ItemModelDisplay itemModel = ItemModelDisplay.DEFAULT;
 
     @Title("position_animation")
     public TooltipPosition position = TooltipPosition.BOTTOM;

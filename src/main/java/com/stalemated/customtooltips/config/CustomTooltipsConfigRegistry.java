@@ -3,6 +3,9 @@ package com.stalemated.customtooltips.config;
 import com.google.gson.FieldNamingPolicy;
 import com.google.gson.GsonBuilder;
 import com.stalemated.customtooltips.core.TooltipRegistry;
+//? if <1.21.2 {
+import com.stalemated.customtooltips.core.header.TooltipHeaders;
+//?}
 import com.stalemated.lib.config.LocalConfigManager;
 import com.stalemated.lib.config.SLibConfig;
 import com.stalemated.lib.util.io.PathUtils;
@@ -17,6 +20,10 @@ public final class CustomTooltipsConfigRegistry {
             .gsonCustomizer(CustomTooltipsConfigRegistry::useSnakeCaseKeys)
             .onLoad(TooltipRegistry::reload)
             .onChange(TooltipRegistry::reload)
+            //? if <1.21.2 {
+            .onLoad(TooltipHeaders::reload)
+            .onChange(TooltipHeaders::reload)
+            //?}
             .onLoadFailed(failure -> loadFailed = true)
             .build();
 

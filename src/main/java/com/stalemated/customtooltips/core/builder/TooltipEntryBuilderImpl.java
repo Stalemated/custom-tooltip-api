@@ -3,6 +3,7 @@ package com.stalemated.customtooltips.core.builder;
 import com.stalemated.customtooltips.TooltipEntry;
 import com.stalemated.customtooltips.api.*;
 import com.stalemated.customtooltips.api.enums.BackgroundType;
+import com.stalemated.customtooltips.api.enums.ItemModelDisplay;
 import com.stalemated.customtooltips.api.enums.TooltipPosition;
 import com.stalemated.customtooltips.api.enums.TooltipStyle;
 import com.stalemated.lib.util.ResourceIds;
@@ -111,6 +112,12 @@ public class TooltipEntryBuilderImpl implements TooltipBuilder {
     public TooltipBuilder frame(String frameId) {
         if (frameId == null || frameId.indexOf(':') < 1 || !ResourceIds.isValid(frameId)) throw new IllegalArgumentException("frame id must be namespace:path, got '" + frameId + "'");
         this.entry.frame = frameId;
+        return this;
+    }
+
+    @Override
+    public TooltipBuilder itemModel(boolean itemModel) {
+        this.entry.itemModel = itemModel ? ItemModelDisplay.SHOW : ItemModelDisplay.HIDE;
         return this;
     }
 

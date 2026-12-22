@@ -1,9 +1,11 @@
 package com.stalemated.customtooltips.config;
 
 import com.stalemated.customtooltips.TooltipEntry;
+import com.stalemated.customtooltips.core.header.ItemModelMode;
 import com.stalemated.customtooltips.core.sorting.SortMode;
 import com.stalemated.lib.config.annotation.Comment;
 import com.stalemated.lib.config.annotation.Nest;
+import com.stalemated.lib.config.annotation.RangeInt;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,6 +17,16 @@ public class TooltipConfig {
 
     @Comment("Draws a line under the item's name, in the color of the tooltip's border.")
     public boolean title_separator = false;
+
+    @Comment("Shows the item in a box to the left of its name. Accepts: OFF, EQUIPMENT (armor, elytra, shields, weapons and tools), ALL")
+    public ItemModelMode item_model = ItemModelMode.OFF;
+
+    @Comment("Items (minecraft:clock) and tags (#minecraft:boats) that show the box whatever 'item_model' says. With ! in front (!minecraft:bow) they hide it. If several match an item, the last one decides. The 'item_model' of an entry goes over this list.")
+    public List<String> item_model_targets = new ArrayList<>();
+
+    @Comment("Degrees per second that the item in the box turns. 0 keeps it still.")
+    @RangeInt(min = 0, max = 360)
+    public int item_model_rotation_speed = 45;
 
     @Comment("Enables double click to select text in textboxes throughout the entire game.")
     public boolean enable_double_click_selection = true;

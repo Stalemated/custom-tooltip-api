@@ -30,6 +30,6 @@ public abstract class AbstractContainerScreenMixin {
             original.call(context, x, y);
             return;
         }
-        CurrentTooltip.render(CurrentTooltip.lookFor(this.hoveredSlot.getItem()), () -> original.call(context, x, y));
+        CurrentTooltip.renderItem(this.hoveredSlot.getItem(), () -> original.call(context, x, y));
     }
 }

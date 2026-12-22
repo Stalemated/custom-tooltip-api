@@ -2,6 +2,7 @@ package com.stalemated.customtooltips.core;
 
 import com.stalemated.customtooltips.TooltipEntry;
 import com.stalemated.customtooltips.api.enums.BackgroundType;
+import com.stalemated.customtooltips.api.enums.ItemModelDisplay;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
@@ -11,8 +12,8 @@ import static com.stalemated.customtooltips.core.TooltipColors.UNCHANGED_OPACITY
 import static com.stalemated.lib.util.color.VanillaTooltipColors.BACKGROUND_GRADIENT;
 import static com.stalemated.lib.util.color.VanillaTooltipColors.BORDER;
 
-public record TooltipLook(TooltipEntry background, float backgroundOpacity, TooltipEntry border, float borderOpacity, ResourceLocation frame) {
-    public static final TooltipLook VANILLA = new TooltipLook(null, UNCHANGED_OPACITY, null, UNCHANGED_OPACITY, null);
+public record TooltipLook(TooltipEntry background, float backgroundOpacity, TooltipEntry border, float borderOpacity, ResourceLocation frame, ItemModelDisplay itemModel) {
+    public static final TooltipLook VANILLA = new TooltipLook(null, UNCHANGED_OPACITY, null, UNCHANGED_OPACITY, null, ItemModelDisplay.DEFAULT);
 
     private static final Set<BackgroundType> TEXTURED = EnumSet.of(BackgroundType.TEXTURE, BackgroundType.SIMPLE_TEXTURE, BackgroundType.REPEATING_TEXTURE);
 
@@ -22,6 +23,7 @@ public record TooltipLook(TooltipEntry background, float backgroundOpacity, Tool
         TooltipEntry border = null;
         float borderOpacity = UNCHANGED_OPACITY;
         ResourceLocation frame = null;
+        ItemModelDisplay itemModel = ItemModelDisplay.DEFAULT;
 
         for (TooltipEntry entry : shown) {
             if (setsBackground(entry)) background = entry;
@@ -29,8 +31,9 @@ public record TooltipLook(TooltipEntry background, float backgroundOpacity, Tool
             if (setsBorderColors(entry)) border = entry;
             if (entry.borderOpacity != UNCHANGED_OPACITY) borderOpacity = entry.borderOpacity;
             if (entry.runtimeCache().frame() != null) frame = entry.runtimeCache().frame();
+            if (entry.itemModel != null && entry.itemModel != ItemModelDisplay.DEFAULT) itemModel = entry.itemModel;
         }
-        return new TooltipLook(background, backgroundOpacity, border, borderOpacity, frame);
+        return new TooltipLook(background, backgroundOpacity, border, borderOpacity, frame, itemModel);
     }
 
     public static boolean setsBackground(TooltipEntry entry) {

@@ -1,6 +1,7 @@
 package com.stalemated.customtooltips.core.builder;
 
 import com.stalemated.customtooltips.TooltipEntry;
+import com.stalemated.customtooltips.api.enums.ItemModelDisplay;
 import java.awt.Color;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -67,5 +68,14 @@ class TooltipEntryBuilderImplTest {
 
         assertEquals("frame id must be namespace:path, got 'relic'", noNamespace.getMessage());
         assertEquals("mymod:relic", builder.frame("mymod:relic").build().frame);
+    }
+
+    @Test
+    void theItemModelIsLeftToTheConfigUntilAnEntrySetsIt() {
+        TooltipEntryBuilderImpl builder = new TooltipEntryBuilderImpl("minecraft:stick");
+
+        assertEquals(ItemModelDisplay.DEFAULT, builder.build().itemModel);
+        assertEquals(ItemModelDisplay.SHOW, builder.itemModel(true).build().itemModel);
+        assertEquals(ItemModelDisplay.HIDE, builder.itemModel(false).build().itemModel);
     }
 }
