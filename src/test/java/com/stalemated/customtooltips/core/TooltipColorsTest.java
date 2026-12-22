@@ -3,6 +3,7 @@ package com.stalemated.customtooltips.core;
 import com.stalemated.customtooltips.TooltipEntry;
 import com.stalemated.customtooltips.api.enums.BackgroundType;
 import com.stalemated.lib.config.InMemoryConfigManager;
+import net.minecraft.world.item.ItemStack;
 import org.junit.jupiter.api.Test;
 
 import java.awt.Color;
@@ -16,11 +17,12 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class TooltipColorsTest {
+    private static final ItemStack NO_STACK = null;
 
     @Test
     void theDefaultOpacityLeavesTheColorAsItIs() {
         assertEquals(BACKGROUND, TooltipColors.scaleAlpha(BACKGROUND, 1f));
-        assertEquals(BACKGROUND, TooltipColors.backgroundStart(TooltipLook.of(List.of(new TooltipEntry())), BACKGROUND));
+        assertEquals(BACKGROUND, TooltipColors.backgroundStart(TooltipLook.of(List.of(new TooltipEntry()), NO_STACK), BACKGROUND));
         assertEquals(BACKGROUND, TooltipColors.backgroundStart(TooltipLook.VANILLA, BACKGROUND));
     }
 
@@ -38,7 +40,7 @@ class TooltipColorsTest {
         entry.backgroundOpacity = 0.5f;
 
         assertTrue(entry.hasCustomBackground());
-        assertEquals(0x80FF0000, TooltipColors.backgroundStart(TooltipLook.of(List.of(entry)), BACKGROUND));
+        assertEquals(0x80FF0000, TooltipColors.backgroundStart(TooltipLook.of(List.of(entry), NO_STACK), BACKGROUND));
     }
 
     @Test
@@ -47,7 +49,7 @@ class TooltipColorsTest {
         entry.backgroundColors = List.of(new Color(0xFFFF0000, true));
         entry.backgroundOpacity = 0.5f;
 
-        TooltipPalette palette = TooltipColors.palette(TooltipLook.of(List.of(entry)), TooltipPalette.VANILLA);
+        TooltipPalette palette = TooltipColors.palette(TooltipLook.of(List.of(entry), NO_STACK), TooltipPalette.VANILLA);
 
         assertEquals(new TooltipPalette(0x80FF0000, 0x80FF0000, BORDER_TOP, BORDER_BOTTOM), palette);
     }
@@ -58,7 +60,7 @@ class TooltipColorsTest {
         entry.borderColors = List.of(new Color(0xFF00FF00, true), new Color(0xFF0000FF, true));
         TooltipPalette otherMod = new TooltipPalette(0xF0202020, 0xF0404040, 0x50FFFFFF, 0x50000000);
 
-        TooltipPalette palette = TooltipColors.palette(TooltipLook.of(List.of(entry)), otherMod);
+        TooltipPalette palette = TooltipColors.palette(TooltipLook.of(List.of(entry), NO_STACK), otherMod);
 
         assertEquals(new TooltipPalette(0xF0202020, 0xF0404040, 0xFF00FF00, 0xFF0000FF), palette);
     }
