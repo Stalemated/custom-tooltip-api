@@ -1,6 +1,7 @@
 package com.stalemated.customtooltips.core.background;
 
-//? if fabric && <1.20.2 {
+//? if tierify {
+import com.stalemated.customtooltips.compat.tierify.TierBorder;
 import com.stalemated.customtooltips.config.TooltipConfig;
 import com.stalemated.customtooltips.core.CurrentTooltip;
 import com.stalemated.customtooltips.core.TooltipLook;
@@ -17,6 +18,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class TieredTooltipBackgroundTest {
     private static final int SHADOW = 0x44000000;
@@ -53,6 +55,17 @@ class TieredTooltipBackgroundTest {
         assertEquals(List.of(), this.graphics.colors);
     }
 
+    @Test
+    void whereTierifyDoesNotDrawTheTooltipTheBorderStillHasTheTierColors() {
+        this.config.rarity_border = true;
+
+        CurrentTooltip.render(TooltipLook.VANILLA, new ItemStack(Items.COMMAND_BLOCK), () -> {
+            assertTrue(ItemTooltipBackground.paintTierAtDepth(this.graphics, 10, 10, 100, 50, 400, new TierBorder(MYTHIC, null), this.config));
+            assertEquals(MYTHIC_RED, CurrentTooltip.separator().color());
+        });
+        assertEquals(List.of(0xF0100010, 0xF0100010, MYTHIC_RED, 0xFF5A0A0A), this.graphics.colors);
+    }
+
     private void paintTieredEpicItem() {
         CurrentTooltip.render(TooltipLook.VANILLA, new ItemStack(Items.COMMAND_BLOCK),
                 () -> ItemTooltipBackground.paintWithTierColors(this.graphics, 10, 10, 100, 50, 400, MYTHIC, this.config));
@@ -68,6 +81,10 @@ class TieredTooltipBackgroundTest {
         @Override
         public void fill(int left, int top, int right, int bottom, int z, int color) {
             this.colors.add(color);
+        }
+
+        @Override
+        public void fillGradient(int left, int top, int right, int bottom, int startColor, int endColor) {
         }
     }
 }

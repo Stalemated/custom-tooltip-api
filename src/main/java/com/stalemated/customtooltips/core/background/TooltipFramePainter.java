@@ -19,8 +19,10 @@ public final class TooltipFramePainter {
     //? if <1.21.6 {
     public static void paintAtDepth(GuiGraphics graphics, TooltipLook look, int x, int y, int width, int height, int z) {
         TooltipFrame frame = frameOf(look);
-        if (frame == null) return;
+        if (frame != null) paintAtDepth(graphics, frame, x, y, width, height, z);
+    }
 
+    static void paintAtDepth(GuiGraphics graphics, TooltipFrame frame, int x, int y, int width, int height, int z) {
         graphics.pose().pushPose();
         graphics.pose().translate(0, 0, z);
         draw(graphics, frame, x, y, width, height);

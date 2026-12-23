@@ -56,7 +56,7 @@ public abstract class TooltipRenderUtilMixin {
     private static void customtooltips$paintBackground(GuiGraphics graphics, int x, int y, int width, int height, int z, Operation<Void> original) {
         boolean painted = ItemTooltipBackground.paintAtDepth(graphics, x, y, width, height, z, TooltipPalette.VANILLA);
         if (!painted) original.call(graphics, x, y, width, height, z);
-        TooltipFramePainter.paintAtDepth(graphics, CurrentTooltip.look(), x, y, width, height, z);
+        ItemTooltipBackground.paintFrameAtDepth(graphics, x, y, width, height, z);
     }
     //?} else {
     /*@Inject(method = "renderTooltipBackground(Lnet/minecraft/client/gui/GuiGraphics;IIIIIIIII)V",
