@@ -1,5 +1,6 @@
 package com.stalemated.customtooltips;
 
+import com.stalemated.customtooltips.compat.OtherTooltipMods;
 import com.stalemated.customtooltips.config.CustomTooltipsConfigRegistry;
 import com.stalemated.customtooltips.core.CurrentTooltip;
 import com.stalemated.customtooltips.core.IconAligner;
@@ -11,6 +12,7 @@ import com.stalemated.customtooltips.registry.KeybindRegistry;
 import com.stalemated.customtooltips.resource.AssetChoices;
 import com.stalemated.customtooltips.resource.ConfigFolderPack;
 import com.stalemated.lib.client.SLibConfigScreens;
+import com.stalemated.lib.helper.PlatformHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -79,6 +81,7 @@ implements ClientModInitializer
         ConfigFolderPack.register();
         CustomTooltipsConfigRegistry.register();
         KeybindRegistry.register();
+        OtherTooltipMods.detect(PlatformHelper::isModLoaded);
         SLibConfigScreens.register(CustomTooltips.MOD_ID, () -> TooltipListScreen::new);
         registerLoaderEvents();
     }

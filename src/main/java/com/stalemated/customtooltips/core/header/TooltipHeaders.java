@@ -5,6 +5,8 @@ import com.stalemated.customtooltips.api.TooltipHeader;
 import com.stalemated.customtooltips.config.CustomTooltipsConfigRegistry;
 import com.stalemated.customtooltips.config.TooltipConfig;
 import com.stalemated.customtooltips.core.CurrentTooltip;
+import com.stalemated.customtooltips.core.TooltipDecoration;
+import com.stalemated.customtooltips.core.TooltipDecorations;
 import com.stalemated.customtooltips.core.header.ItemTooltipHeader.Below;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,11 +24,25 @@ public final class TooltipHeaders {
     }
 
     public static List<ClientTooltipComponent> addTo(List<ClientTooltipComponent> components) {
-        if (!CurrentTooltip.isItem()) return components;
+        return addTo(components, CustomTooltipsConfigRegistry.CONFIG.get());
+    }
 
+    public static List<ClientTooltipComponent> addInTierify(List<ClientTooltipComponent> components) {
+        return addInTierify(components, CustomTooltipsConfigRegistry.CONFIG.get());
+    }
+
+    static List<ClientTooltipComponent> addInTierify(List<ClientTooltipComponent> components, TooltipConfig config) {
+        return TooltipDecorations.isShownInTierify(TooltipDecoration.HEADER) ? withItemHeader(components, config) : components;
+    }
+
+    static List<ClientTooltipComponent> addTo(List<ClientTooltipComponent> components, TooltipConfig config) {
+        return TooltipDecorations.isShown(TooltipDecoration.HEADER) ? withItemHeader(components, config) : components;
+    }
+
+    private static List<ClientTooltipComponent> withItemHeader(List<ClientTooltipComponent> components, TooltipConfig config) {
         ItemStack stack = CurrentTooltip.stack();
         ItemModelBox model = itemModelRule.shows(stack, CurrentTooltip.look().itemModel()) ? new ItemModelBox(stack) : null;
-        return withHeader(components, model, CustomTooltipsConfigRegistry.CONFIG.get().title_separator);
+        return withHeader(components, model, config.title_separator);
     }
 
     static List<ClientTooltipComponent> withHeader(List<ClientTooltipComponent> components, ItemModelBox model, boolean wantsSeparator) {

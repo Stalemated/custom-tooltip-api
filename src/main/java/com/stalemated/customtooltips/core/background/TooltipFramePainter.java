@@ -1,5 +1,7 @@
 package com.stalemated.customtooltips.core.background;
 
+import com.stalemated.customtooltips.core.TooltipDecoration;
+import com.stalemated.customtooltips.core.TooltipDecorations;
 import com.stalemated.customtooltips.core.TooltipLook;
 import com.stalemated.customtooltips.core.frame.TooltipFrame;
 import com.stalemated.customtooltips.core.frame.TooltipFrames;
@@ -40,7 +42,8 @@ public final class TooltipFramePainter {
     }
 
     private static TooltipFrame frameOf(TooltipLook look) {
-        return look.frame() != null ? TooltipFrames.find(look.frame()) : null;
+        if (look.frame() == null || !TooltipDecorations.isShown(TooltipDecoration.FRAME)) return null;
+        return TooltipFrames.find(look.frame());
     }
 
     //? if >=26.1 {

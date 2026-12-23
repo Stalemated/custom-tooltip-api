@@ -24,7 +24,7 @@ public abstract class TieredTooltipMixin {
     //? if <1.21.2 {
     @ModifyVariable(method = "renderTieredTooltipFromComponents", at = @At("HEAD"), argsOnly = true)
     private static List<ClientTooltipComponent> customtooltips$addHeader(List<ClientTooltipComponent> components) {
-        return TooltipHeaders.addTo(components);
+        return TooltipHeaders.addInTierify(components);
     }
 
     @WrapMethod(method = "renderTooltipBackground(Lnet/minecraft/client/gui/GuiGraphics;IIIIIIII)V")

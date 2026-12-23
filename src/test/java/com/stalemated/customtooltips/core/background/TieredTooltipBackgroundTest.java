@@ -2,9 +2,13 @@ package com.stalemated.customtooltips.core.background;
 
 //? if tierify {
 import com.stalemated.customtooltips.compat.tierify.TierBorder;
+import com.stalemated.customtooltips.compat.tierify.TierifyCompat;
 import com.stalemated.customtooltips.config.TooltipConfig;
 import com.stalemated.customtooltips.core.CurrentTooltip;
+import com.stalemated.customtooltips.core.TooltipDecoration;
+import com.stalemated.customtooltips.core.TooltipDecorations;
 import com.stalemated.customtooltips.core.TooltipLook;
+import com.stalemated.customtooltips.core.TooltipMod;
 import com.stalemated.customtooltips.core.TooltipPalette;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,11 +17,13 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class TieredTooltipBackgroundTest {
@@ -34,6 +40,11 @@ class TieredTooltipBackgroundTest {
         Bootstrap.bootStrap();
     }
 
+    @AfterEach
+    void removeOtherMods() {
+        TooltipDecorations.shareWith(List.of(), List.of());
+    }
+
     @Test
     void aTieredTooltipGetsTheShadowOnlyWhenTheOptionIsOn() {
         paintTieredEpicItem();
@@ -42,6 +53,26 @@ class TieredTooltipBackgroundTest {
         this.config.tooltip_shadow = true;
         paintTieredEpicItem();
         assertEquals(List.of(SHADOW, SHADOW, SHADOW, SHADOW, SHADOW), this.graphics.colors);
+    }
+
+    @Test
+    void aTieredTooltipLosesTheShadowOnlyToAModThatReachesTierify() {
+        this.config.tooltip_shadow = true;
+
+        TooltipDecorations.shareWith(List.of(), List.of(TooltipMod.WITHOUT_OPTIONS));
+        paintTieredEpicItem();
+        assertEquals(List.of(), this.graphics.colors);
+
+        TooltipDecorations.shareWith(List.of(TooltipMod.WITHOUT_OPTIONS), List.of());
+        paintTieredEpicItem();
+        assertEquals(List.of(SHADOW, SHADOW, SHADOW, SHADOW, SHADOW), this.graphics.colors);
+    }
+
+    @Test
+    void theTierBorderIsLeftToAModThatColorsTheBorder() {
+        TooltipDecorations.shareWith(List.of((decoration, stack) -> decoration == TooltipDecoration.BORDER), List.of());
+
+        CurrentTooltip.render(TooltipLook.VANILLA, new ItemStack(Items.IRON_SWORD), () -> assertNull(TierifyCompat.currentBorder()));
     }
 
     @Test

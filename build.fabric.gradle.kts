@@ -11,6 +11,11 @@ plugins {
 
 val mixinConfigs = mixinConfigs(property("mod.id") as String, "fabric")
 
+val compatMods = listOf(
+    "emi", "jei", "rei", "tierify", "necronomicon", "cloth_config",
+    "legendary_tooltips", "iceberg", "forge_config_api_port", "tooltip_overhaul", "obscure_tooltips", "fragmentum",
+)
+
 repositories {
     exclusiveContent {
         forRepository { maven("https://cursemaven.com") { name = "CurseMaven" } }
@@ -28,7 +33,7 @@ dependencies {
 
     modImplementation("net.fabricmc:fabric-loader:${property("deps.fabric_loader")}")
     modImplementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
-    listOf("emi", "jei", "rei", "tierify", "necronomicon", "cloth_config").forEach { mod -> findProperty("deps.$mod")?.let { modCompileOnly(it as String) } }
+    compatMods.forEach { mod -> findProperty("deps.$mod")?.let { modCompileOnly(it as String) } }
 
     testRuntimeOnly(files(sourceSets.main.get().compileClasspath))
 }
