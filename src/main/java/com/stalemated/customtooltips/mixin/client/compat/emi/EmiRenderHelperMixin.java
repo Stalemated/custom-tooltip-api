@@ -20,7 +20,7 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositione
 public abstract class EmiRenderHelperMixin {
 
     //? if emi {
-    @WrapMethod(method = "drawTooltip(Lnet/minecraft/client/gui/screens/Screen;Ldev/emi/emi/runtime/EmiDrawContext;Ljava/util/List;IIILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;)V")
+    @WrapMethod(method = "drawTooltip(Lnet/minecraft/client/gui/screens/Screen;Ldev/emi/emi/runtime/EmiDrawContext;Ljava/util/List;IIILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;)V", require = 0)
     private static void customtooltips$renderItemTooltip(
             Screen screen, EmiDrawContext context, List<ClientTooltipComponent> components, int x, int y, int maxWidth,
             ClientTooltipPositioner positioner, Operation<Void> original
