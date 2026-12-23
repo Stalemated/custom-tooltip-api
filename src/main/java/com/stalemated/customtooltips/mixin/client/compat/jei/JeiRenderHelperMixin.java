@@ -7,20 +7,18 @@ import org.spongepowered.asm.mixin.Pseudo;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.stalemated.customtooltips.core.CurrentTooltip;
+import com.mojang.datafixers.util.Either;
+import com.stalemated.customtooltips.compat.jei.JeiCompat;
 import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
+import net.minecraft.network.chat.FormattedText;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.injection.At;
 //?}
-//? if jei && neoforge {
-/*import com.mojang.datafixers.util.Either;
-import net.minecraft.network.chat.FormattedText;
-import net.minecraft.world.inventory.tooltip.TooltipComponent;
-*///?}
 
 @Pseudo
 @RequiresMod("jei")
@@ -38,9 +36,9 @@ public abstract class JeiRenderHelperMixin {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;renderTooltipInternal(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;)V"))
     private void customtooltips$renderItemTooltip(
             GuiGraphics guiGraphics, Font font, List<ClientTooltipComponent> list, int x, int y, ClientTooltipPositioner clientTooltipPositioner,
-            Operation<Void> original, @Local(argsOnly = true) ItemStack stack
+            Operation<Void> original, @Local(argsOnly = true) ItemStack stack, @Local(argsOnly = true) List<Either<FormattedText, TooltipComponent>> elements
     ) {
-        CurrentTooltip.renderItem(stack, () -> original.call(guiGraphics, font, list, x, y, clientTooltipPositioner));
+        JeiCompat.renderTooltip(stack, elements, () -> original.call(guiGraphics, font, list, x, y, clientTooltipPositioner));
     }
     //?}
 
@@ -50,7 +48,7 @@ public abstract class JeiRenderHelperMixin {
     private void customtooltips$renderItemTooltipFromElements(
             GuiGraphics guiGraphics, Font font, List<Either<FormattedText, TooltipComponent>> elements, int x, int y, ItemStack stack, Operation<Void> original
     ) {
-        CurrentTooltip.renderItem(stack, () -> original.call(guiGraphics, font, elements, x, y, stack));
+        JeiCompat.renderTooltip(stack, elements, () -> original.call(guiGraphics, font, elements, x, y, stack));
     }
     *///?}
 }

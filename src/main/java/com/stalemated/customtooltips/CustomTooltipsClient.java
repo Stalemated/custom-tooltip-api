@@ -1,6 +1,7 @@
 package com.stalemated.customtooltips;
 
 import com.stalemated.customtooltips.config.CustomTooltipsConfigRegistry;
+import com.stalemated.customtooltips.core.CurrentTooltip;
 import com.stalemated.customtooltips.core.IconAligner;
 import com.stalemated.customtooltips.core.TooltipProcessor;
 import com.stalemated.customtooltips.core.background.TooltipBackgroundAtlas;
@@ -194,5 +195,6 @@ implements ClientModInitializer
     private static void onItemTooltip(ItemStack stack, List<Component> lines) {
         if (stack.isEmpty()) return;
         TooltipProcessor.processTooltipLines(stack, lines);
+        if (!lines.isEmpty()) CurrentTooltip.recordName(lines.get(0));
     }
 }

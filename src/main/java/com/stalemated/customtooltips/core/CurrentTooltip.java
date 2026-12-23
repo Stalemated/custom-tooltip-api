@@ -2,9 +2,11 @@ package com.stalemated.customtooltips.core;
 
 import com.stalemated.customtooltips.core.header.TitleSeparator;
 import com.stalemated.lib.util.state.SharedTooltipState;
+import net.minecraft.network.chat.FormattedText;
 import net.minecraft.world.item.ItemStack;
 
 public final class CurrentTooltip {
+    private static final ThreadLocal<FormattedText> LAST_NAME = ThreadLocal.withInitial(() -> FormattedText.EMPTY);
     private static TooltipLook itemLook;
     private static ItemStack itemStack;
     private static TitleSeparator separator;
@@ -26,6 +28,14 @@ public final class CurrentTooltip {
 
     public static TitleSeparator separator() {
         return separator;
+    }
+
+    public static FormattedText lastName() {
+        return LAST_NAME.get();
+    }
+
+    public static void recordName(FormattedText name) {
+        LAST_NAME.set(name);
     }
 
     public static void recordBackground(int x, int width, TooltipPalette palette) {

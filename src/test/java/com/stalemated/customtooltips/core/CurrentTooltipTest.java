@@ -8,6 +8,8 @@ import java.util.concurrent.atomic.AtomicReference;
 import net.minecraft.SharedConstants;
 import net.minecraft.server.Bootstrap;
 //?}
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FormattedText;
 import net.minecraft.world.item.ItemStack;
 import org.junit.jupiter.api.Test;
 
@@ -61,6 +63,18 @@ class CurrentTooltipTest {
         assertTrue(drawn.get());
     }
     //?}
+
+    @Test
+    void aNameReadOnAnotherThreadDoesNotReplaceTheOneBeingDrawn() throws InterruptedException {
+        FormattedText shown = Component.literal("Golden Axe");
+        CurrentTooltip.recordName(shown);
+
+        Thread searchIndex = new Thread(() -> CurrentTooltip.recordName(Component.literal("Stick")));
+        searchIndex.start();
+        searchIndex.join();
+
+        assertSame(shown, CurrentTooltip.lastName());
+    }
 
     @Test
     void aTooltipDrawnLaterKeepsTheCustomSizeRequest() {

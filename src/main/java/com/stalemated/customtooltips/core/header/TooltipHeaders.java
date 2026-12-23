@@ -31,17 +31,19 @@ public final class TooltipHeaders {
 
     static List<ClientTooltipComponent> withHeader(List<ClientTooltipComponent> components, ItemModelBox model, boolean wantsSeparator) {
         if (components.isEmpty() || components.get(0) instanceof TooltipHeader) return components;
+        if (model == null && !wantsSeparator) return components;
 
-        Below below = belowName(components.size(), wantsSeparator);
+        TitledLines lines = TitledLines.of(components);
+        Below below = belowTitle(lines.body(), wantsSeparator);
         if (model == null && below != Below.SEPARATOR) return components;
 
-        List<ClientTooltipComponent> withHeader = new ArrayList<>(components);
-        withHeader.set(0, new ItemTooltipHeader(List.of(components.get(0)), model, below));
+        List<ClientTooltipComponent> withHeader = new ArrayList<>(lines.body());
+        withHeader.add(0, new ItemTooltipHeader(lines.title(), model, below));
         return withHeader;
     }
 
-    private static Below belowName(int lines, boolean wantsSeparator) {
-        if (lines == 1) return Below.NOTHING;
+    private static Below belowTitle(List<ClientTooltipComponent> body, boolean wantsSeparator) {
+        if (body.isEmpty()) return Below.NOTHING;
         return wantsSeparator ? Below.SEPARATOR : Below.LINES;
     }
 }

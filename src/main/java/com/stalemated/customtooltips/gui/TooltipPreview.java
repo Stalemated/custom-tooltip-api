@@ -28,6 +28,7 @@ public final class TooltipPreview {
         if (entry.position != TooltipPosition.REPLACE_NAME) {
             lines.add(0, Component.nullToEmpty(entry.target));
         }
+        if (!lines.isEmpty()) CurrentTooltip.recordName(lines.get(0));
 
         //? if <1.21.2 {
         ItemStack stack = PreviewItem.of(entry);
