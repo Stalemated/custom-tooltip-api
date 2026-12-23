@@ -7,8 +7,14 @@ import org.junit.jupiter.api.Test;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
+//? if emi && jei && rei
+import org.objectweb.asm.tree.AnnotationNode;
 import org.objectweb.asm.tree.ClassNode;
+//? if emi && jei && rei
+import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
+//? if emi && jei && rei
+import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 import java.io.IOException;
@@ -34,6 +40,13 @@ class MixinConfigTest {
     private static final Pattern DECLARED_CONFIG = Pattern.compile("\"([^\"]+\\.mixins\\.json)\"");
     private static final List<String> MIXIN_LISTS = List.of("mixins", "client", "server");
     private static final String SHADOW = Type.getDescriptor(Shadow.class);
+    //? if emi && jei && rei {
+    private static final String MIXIN = Type.getDescriptor(Mixin.class);
+    private static final List<String> RECIPE_VIEWER_MIXINS = List.of(
+            "com.stalemated.customtooltips.mixin.client.compat.emi.EmiRenderHelperMixin",
+            "com.stalemated.customtooltips.mixin.client.compat.jei.JeiRenderHelperMixin",
+            "com.stalemated.customtooltips.mixin.client.compat.rei.ReiOverlayMixin");
+    //?}
 
     @Test
     void everyPackagedMixinConfigIsDeclaredInTheLoaderMetadata() throws Exception {
@@ -53,13 +66,91 @@ class MixinConfigTest {
     void everyAccessorAndInjectedMethodCarriesTheModPrefix() throws Exception {
         List<String> unprefixed = new ArrayList<>();
         for (String mixin : listedMixins()) {
-            for (MethodNode method : classNode(mixin).methods) {
+            for (MethodNode method : classNode(mixin, ClassReader.SKIP_CODE).methods) {
                 if (needsModPrefix(method) && !method.name.startsWith(MOD_PREFIX)) unprefixed.add(mixin + "." + method.name);
             }
         }
 
         assertEquals(List.of(), unprefixed);
     }
+
+    //? if emi && jei && rei {
+    @Test
+    void everyRecipeViewerHookExistsInTheViewer() throws Exception {
+        List<String> withoutMethod = new ArrayList<>();
+        for (String mixin : RECIPE_VIEWER_MIXINS) {
+            ClassNode node = classNode(mixin, 0);
+            ClassNode viewer = classNode(targetOnClasspath(node), 0);
+            hooks(node).filter(hook -> viewer.methods.stream().noneMatch(hook::fits)).forEach(hook -> withoutMethod.add(viewer.name + ": " + hook));
+        }
+
+        assertEquals(List.of(), withoutMethod);
+    }
+
+    @Test
+    void theGameStartsWithoutTheRecipeViewerHooksThatNoLongerFit() throws Exception {
+        List<String> required = new ArrayList<>();
+        for (String mixin : RECIPE_VIEWER_MIXINS) {
+            injectors(classNode(mixin, ClassReader.SKIP_CODE))
+                    .filter(injector -> !List.of(0).equals(values(injector, "require").toList()))
+                    .forEach(injector -> required.add(mixin + ": " + strings(injector, "method").toList()));
+        }
+
+        assertEquals(List.of(), required, "each hook needs require = 0");
+    }
+
+    private static String targetOnClasspath(ClassNode mixin) {
+        return mixin.invisibleAnnotations.stream()
+                .filter(annotation -> MIXIN.equals(annotation.desc))
+                .flatMap(annotation -> strings(annotation, "targets"))
+                .filter(target -> classFile(target) != null)
+                .findFirst()
+                .orElseThrow(() -> new AssertionError(mixin.name + " has no target class on the test classpath"));
+    }
+
+    private static Stream<ViewerHook> hooks(ClassNode mixin) {
+        return injectors(mixin).flatMap(injector -> strings(injector, "method").map(method -> new ViewerHook(method, calledMethod(injector))));
+    }
+
+    private static Stream<AnnotationNode> injectors(ClassNode mixin) {
+        return mixin.methods.stream()
+                .filter(method -> method.visibleAnnotations != null)
+                .flatMap(method -> method.visibleAnnotations.stream())
+                .filter(annotation -> strings(annotation, "method").findAny().isPresent());
+    }
+
+    private static String calledMethod(AnnotationNode hook) {
+        return values(hook, "at").map(AnnotationNode.class::cast).flatMap(at -> values(at, "target")).map(String.class::cast).findFirst().orElse(null);
+    }
+
+    private static Stream<String> strings(AnnotationNode annotation, String key) {
+        return values(annotation, key).map(String.class::cast);
+    }
+
+    private static Stream<?> values(AnnotationNode annotation, String key) {
+        int index = annotation.values != null ? annotation.values.indexOf(key) : -1;
+        if (index < 0) return Stream.empty();
+
+        Object value = annotation.values.get(index + 1);
+        return value instanceof List<?> list ? list.stream() : Stream.of(value);
+    }
+
+    private record ViewerHook(String method, String calledMethod) {
+        private boolean fits(MethodNode viewerMethod) {
+            boolean everyOverload = this.method.endsWith("*");
+            String expected = everyOverload ? this.method.substring(0, this.method.length() - 1) : this.method;
+            String actual = everyOverload ? viewerMethod.name : viewerMethod.name + viewerMethod.desc;
+            return expected.equals(actual) && (this.calledMethod == null || calls(viewerMethod));
+        }
+
+        private boolean calls(MethodNode viewerMethod) {
+            return Stream.of(viewerMethod.instructions.toArray())
+                    .filter(MethodInsnNode.class::isInstance)
+                    .map(MethodInsnNode.class::cast)
+                    .anyMatch(call -> this.calledMethod.equals("L" + call.owner + ";" + call.name + call.desc));
+        }
+    }
+    //?}
 
     private static boolean needsModPrefix(MethodNode method) {
         if (method.name.startsWith("<")) return false;
@@ -116,11 +207,11 @@ class MixinConfigTest {
         return directories;
     }
 
-    private static ClassNode classNode(String className) throws IOException {
+    private static ClassNode classNode(String className, int parsing) throws IOException {
         URL file = Objects.requireNonNull(classFile(className), className + " is listed in a mixin config but does not exist");
         ClassNode node = new ClassNode();
         try (InputStream bytes = file.openStream()) {
-            new ClassReader(bytes).accept(node, ClassReader.SKIP_CODE);
+            new ClassReader(bytes).accept(node, parsing);
         }
         return node;
     }

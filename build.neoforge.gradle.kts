@@ -25,7 +25,7 @@ repositories {
 }
 
 dependencies {
-    findProperty("deps.emi")?.let { compileOnly(it as String) }
+    listOf("emi", "jei", "rei").forEach { mod -> findProperty("deps.$mod")?.let { compileOnly(it as String) } }
 
     testRuntimeOnly(files(sourceSets.main.get().runtimeClasspath))
     testRuntimeOnly("org.slf4j:slf4j-api:${property("deps.slf4j")}")

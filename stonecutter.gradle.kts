@@ -13,7 +13,7 @@ stonecutter parameters {
 
     constants {
         match(loader, "fabric", "neoforge", "forge")
-        putAll(listOf("emi", "tierify").associateWith { properties.getOrNull<String>("deps.$it") != null })
+        putAll(listOf("emi", "jei", "rei", "tierify").associateWith { properties.getOrNull<String>("deps.$it") != null })
     }
 
     replacements {

@@ -33,6 +33,10 @@ public final class CurrentTooltip {
     }
 
     public static void renderItem(ItemStack stack, Runnable render) {
+        if (stack.isEmpty()) {
+            render.run();
+            return;
+        }
         render(TooltipLook.of(TooltipRegistry.activeEntries().match(stack, HoldKey.isDown()).shown(), stack), stack, render);
     }
 

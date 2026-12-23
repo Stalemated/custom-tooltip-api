@@ -14,7 +14,9 @@
     "StringControllerElementMixin",
     "EditBoxMixin",
     "compat.emi.EmiRenderHelperMixin",
-    "compat.legendarytooltips.LegendaryTooltipsBorderMixin"
+    "compat.jei.JeiRenderHelperMixin",
+    "compat.legendarytooltips.LegendaryTooltipsBorderMixin",
+    "compat.rei.ReiOverlayMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -18,12 +18,7 @@ public final class EmiCompat {
     }
 
     public static void renderTooltip(List<ClientTooltipComponent> components, Consumer<List<ClientTooltipComponent>> render) {
-        ItemStack item = itemOf(components);
-        if (item.isEmpty()) {
-            render.accept(components);
-            return;
-        }
-        CurrentTooltip.renderItem(item, () -> render.accept(TooltipHeaders.addTo(components)));
+        CurrentTooltip.renderItem(itemOf(components), () -> render.accept(TooltipHeaders.addTo(components)));
     }
 
     static ItemStack itemOf(List<ClientTooltipComponent> components) {

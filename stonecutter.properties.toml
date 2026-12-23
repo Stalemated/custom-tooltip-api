@@ -32,6 +32,8 @@ publish.nodes = ["1.20.1-fabric", "1.20.1-forge", "1.21.1-fabric", "1.21.1-neofo
 dev.tierify = true
 dev.legendary_tooltips = false
 dev.emi = true
+dev.jei = false
+dev.rei = false
 
 
 ["1.20.1"]
@@ -40,19 +42,26 @@ deps.yacl = "3.6.6+1.20.1"
 
 [fabric."1.20.1"]
 mod.mc_compat = "1.20.1"
-deps.fabric_api = "0.92.9+1.20.1"
+deps.fabric_loader = "0.19.5"
+deps.fabric_api = "0.92.13+1.20.1"
 deps.modmenu = "7.2.2"
 deps.tierify = "curse.maven:tierify-974356:5803071"
 deps.necronomicon = "maven.modrinth:necronomicon:1.6.0+1.20.1-fabric"
-deps.cloth_config = "maven.modrinth:cloth-config:11.1.136+fabric"
+deps.cloth_config = "maven.modrinth:cloth-config:11.1.165+fabric"
 deps.legendary_tooltips = "curse.maven:legendary-tooltips-fabric-542478:4940615"
 deps.iceberg = "curse.maven:iceberg-fabric-539382:5838145"
 deps.prism = "curse.maven:prism-fabric-665526:4650327"
 deps.forge_config_api_port = "curse.maven:forge-config-api-port-547434:7260491"
 deps.emi = "dev.emi:emi-fabric:1.1.24+1.20.1"
+deps.jei = "maven.modrinth:jei:XgC44Ayp"
+deps.mezz_config = "maven.modrinth:mezzconfig:u7YbT4Xy"
+deps.rei = "maven.modrinth:rei:12.1.785+fabric"
+deps.architectury = "maven.modrinth:architectury-api:9.2.14+fabric"
 runtime.tierify = ["tierify", "necronomicon", "cloth_config"]
 runtime.legendary_tooltips = ["legendary_tooltips", "iceberg", "prism", "forge_config_api_port"]
 runtime.emi = ["emi"]
+runtime.jei = ["jei", "mezz_config"]
+runtime.rei = ["rei", "architectury", "cloth_config"]
 
 [forge."1.20.1"]
 mod.mc_compat = "[1.20.1]"
@@ -62,8 +71,15 @@ deps.legendary_tooltips = "curse.maven:legendary-tooltips-532127:4662781"
 deps.iceberg = "curse.maven:iceberg-520110:5838149"
 deps.prism = "curse.maven:prism-lib-638111:4650325"
 deps.emi = "dev.emi:emi-forge:1.1.24+1.20.1"
+deps.jei = "maven.modrinth:jei:8v3RFqan"
+deps.mezz_config = "maven.modrinth:mezzconfig:Jwr2EwNV"
+deps.rei = "maven.modrinth:rei:12.1.785+forge"
+deps.architectury = "maven.modrinth:architectury-api:9.2.14+forge"
+deps.cloth_config = "maven.modrinth:cloth-config:11.1.165+forge"
 runtime.legendary_tooltips = ["legendary_tooltips", "iceberg", "prism"]
 runtime.emi = ["emi"]
+runtime.jei = ["jei", "mezz_config"]
+runtime.rei = ["rei", "architectury", "cloth_config"]
 
 
 ["1.20.4"]
@@ -127,8 +143,15 @@ deps.iceberg = "maven.modrinth:iceberg:7ITFAyW8"
 deps.prism = "maven.modrinth:prism-lib:obM5d9Uv"
 deps.forge_config_api_port = "maven.modrinth:forge-config-api-port:N5qzq0XV"
 deps.emi = "dev.emi:emi-fabric:1.1.24+1.21.1"
+deps.jei = "maven.modrinth:jei:VCxABAyw"
+deps.mezz_config = "maven.modrinth:mezzconfig:PX8ilsBA"
+deps.rei = "maven.modrinth:rei:16.0.799+fabric"
+deps.architectury = "maven.modrinth:architectury-api:13.0.12+fabric"
+deps.cloth_config = "maven.modrinth:cloth-config:15.0.166+fabric"
 runtime.legendary_tooltips = ["legendary_tooltips", "iceberg", "prism", "forge_config_api_port"]
 runtime.emi = ["emi"]
+runtime.jei = ["jei", "mezz_config"]
+runtime.rei = ["rei", "architectury", "cloth_config"]
 
 [neoforge."1.21.1"]
 mod.mc_compat = "[1.21, 1.21.1]"
@@ -137,8 +160,15 @@ deps.legendary_tooltips = "maven.modrinth:legendary-tooltips:BabRJO04"
 deps.iceberg = "maven.modrinth:iceberg:IMssx9du"
 deps.prism = "maven.modrinth:prism-lib:kMcz2lDj"
 deps.emi = "dev.emi:emi-neoforge:1.1.24+1.21.1"
+deps.jei = "maven.modrinth:jei:Eynzc0hl"
+deps.mezz_config = "maven.modrinth:mezzconfig:SRjy4ICI"
+deps.rei = "maven.modrinth:rei:16.0.799+neoforge"
+deps.architectury = "maven.modrinth:architectury-api:13.0.12+neoforge"
+deps.cloth_config = "maven.modrinth:cloth-config:15.0.166+neoforge"
 runtime.legendary_tooltips = ["legendary_tooltips", "iceberg", "prism"]
 runtime.emi = ["emi"]
+runtime.jei = ["jei", "mezz_config"]
+runtime.rei = ["rei", "architectury", "cloth_config"]
 
 
 ["1.21.3"]

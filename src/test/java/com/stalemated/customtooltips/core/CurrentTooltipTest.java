@@ -4,6 +4,10 @@ import com.stalemated.customtooltips.api.enums.ItemModelDisplay;
 import com.stalemated.lib.util.state.SharedTooltipState;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
+//? if fabric {
+import net.minecraft.SharedConstants;
+import net.minecraft.server.Bootstrap;
+//?}
 import net.minecraft.world.item.ItemStack;
 import org.junit.jupiter.api.Test;
 
@@ -42,6 +46,21 @@ class CurrentTooltipTest {
         buttonTooltip.run();
         assertFalse(itemWhileDrawing.get());
     }
+
+    //? if fabric {
+    @Test
+    void anEmptyStackIsDrawnAsATooltipWithoutItem() {
+        SharedConstants.tryDetectVersion();
+        Bootstrap.bootStrap();
+        AtomicBoolean drawn = new AtomicBoolean();
+
+        CurrentTooltip.renderItem(ItemStack.EMPTY, () -> {
+            drawn.set(true);
+            assertFalse(CurrentTooltip.isItem());
+        });
+        assertTrue(drawn.get());
+    }
+    //?}
 
     @Test
     void aTooltipDrawnLaterKeepsTheCustomSizeRequest() {
