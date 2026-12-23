@@ -62,6 +62,13 @@ class TooltipHeadersTest {
         assertEquals(64, header.getWidth(null));
     }
 
+    @Test
+    void aTooltipThatAlreadyHasItsHeaderDoesNotGetAnother() {
+        List<ClientTooltipComponent> withHeader = TooltipHeaders.withHeader(List.of(NAME, LORE), MODEL, true);
+
+        assertSame(withHeader, TooltipHeaders.withHeader(withHeader, MODEL, true));
+    }
+
     private record Line(int width) implements ClientTooltipComponent {
         @Override
         public int getHeight() {

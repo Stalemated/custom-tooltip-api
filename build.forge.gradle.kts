@@ -31,6 +31,7 @@ repositories {
 
 dependencies {
     annotationProcessor("org.spongepowered:mixin:0.8.5:processor")
+    findProperty("deps.emi")?.let { modCompileOnly(it as String) }
 
     testRuntimeOnly(files(sourceSets.main.get().runtimeClasspath))
     testRuntimeOnly("org.slf4j:slf4j-api:${property("deps.slf4j")}")

@@ -1,6 +1,7 @@
 package com.stalemated.customtooltips.core.header;
 
 //? if <1.21.2 {
+import com.stalemated.customtooltips.api.TooltipHeader;
 import com.stalemated.customtooltips.config.CustomTooltipsConfigRegistry;
 import com.stalemated.customtooltips.config.TooltipConfig;
 import com.stalemated.customtooltips.core.CurrentTooltip;
@@ -29,7 +30,7 @@ public final class TooltipHeaders {
     }
 
     static List<ClientTooltipComponent> withHeader(List<ClientTooltipComponent> components, ItemModelBox model, boolean wantsSeparator) {
-        if (components.isEmpty()) return components;
+        if (components.isEmpty() || components.get(0) instanceof TooltipHeader) return components;
 
         Below below = belowName(components.size(), wantsSeparator);
         if (model == null && below != Below.SEPARATOR) return components;
