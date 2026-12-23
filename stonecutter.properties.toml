@@ -7,6 +7,7 @@ mod.description = "A completely customizable, tag-based tooltip manager for deve
 mod.author = "Stalemated"
 mod.sources = "https://github.com/Stalemated/custom-tooltip-api"
 mod.environment = "client"
+mod.fabric_loader_min = "0.18"
 mod.neoforge_compat = "[20.4.70-beta,)"
 mod.yacl_min = "3.6.6"
 
@@ -288,6 +289,7 @@ mod.yacl_min = "3.9.4"
 
 [fabric."26.3"]
 mod.mc_compat = "~26.3"
+mod.fabric_loader_min = "0.19"
 deps.fabric_api = "0.161.0+26.3"
 deps.fabric_loader = "0.19.5"
 deps.modmenu = "21.0.0"

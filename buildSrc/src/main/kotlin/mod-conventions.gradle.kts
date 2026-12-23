@@ -66,11 +66,7 @@ tasks {
             put("mixin_compatibility", "JAVA_${requiredJava.majorVersion}")
             put("mixins", mixinConfigs.joinToString("\n\n") { "[[mixins]]\nconfig = \"$it\"" })
             put("icon_key", if (sc.current.parsed >= "26.2") "iconFile" else "logoFile")
-            sc.properties.getOrNull<String>("deps.fabric_loader")?.let { fabricLoader ->
-                put("fabric_loader", requireNotNull(Regex("\\d+\\.\\d+").find(fabricLoader)) {
-                    "deps.fabric_loader must start with major.minor, got $fabricLoader"
-                }.value)
-            }
+            sc.properties.getOrNull<String>("mod.fabric_loader_min")?.let { put("fabric_loader_min", it) }
             sc.properties.getOrNull<String>("mod.neoforge_compat")?.let { put("neoforge", it) }
             sc.properties.getOrNull<String>("deps.slib")?.let { put("slib", it) }
             sc.properties.getOrNull<String>("mod.yacl_min")?.let { put("yacl_min", it) }
