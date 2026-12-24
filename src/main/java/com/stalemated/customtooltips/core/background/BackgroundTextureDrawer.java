@@ -61,6 +61,7 @@ final class BackgroundTextureDrawer {
     }
     *///?} else {
     static void draw(GuiGraphics graphics, ResourceLocation texture, float opacity, List<TexturedQuad> quads) {
+        graphics.flush();
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, opacity);
