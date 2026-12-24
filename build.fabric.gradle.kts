@@ -14,6 +14,7 @@ val mixinConfigs = mixinConfigs(property("mod.id") as String, "fabric")
 val compatMods = listOf(
     "emi", "jei", "rei", "tierify", "necronomicon", "cloth_config",
     "legendary_tooltips", "iceberg", "forge_config_api_port", "tooltip_overhaul", "obscure_tooltips", "fragmentum",
+    "simply_tooltips",
 )
 
 repositories {

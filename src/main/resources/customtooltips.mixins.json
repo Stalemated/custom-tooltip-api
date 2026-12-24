@@ -16,7 +16,8 @@
     "compat.emi.EmiRenderHelperMixin",
     "compat.jei.JeiRenderHelperMixin",
     "compat.legendarytooltips.LegendaryTooltipsBorderMixin",
-    "compat.rei.ReiOverlayMixin"
+    "compat.rei.ReiOverlayMixin",
+    "compat.simplytooltips.SimplyTooltipsRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

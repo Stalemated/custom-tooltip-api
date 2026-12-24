@@ -7,13 +7,13 @@ import org.junit.jupiter.api.Test;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
-//? if emi && jei && rei
+//? if emi && jei && rei && simply_tooltips
 import org.objectweb.asm.tree.AnnotationNode;
 import org.objectweb.asm.tree.ClassNode;
-//? if emi && jei && rei
+//? if emi && jei && rei && simply_tooltips
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
-//? if emi && jei && rei
+//? if emi && jei && rei && simply_tooltips
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
@@ -40,12 +40,13 @@ class MixinConfigTest {
     private static final Pattern DECLARED_CONFIG = Pattern.compile("\"([^\"]+\\.mixins\\.json)\"");
     private static final List<String> MIXIN_LISTS = List.of("mixins", "client", "server");
     private static final String SHADOW = Type.getDescriptor(Shadow.class);
-    //? if emi && jei && rei {
+    //? if emi && jei && rei && simply_tooltips {
     private static final String MIXIN = Type.getDescriptor(Mixin.class);
-    private static final List<String> RECIPE_VIEWER_MIXINS = List.of(
+    private static final List<String> OPTIONAL_HOOKS = List.of(
             "com.stalemated.customtooltips.mixin.client.compat.emi.EmiRenderHelperMixin",
             "com.stalemated.customtooltips.mixin.client.compat.jei.JeiRenderHelperMixin",
-            "com.stalemated.customtooltips.mixin.client.compat.rei.ReiOverlayMixin");
+            "com.stalemated.customtooltips.mixin.client.compat.rei.ReiOverlayMixin",
+            "com.stalemated.customtooltips.mixin.client.compat.simplytooltips.SimplyTooltipsRendererMixin");
     //?}
 
     @Test
@@ -74,23 +75,23 @@ class MixinConfigTest {
         assertEquals(List.of(), unprefixed);
     }
 
-    //? if emi && jei && rei {
+    //? if emi && jei && rei && simply_tooltips {
     @Test
-    void everyRecipeViewerHookExistsInTheViewer() throws Exception {
+    void everyOptionalHookExistsInTheOtherMod() throws Exception {
         List<String> withoutMethod = new ArrayList<>();
-        for (String mixin : RECIPE_VIEWER_MIXINS) {
+        for (String mixin : OPTIONAL_HOOKS) {
             ClassNode node = classNode(mixin, 0);
-            ClassNode viewer = classNode(targetOnClasspath(node), 0);
-            hooks(node).filter(hook -> viewer.methods.stream().noneMatch(hook::fits)).forEach(hook -> withoutMethod.add(viewer.name + ": " + hook));
+            ClassNode otherMod = classNode(targetOnClasspath(node), 0);
+            hooks(node).filter(hook -> otherMod.methods.stream().noneMatch(hook::fits)).forEach(hook -> withoutMethod.add(otherMod.name + ": " + hook));
         }
 
         assertEquals(List.of(), withoutMethod);
     }
 
     @Test
-    void theGameStartsWithoutTheRecipeViewerHooksThatNoLongerFit() throws Exception {
+    void theGameStartsWithoutTheHooksThatNoLongerFit() throws Exception {
         List<String> required = new ArrayList<>();
-        for (String mixin : RECIPE_VIEWER_MIXINS) {
+        for (String mixin : OPTIONAL_HOOKS) {
             injectors(classNode(mixin, ClassReader.SKIP_CODE))
                     .filter(injector -> !List.of(0).equals(values(injector, "require").toList()))
                     .forEach(injector -> required.add(mixin + ": " + strings(injector, "method").toList()));
@@ -108,8 +109,8 @@ class MixinConfigTest {
                 .orElseThrow(() -> new AssertionError(mixin.name + " has no target class on the test classpath"));
     }
 
-    private static Stream<ViewerHook> hooks(ClassNode mixin) {
-        return injectors(mixin).flatMap(injector -> strings(injector, "method").map(method -> new ViewerHook(method, calledMethod(injector))));
+    private static Stream<OptionalHook> hooks(ClassNode mixin) {
+        return injectors(mixin).flatMap(injector -> strings(injector, "method").map(method -> new OptionalHook(method, calledMethod(injector))));
     }
 
     private static Stream<AnnotationNode> injectors(ClassNode mixin) {
@@ -135,16 +136,16 @@ class MixinConfigTest {
         return value instanceof List<?> list ? list.stream() : Stream.of(value);
     }
 
-    private record ViewerHook(String method, String calledMethod) {
-        private boolean fits(MethodNode viewerMethod) {
+    private record OptionalHook(String method, String calledMethod) {
+        private boolean fits(MethodNode otherMethod) {
             boolean everyOverload = this.method.endsWith("*");
             String expected = everyOverload ? this.method.substring(0, this.method.length() - 1) : this.method;
-            String actual = everyOverload ? viewerMethod.name : viewerMethod.name + viewerMethod.desc;
-            return expected.equals(actual) && (this.calledMethod == null || calls(viewerMethod));
+            String actual = everyOverload ? otherMethod.name : otherMethod.name + otherMethod.desc;
+            return expected.equals(actual) && (this.calledMethod == null || calls(otherMethod));
         }
 
-        private boolean calls(MethodNode viewerMethod) {
-            return Stream.of(viewerMethod.instructions.toArray())
+        private boolean calls(MethodNode otherMethod) {
+            return Stream.of(otherMethod.instructions.toArray())
                     .filter(MethodInsnNode.class::isInstance)
                     .map(MethodInsnNode.class::cast)
                     .anyMatch(call -> this.calledMethod.equals("L" + call.owner + ";" + call.name + call.desc));

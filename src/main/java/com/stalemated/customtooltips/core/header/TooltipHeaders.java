@@ -58,6 +58,14 @@ public final class TooltipHeaders {
         return withHeader;
     }
 
+    public static List<ClientTooltipComponent> withoutHeader(List<ClientTooltipComponent> components) {
+        if (components.isEmpty() || !(components.get(0) instanceof TooltipHeader header)) return components;
+
+        List<ClientTooltipComponent> lines = new ArrayList<>(header.title());
+        lines.addAll(components.subList(1, components.size()));
+        return lines;
+    }
+
     private static Below belowTitle(List<ClientTooltipComponent> body, boolean wantsSeparator) {
         if (body.isEmpty()) return Below.NOTHING;
         return wantsSeparator ? Below.SEPARATOR : Below.LINES;

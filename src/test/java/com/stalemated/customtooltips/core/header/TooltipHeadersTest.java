@@ -90,6 +90,17 @@ class TooltipHeadersTest {
         assertSame(withHeader, TooltipHeaders.withHeader(withHeader, MODEL, true));
     }
 
+    @Test
+    void takingTheHeaderAwayGivesTheTooltipItsLinesBack() {
+        List<ClientTooltipComponent> components = List.of(NAME, LORE);
+        TooltipHeader wrappedName = new ItemTooltipHeader(List.of(NAME, NAME), MODEL, Below.SEPARATOR);
+
+        assertEquals(components, TooltipHeaders.withoutHeader(TooltipHeaders.withHeader(components, MODEL, true)));
+        assertEquals(List.of(NAME, NAME, LORE), TooltipHeaders.withoutHeader(List.of(wrappedName, LORE)));
+        assertSame(components, TooltipHeaders.withoutHeader(components));
+        assertEquals(List.of(), TooltipHeaders.withoutHeader(List.of()));
+    }
+
     //? if fabric {
     @Test
     void theHeaderIsLeftToAModThatDrawsItsOwn() {
