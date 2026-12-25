@@ -16,6 +16,7 @@
     "compat.emi.EmiRenderHelperMixin",
     "compat.jei.JeiRenderHelperMixin",
     "compat.legendarytooltips.LegendaryTooltipsBorderMixin",
+    "compat.modernfix.SimpleItemModelViewMixin",
     "compat.rei.ReiOverlayMixin",
     "compat.simplytooltips.SimplyTooltipsRendererMixin"
   ],

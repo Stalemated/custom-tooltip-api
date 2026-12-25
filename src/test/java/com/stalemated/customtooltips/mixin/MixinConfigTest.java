@@ -45,6 +45,7 @@ class MixinConfigTest {
     private static final List<String> OPTIONAL_HOOKS = List.of(
             "com.stalemated.customtooltips.mixin.client.compat.emi.EmiRenderHelperMixin",
             "com.stalemated.customtooltips.mixin.client.compat.jei.JeiRenderHelperMixin",
+            "com.stalemated.customtooltips.mixin.client.compat.modernfix.SimpleItemModelViewMixin",
             "com.stalemated.customtooltips.mixin.client.compat.rei.ReiOverlayMixin",
             "com.stalemated.customtooltips.mixin.client.compat.simplytooltips.SimplyTooltipsRendererMixin");
     //?}

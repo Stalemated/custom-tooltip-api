@@ -21,13 +21,25 @@ public record ItemModelBox(ItemStack stack) {
 
     private static final int FULL_TURN = 360;
     private static final ScrollClock TURN_CLOCK = new ScrollClock();
+    private static boolean turningItem;
+
+    public static boolean isTurningItem() {
+        return turningItem;
+    }
 
     void draw(GuiGraphics graphics, int x, int y, int tooltipBorder) {
         int left = x + MARGIN;
         int top = y + MARGIN;
         graphics.fill(left + 1, top + 1, left + SIZE - 1, top + SIZE - 1, INSIDE);
         graphics.renderOutline(left, top, SIZE, SIZE, TooltipColors.scaleAlpha(tooltipBorder, BORDER_OPACITY));
-        if (ItemIcons.canDraw(this.stack)) drawItem(graphics, left + 1, top + 1);
+        if (!ItemIcons.canDraw(this.stack)) return;
+
+        turningItem = true;
+        try {
+            drawItem(graphics, left + 1, top + 1);
+        } finally {
+            turningItem = false;
+        }
     }
 
     private void drawItem(GuiGraphics graphics, int x, int y) {
