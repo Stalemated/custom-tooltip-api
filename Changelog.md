@@ -1,5 +1,34 @@
 # Changelog
 
+## 6.1.0
+
+**CTA can now draw item models, separators, shadows and frames in your tooltips, and everything it draws also shows in EMI, JEI and REI. It needs S-Lib 4.1.2 or later.**
+
+### Additions
+
+#### New Options screen, opened from the tooltip list. All of these start turned off:
+- Item model: a rotating model of the item in a box next to its name, for equipment, for every item, or for the items and tags you choose. Each entry can also show or hide it
+- Title separator: a line under the item's name, in the color of the tooltip's border
+- Shadow
+- Rarity border: the border takes the color of the item's rarity, unless an entry sets its own
+
+#### Also new:
+- Frames: decorate the corners of a tooltip and the center of its top and bottom edges with your own images. Drop them into `config/custom_tooltip_api/frames/` and pick one in the edit screen. The README on GitHub explains how to make them
+- Entries can target items by rarity, for example `rarity:epic` or `!rarity:common`
+- Compatibility with EMI (1.1.19 or newer), JEI (15.8.0.17 or newer on 1.20.1) and REI
+- Tierify tooltips can have the item model, the separator and the shadow, and items with a tier keep Tierify's frame and colors in EMI, JEI and REI
+
+### Changes
+
+- "Align Icons" and "Double Click to select text" are now in the Options screen
+- Legendary Tooltips, Tooltip Overhaul, Obscure Tooltips and Simply Tooltips keep their own look: CTA doesn't add its new decorations on top of what they draw
+- If you use Smart Tooltip Scroll, update it to 3.1.0. Older versions can't wrap or scroll long names when the item model or the separator is on
+
+### API
+
+- `frame`, `itemModel`, `dynamicFrame` and `dynamicBorderColors` in the tooltip builder. The dynamic ones pick the frame or the border for each item while its tooltip is drawn
+- `TooltipHeader` lets mods that wrap, center or scroll the item's name do it without losing the item model and the separator
+
 ## 6.0.0
 
 **CTA now needs S-Lib 4.1.0 or later.**

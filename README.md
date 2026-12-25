@@ -1,76 +1,95 @@
 # Custom Tooltip API
 
-**Custom Tooltip API** is a client-side Minecraft mod and developer library for item tooltips. Add custom lore, live item data, animated gradients, and custom backgrounds.
+**Custom Tooltip API (CTA)** is a client-side Minecraft mod and developer library for item tooltips. It lets you change how item tooltips look and what they say: lore, live item data, animated gradients, backgrounds, frames, and more. 
 
-You don't need to write code: everything can be set up in game or in the config file. Mods that want to add their own tooltips can use the **Developer API**.
+You don't need to write any code, everything can be set up in game or in the config file. If you're a mod developer, there's also an [API](#developer-api).
 
-***
+---
 
 ## Features
 
-*   **Icon Alignment:** Align tooltip icons from external resource packs to the start of the line so the position stays consistent!
+- **Targets:** Pick items by id (`minecraft:diamond_sword`), tag (`#c:swords`), mod (`minecraft:*`), regex (`regex:.*_sword`), or rarity (`rarity:epic`), or use `*` for every item. Start with `!` to match everything else (`!#c:swords`). The rarity is the one the tooltip shows, so it goes up when the item is enchanted.
+- **Text:** Write as many lines as you want and choose [where they go](#text-positions).
+- **Styles:** Solid colors, gradients that stay still, slide, or breathe, and rainbow. Colors can be hex codes (`#RRGGBB`), legacy codes (`&d`), or names (`blue`). Text can also be **bold**, _italic_, underlined, ~~strikethrough~~, and O̷͍̞͐͑b̷̻̌f̶̯̈u̸̲͗͐s̶̩̬͝c̵͎̊a̸̹̟̎ẗ̴͖̿e̴̟̪͊̈́ď̴̹̪ (obfuscated).
+- **Placeholders:** `%durability%`, `%weapon_damage%`, `%enchantments%`, and others get replaced with the item's real values. `<key:key.jump>` shows the key the player has bound, like `[Space]`, and `<translate:your.key>` shows a translation.
+- **Backgrounds and Borders:** Solid colors, gradients, or your own images (stretched, framed, or repeated), each with its own opacity. Animated images work too.
+- **Frames:** Put your own images on the corners of the tooltip and on the center of its top and bottom edges. [Here's how to make one](#frames).
+- **Item Model:** Shows the item spinning in a box next to its name, for equipment, for every item, or only for the ones you choose.
+- **Separator, Shadow, and Rarity Border:** A line under the item's name, a shadow behind the tooltip, and a border with the color of the item's rarity.
+- **Conditions:** Show a tooltip only if the item is damaged, enchanted, or unbreakable, or only while holding a key (Shift by default). You can also hide all the vanilla text.
+- **Icon Alignment:** Keeps the icons from resource packs at the start of the line, so the position stays consistent!
 
-*   **Advanced Targeting:** Target specific item IDs (`minecraft:diamond_sword`), tag groups (`#c:swords`), entire mod namespaces (`minecraft:*`), Regex patterns (`regex:.*_sword`), rarities (`rarity:epic`, the rarity the tooltip shows, which goes up when the item is enchanted), or every item at once (`*`). Start a target with `!` to match every other item (`!#c:swords`).
+### Text Positions
 
-*   **Dynamic Placeholders:** Embed real-time item data into your text using variables like `%durability%`, `%max_durability%`, `%weapon_damage%`, or `%enchantments%`. You can also embed keybind hints using the format `<key:key.jump>` -> `[Space]`.
+| Position        | Where the text goes                    |
+|-----------------|----------------------------------------|
+| Insert (Top)    | Right below the item's name            |
+| Insert (Bottom) | At the end of the tooltip              |
+| Prepend         | At the start of the line you choose    |
+| Append          | At the end of the line you choose      |
+| Replace Name    | Instead of the item's name             |
+| Replace Line    | Instead of the line you choose         |
+| Replace All     | Instead of the entire tooltip          |
 
-*   **Multi-line Support (Lore):** Add entire paragraphs of lore or skill descriptions.
+---
 
-*   **Visual Effects & Gradients:**
+## In-Game Editor
 
-    *   **Rainbow:** Animated rainbow effect.
-    *   **Slide Gradient:** Two-color gradients that flow through the text.
-    *   **Breathing Gradient:** A smooth pulse between two colors.
-    *   **Static Gradient & Solid:** Fixed gradients or traditional solid text.
-    *   **Colors:** Hex codes (e.g. `#RRGGBB`), legacy codes (e.g. `&d`) or Minecraft color names (e.g. `blue`).
+Open it from Mod Menu (Fabric), from the mods list (Forge and NeoForge), or with the **Open Config** key, which has to be bound in the controls first.
 
-*   **Custom Backgrounds & Borders:** Solid, Gradient, Texture (Stretch), Texture (Framed / Nine-Slice) or Texture (Repeating) modes, with a separate opacity for the background and the border. Drop any `.png` (with an optional `.mcmeta` for animations) into `config/custom_tooltip_api/backgrounds/`, press F3+T, and pick it in the tooltip's options.
+- Hold `Ctrl` while editing to see a live preview of your tooltip
+- The **Options** button has the settings that apply to every tooltip: item model, separator, shadow, rarity border, and icon alignment. They're all off by default
+- Entries can be reordered, sorted, duplicated, disabled, and copied to your clipboard to share them
+- If several entries match the same item, all of their text shows up. For the background, border, frame, and item model, the entry further down the list wins
 
-*   **Custom Fonts:** Drop any `.ttf` font into `config/custom_tooltip_api/fonts/`, press F3+T, and pick it in the tooltip's options.
+---
 
-*   **Compatibility:** Custom backgrounds and borders also apply to **Tierify** tooltips (Fabric 1.20.1), and **Legendary Tooltips** uses the custom border color for its title separator and item model box.
+## Compatibility
 
-*   **Positioning:** Decide exactly where your text appears:
+- **EMI** (1.1.19+), **JEI** (15.8.0.17+ on 1.20.1), and **REI:** Items have the same tooltip there as in your inventory.
+- **Tierify** (Fabric 1.20.1): Backgrounds, borders, the item model, the separator, and the shadow also work in its tooltips. Each tier keeps its own frame and colors, even in recipe viewers.
+- **Legendary Tooltips**, **Tooltip Overhaul**, **Obscure Tooltips**, and **Simply Tooltips:** These mods have their own look, so CTA doesn't add its item model, separator, frames, shadow, or rarity border to the tooltips they draw. If you turn them off in their config, CTA adds them again.
+  - Legendary Tooltips has a switch for each part, so CTA only leaves out the ones that are on. The item model and the separator count as one
+  - Legendary Tooltips also uses your border color for its own separator and item model
 
-    *   **Insert (Top):** Right below the item's name.
-    *   **Insert (Bottom):** At the very end of all descriptions.
-    *   **Prepend:** At the start of a specific line.
-    *   **Append:** At the end of a specific line.
-    *   **Replace Name:** Swap the item's default name for your custom text.
-    *   **Replace Line:** Replace a specific line with your custom text.
-    *   **Replace All:** Completely clear the original tooltip and show only yours.
+---
 
-*   **Several Entries per Item:** Every entry that matches an item adds its text, in list order. For the background and the border, the last entry that sets them wins, so an entry further down the list overrides the ones above it.
+## For Modpack Makers
 
-*   **Visibility Conditions:** Show a tooltip only when an item is Damaged, Enchanted, or Unbreakable. Use **Requires Keybind** mode to hide tooltips until the player holds a configurable key, and **Hide Vanilla Tooltip** to show only your text.
+Everything is inside `config/custom_tooltip_api/`, so it ships with your modpack:
 
-*   **Text Modifiers:** Full support for **Bold**, _Italic_, Underlined, ~~Strikethrough~~, and O̷͍̞͐͑b̷̻̌f̶̯̈u̸̲͗͐s̶̩̬͝c̵͎̊a̸̹̟̎ẗ̴͖̿e̴̟̪͊̈́ď̴̹̪ (obfuscated) text.
+- `config.json5`: Your tooltips and options. You can edit it by hand, but if you save from the game, your comments in the file are lost
+- `backgrounds/`: `.png` images, with an optional `.mcmeta` to animate them
+- `fonts/`: `.ttf` fonts
+- `frames/`: A `.png` and a `.json` for each frame
+- `external_backgrounds.json5`: Adds images from other mods or resource packs to the background list. It takes texture ids or entire folders
 
-***
+If you add or change an image or a font, press F3+T to load it without restarting.
 
-## In-Game Interface (GUI)
+### Frames
 
-*   Manage all your tooltips from **Mod Menu** (Fabric), the mods list (Forge and NeoForge) or the **Open Config** key, which you can bind in Controls. No need to manually edit files unless you want to. The edit screen and the config button in the mods list need **YACL**; without it, the key still opens the list.
+A frame is a `.png` and a `.json` with the same name. It has up to six pieces: `top_left`, `top`, `top_right`, `bottom_left`, `bottom`, and `bottom_right`. For each one, write which part of the image it uses, in pixels. `x` and `y` are optional and move the piece:
 
-*   Hold `CTRL` in the edit screen for a **Live Preview** of your tooltip.
+```json
+{
+  "top_left": { "u": 0, "v": 0, "width": 8, "height": 8, "x": -2, "y": -2 },
+  "top": { "u": 8, "v": 0, "width": 48, "height": 8, "y": -5 },
+  "top_right": { "u": 56, "v": 0, "width": 8, "height": 8, "x": 2, "y": -2 }
+}
+```
 
-*   Copy/paste entries to clipboard, reorder, duplicate, enable/disable, and sort by manual order, by name and tag, or with disabled entries first.
+Put `relic.png` and `relic.json` in the `frames` folder, press F3+T, and pick the frame in the edit screen. In the config file it's `"frame": "custom_tooltip_api:relic"`.
 
-***
+Mods and resource packs can add frames too:
 
-## For Modpack Creators
-
-The mod generates a `custom_tooltip_api/config.json5` file in your `config` folder. You can edit it by hand, but saving from the game rewrites it, so your own comments are lost.
-
-Drop custom backgrounds into `config/custom_tooltip_api/backgrounds/` and custom fonts into `config/custom_tooltip_api/fonts/`. They live in the config folder, so they ship with your modpack, and F3+T loads new or changed files without a restart.
-
-To offer textures from other mods or resource packs in the background list, add their ids or folders to `config/custom_tooltip_api/external_backgrounds.json5`.
+- The `.json` goes in `assets/<namespace>/custom_tooltip_api/frames/`
+- The `.png` goes in `assets/<namespace>/textures/gui/tooltip_frames/`. If you want to use an image from another folder, add `"texture": "examplemod:textures/gui/relic_border.png"` to the `.json`
 
 ---
 
 ## Developer API
 
-Register tooltips and custom placeholders from code using the fluent Builder API:
+Add tooltips and placeholders from code:
 
 ```java
 // Dynamic tooltip that reads live NBT/state every frame
@@ -92,34 +111,72 @@ CustomTooltipApi.builder("minecraft:diamond_sword")
 CustomTooltipApi.registerPlaceholder("mana", stack -> getManaAmount(stack));
 ```
 
-API entries show up in the player's tooltip list, where they can be disabled. They apply before the player's own entries, so a player can override their background and border. Give each entry an id with `.id("yourmod:name")`: the player's choice to disable it is saved under that id. The builder's javadoc lists every option.
+Give each entry an id with `.id("yourmod:name")`. Players see your entries in their tooltip list and can disable them, and that choice is saved with the id. Their own entries go after yours, so they can also override your background and border.
+
+Every option is in `TooltipBuilder`.
+
+### Frames, Borders, and the Item Model
+
+Entries don't need text. This one gives all the relics of a mod their own frame, and shows the item model:
+
+```java
+CustomTooltipApi.builder("#examplemod:relics")
+    .id("examplemod:relic_look")
+    .frame("examplemod:relic")
+    .itemModel(true)
+    .register();
+```
+
+If the look depends on the item's data, use the dynamic versions. They run every time the tooltip is drawn, and `null` leaves the frame or the border as it was:
+
+```java
+CustomTooltipApi.builder("*")
+    .id("examplemod:tier_look")
+    .displayCondition(stack -> Tiers.of(stack) != null)
+    .dynamicFrame(stack -> Tiers.of(stack).frame())
+    .dynamicBorderColors(stack -> Tiers.of(stack).borderColors())
+    .register();
+```
+
+`dynamicFrame` returns the id of a frame, and `dynamicBorderColors` returns a list with the top and bottom colors.
+
+### Mods That Change the Tooltip's Layout
+
+When the item model or the separator is on, the first component of the tooltip is a `TooltipHeader`. It has the lines of the item's name, and it draws the box and the separator. If your mod wraps, centers, or scrolls the name, change the title and keep the header:
+
+```java
+if (components.get(0) instanceof TooltipHeader header) {
+    components.set(0, header.withTitle(layOutTitle(header.title())));
+}
+```
+
+- `title()` has one component for each line of the name, so there can be more than one
+- `modelWidth()` is the space the box takes to the left of the name, or 0 if there's no box
+- The height of the header already includes the separator
+
+CTA adds the header at the start of `GuiGraphics.renderTooltipInternal` with mixin priority 900, so a mixin with the default priority already gets it.
 
 ---
 
 ## Building from Source
 
-Starting from v4.0.0, CTA depends on **S-Lib**, which must be published to your local Maven repository before compiling.
+Building needs JDK 25 and S-Lib in your mavenLocal, or set `slibLocal=false` in `gradle.properties` to pull it from Modrinth's Maven.
 
-#### 1. Clone and Publish S-Lib
+If going the first route, publish S-Lib first with `./gradlew publishToMavenLocal` in the [S-Lib repository](https://github.com/Stalemated/s-lib).
+
+Build every version (this takes a while):
+
 ```bash
-git clone https://github.com/Stalemated/s-lib.git
-cd s-lib
-# Publish to maven local
-gradlew.bat publishToMavenLocal # (Windows)
-./gradlew publishToMavenLocal   # (Linux/macOS)
-cd ..
+./gradlew build
 ```
 
-#### 2. Clone CTA and Build
+Or only one:
+
 ```bash
-git clone https://github.com/Stalemated/custom-tooltip-api.git
-cd custom-tooltip-api
-# Build the mod
-gradlew.bat build # (Windows)
-./gradlew build   # (Linux/macOS)
+./gradlew :1.20.1-fabric:build
 ```
 
-The project builds every supported version with Stonecutter, which takes a while. To build a single one, name it: `./gradlew :1.20.1-fabric:build`. Output jars are in `versions/<minecraft>-<loader>/build/libs/`.
+The jars are in `versions/<minecraft>-<loader>/build/libs/`.
 
 ---
 
@@ -135,8 +192,9 @@ The project builds every supported version with Stonecutter, which takes a while
 
 ## Dependencies
 
-- [S-Lib](https://github.com/Stalemated/s-lib) (required)
-- [YACL](https://www.curseforge.com/minecraft/mc-mods/yacl) (optional, needed to edit and add tooltips in game)
+- [S-Lib](https://github.com/Stalemated/s-lib) 4.1.2 or newer
+- **Optional:** [YACL](https://www.curseforge.com/minecraft/mc-mods/yacl) to add and edit tooltips in game. Without it, you can still see the list and edit the config file
+
 #### Fabric only
-- [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) (required)
-- [ModMenu](https://www.curseforge.com/minecraft/mc-mods/modmenu) (optional)
+- [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api)
+- **Optional:** [Mod Menu](https://www.curseforge.com/minecraft/mc-mods/modmenu) for the config button
