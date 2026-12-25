@@ -192,7 +192,7 @@ The jars are in `versions/<minecraft>-<loader>/build/libs/`.
 
 ## Dependencies
 
-- [S-Lib](https://github.com/Stalemated/s-lib) 4.1.2 or newer
+- [S-Lib](https://github.com/Stalemated/s-lib) 4.2.0 or newer
 - **Optional:** [YACL](https://www.curseforge.com/minecraft/mc-mods/yacl) to add and edit tooltips in game. Without it, you can still see the list and edit the config file
 
 #### Fabric only

@@ -50,7 +50,7 @@ You can add tooltips and placeholders from code, with text and looks that change
 
 ## Dependencies
 
-- [S-Lib](https://modrinth.com/mod/s-lib) 4.1.2 or newer
+- [S-Lib](https://modrinth.com/mod/s-lib) 4.2.0 or newer
 - Fabric only: [Fabric API](https://modrinth.com/mod/fabric-api)
 - **Optional:** [YACL](https://modrinth.com/mod/yacl) to add and edit tooltips in game. Without it, you can still see the list and edit the config file
 - **Optional, Fabric only:** [Mod Menu](https://modrinth.com/mod/modmenu) for the config button

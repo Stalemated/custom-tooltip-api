@@ -18,7 +18,7 @@ deps.jupiter = "6.1.3"
 deps.slf4j = "2.0.7"
 deps.log4j = "2.19.0"
 
-deps.slib = "4.1.2"
+deps.slib = "4.2.0"
 deps.jankson = "1.2.3"
 
 publish.modrinth_id = "RGKUGobH"
@@ -33,10 +33,11 @@ dev.tierify = true
 dev.legendary_tooltips = false
 dev.tooltip_overhaul = false
 dev.obscure_tooltips = false
-dev.simply_tooltips = true
+dev.simply_tooltips = false
 dev.emi = true
 dev.jei = false
 dev.rei = false
+dev.spellblades = true
 
 
 ["1.20.1"]
@@ -66,6 +67,13 @@ deps.jei = "maven.modrinth:jei:XgC44Ayp"
 deps.mezz_config = "maven.modrinth:mezzconfig:u7YbT4Xy"
 deps.rei = "maven.modrinth:rei:12.1.785+fabric"
 deps.architectury = "maven.modrinth:architectury-api:9.2.14+fabric"
+deps.spellblades = "maven.modrinth:spellblades-and-such:2.3.0+1.20.1"
+deps.azurelib = "maven.modrinth:azurelib:s06haAvm"
+deps.spell_engine = "maven.modrinth:spell-engine:0.15.12+1.20.1"
+deps.spell_power = "maven.modrinth:spell-power:0.12.0+1.20.1"
+deps.extra_spell_attributes = "maven.modrinth:extra-rpg-attributes:1.3.2"
+deps.player_animator = "maven.modrinth:playeranimator:1.0.2-rc1+1.20-fabric"
+deps.trinkets = "maven.modrinth:trinkets:3.7.2"
 runtime.tierify = ["tierify", "necronomicon", "cloth_config"]
 runtime.legendary_tooltips = ["legendary_tooltips", "iceberg", "prism", "forge_config_api_port"]
 runtime.tooltip_overhaul = ["tooltip_overhaul"]
@@ -74,6 +82,7 @@ runtime.simply_tooltips = ["simply_tooltips", "architectury", "fzzy_config", "fa
 runtime.emi = ["emi"]
 runtime.jei = ["jei", "mezz_config"]
 runtime.rei = ["rei", "architectury", "cloth_config"]
+runtime.spellblades = ["spellblades", "azurelib", "spell_engine", "spell_power", "extra_spell_attributes", "player_animator", "trinkets", "cloth_config"]
 
 [forge."1.20.1"]
 mod.mc_compat = "[1.20.1]"

@@ -2,7 +2,7 @@
 
 ## 6.1.0
 
-**CTA can now draw item models, separators, shadows and frames in your tooltips, and everything it draws also shows in EMI, JEI and REI. It needs S-Lib 4.1.2 or later.**
+**CTA can now draw item models, separators, shadows and frames in your tooltips, and everything it draws also shows in EMI, JEI and REI. It needs S-Lib 4.2.0 or later.**
 
 ### Additions
 
