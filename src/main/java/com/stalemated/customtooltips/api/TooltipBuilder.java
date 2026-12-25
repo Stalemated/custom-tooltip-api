@@ -74,7 +74,7 @@ public interface TooltipBuilder {
     /**
      * Sets the colors used by the tooltip style.
      * <p>
-     * Accepts hex codes (e.g., "#FF0000", "0x00FF00", "x0000FF", "FFFFFF"), Minecraft color names (e.g., "red", "blue") or legacy color codes (e.g., "&4", "&c").
+     * Accepts hex codes (e.g., "#FF0000", "0x00FF00", "x0000FF", "FFFFFF"), Minecraft color names (e.g., "red", "blue") or legacy color codes (e.g., {@code &4}, {@code &c}).
      *
      * @param colors The colors to apply (1 or 2 depending on the style).
      * @return This builder instance.
@@ -87,7 +87,7 @@ public interface TooltipBuilder {
     /**
      * Sets the colors used by the tooltip style from a list.
      * <p>
-     * Accepts hex codes (e.g., "#FF0000", "0x00FF00", "x0000FF", "FFFFFF"), Minecraft color names (e.g., "red", "blue") or legacy color codes (e.g., "&4", "&c").
+     * Accepts hex codes (e.g., "#FF0000", "0x00FF00", "x0000FF", "FFFFFF"), Minecraft color names (e.g., "red", "blue") or legacy color codes (e.g., {@code &4}, {@code &c}).
      *
      * @param colors A list of colors strings.
      * @return This builder instance.
@@ -116,7 +116,7 @@ public interface TooltipBuilder {
     /**
      * Sets the border colors used by the tooltip.
      * <p>
-     * Accepts ARGB hex codes (e.g., "#FAFF0000", "0x8000FF00", "xFF0000FF", "DDFFFFFF"), Minecraft color names (e.g., "red", "blue") or legacy color codes (e.g., "&4", "&c").
+     * Accepts ARGB hex codes (e.g., "#FAFF0000", "0x8000FF00", "xFF0000FF", "DDFFFFFF"), Minecraft color names (e.g., "red", "blue") or legacy color codes (e.g., {@code &4}, {@code &c}).
      *
      * @param colors The colors to apply (2 colors, start and end).
      * @return This builder instance.
@@ -129,7 +129,7 @@ public interface TooltipBuilder {
     /**
      * Sets the border colors used by the tooltip from a list.
      * <p>
-     * Accepts ARGB hex codes (e.g., "#FAFF0000", "0x8000FF00", "xFF0000FF", "DDFFFFFF"), Minecraft color names (e.g., "red", "blue") or legacy color codes (e.g., "&4", "&c").
+     * Accepts ARGB hex codes (e.g., "#FAFF0000", "0x8000FF00", "xFF0000FF", "DDFFFFFF"), Minecraft color names (e.g., "red", "blue") or legacy color codes (e.g., {@code &4}, {@code &c}).
      *
      * @param colors A list of color strings (2 colors, start and end).
      * @return This builder instance.
@@ -158,7 +158,7 @@ public interface TooltipBuilder {
     /**
      * Sets the background colors used by the tooltip.
      * <p>
-     * Accepts ARGB hex codes (e.g., "#FAFF0000", "0x8000FF00", "xFF0000FF", "DDFFFFFF"), Minecraft color names (e.g., "red", "blue") or legacy color codes (e.g., "&4", "&c").
+     * Accepts ARGB hex codes (e.g., "#FAFF0000", "0x8000FF00", "xFF0000FF", "DDFFFFFF"), Minecraft color names (e.g., "red", "blue") or legacy color codes (e.g., {@code &4}, {@code &c}).
      *
      * @param colors The colors to apply (2 colors, start and end).
      * @return This builder instance.
@@ -171,7 +171,7 @@ public interface TooltipBuilder {
     /**
      * Sets the background colors used by the tooltip from a list.
      * <p>
-     * Accepts ARGB hex codes (e.g., "#FAFF0000", "0x8000FF00", "xFF0000FF", "DDFFFFFF"), Minecraft color names (e.g., "red", "blue") or legacy color codes (e.g., "&4", "&c").
+     * Accepts ARGB hex codes (e.g., "#FAFF0000", "0x8000FF00", "xFF0000FF", "DDFFFFFF"), Minecraft color names (e.g., "red", "blue") or legacy color codes (e.g., {@code &4}, {@code &c}).
      *
      * @param colors A list of colors strings.
      * @return This builder instance.
@@ -184,7 +184,7 @@ public interface TooltipBuilder {
     /**
      * Sets the background type used by the tooltip.
      *
-     * @param backgroundType The background type (SOLID, GRADIENT, TEXTURE).
+     * @param backgroundType The {@link BackgroundType} (SOLID, GRADIENT, SIMPLE_TEXTURE, TEXTURE, REPEATING_TEXTURE).
      * @return This builder instance.
      */
     TooltipBuilder backgroundType(BackgroundType backgroundType);
@@ -219,12 +219,53 @@ public interface TooltipBuilder {
      */
     TooltipBuilder backgroundScale(int backgroundScale);
 
+    /**
+     * Sets the frame drawn around the tooltip.
+     * <p>
+     * The id uses the {@code namespace:path} format; frames placed in the config folder use
+     * {@code custom_tooltip_api:<name>}. If the frame does not exist, a warning is logged once
+     * and no frame is drawn.
+     *
+     * @param frameId The frame id, as {@code namespace:path}.
+     * @return This builder instance.
+     * @throws IllegalArgumentException If {@code frameId} is {@code null} or not a valid {@code namespace:path} id.
+     */
     TooltipBuilder frame(String frameId);
 
+    /**
+     * Sets a dynamic frame provider evaluated for the item each time the tooltip is rendered.
+     * <p>
+     * If the provider returns {@code null}, the frame from earlier matching entries is kept.
+     * When set, {@link #frame(String)} on this same entry is ignored.
+     *
+     * @param provider A function taking the hovered {@link ItemStack} and returning the frame id, or {@code null}.
+     * @return This builder instance.
+     */
     TooltipBuilder dynamicFrame(Function<ItemStack, ResourceLocation> provider);
 
+    /**
+     * Sets a dynamic border color provider evaluated for the item each time the tooltip is rendered.
+     * <p>
+     * The returned list should hold the top and bottom border colors. Returning {@code null} or an
+     * empty list leaves the border unchanged; if either color is missing, the vanilla color is used
+     * for it. When set, {@link #borderColors(Color...)} / {@link #borderColorsList(List)} on this
+     * same entry is ignored.
+     *
+     * @param provider A function taking the hovered {@link ItemStack} and returning up to two border colors, or {@code null}.
+     * @return This builder instance.
+     */
     TooltipBuilder dynamicBorderColors(Function<ItemStack, List<Color>> provider);
 
+    /**
+     * Overrides whether the item model box is shown in the tooltip header.
+     * <p>
+     * {@code true} shows the box and {@code false} hides it, whatever the player's options say.
+     * A later matching entry can still override it. When not called, the player's options control it.
+     * Only has an effect on Minecraft versions prior to 1.21.2.
+     *
+     * @param itemModel {@code true} to show the item model box, {@code false} to hide it.
+     * @return This builder instance.
+     */
     TooltipBuilder itemModel(boolean itemModel);
 
     /**
@@ -296,9 +337,9 @@ public interface TooltipBuilder {
     TooltipBuilder obfuscated(boolean obfuscated);
 
     /**
-     * Makes the tooltip only visible when the player is holding the Shift key.
+     * Makes the tooltip only visible while the player holds the Show Extended Tooltips key (Shift by default).
      *
-     * @param requireKeybind True to require the Shift key.
+     * @param requireKeybind True to require the key.
      * @return This builder instance.
      */
     TooltipBuilder requireKeybind(boolean requireKeybind);

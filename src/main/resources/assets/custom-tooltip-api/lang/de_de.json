@@ -54,7 +54,7 @@
   "customtooltips.group.item_model": "Item-Modell",
 
   "customtooltips.option.target": "Ziel",
-  "customtooltips.option.target.desc": "Akzeptiert exakte IDs §c(minecraft:apple)§f, tags §6(#c:swords)§f, Namensräume §e(minecraft:*)§f, regex §a(regex:.*_sword)§f, oder alle Gegenstände §b(*)§f und Verneinungen §c(!)§f.\n\n§eNotiz:§r§f Tags sind welt-spezifisch und wird erst nach dem Laden eine Welt in der Auswahlliste angezeigt.",
+  "customtooltips.option.target.desc": "Akzeptiert exakte IDs §c(minecraft:apple)§f, tags §6(#c:swords)§f, Namensräume §e(minecraft:*)§f, regex §a(regex:.*_sword)§f, Seltenheiten §d(rarity:epic)§f, oder alle Gegenstände §b(*)§f und Verneinungen §c(!)§f.\n\n§eNotiz:§r§f Tags sind welt-spezifisch und wird erst nach dem Laden eine Welt in der Auswahlliste angezeigt.",
   "customtooltips.option.text": "Nutzerdefinierter Text",
   "customtooltips.option.text.desc": "Mehrere Zeilen an Text sind möglich\n\nInline-Farbe/Formattierungs Codes (bsp., §c&c§r, §l&l§r) funktioniert nur mit dem Solid Stil. Verwende die untere schaltfläche, um den Text mit Farbverläufen zu formatieren. Schreibe §b&&c§r, um §b&c§r als Text anzuzeigen.\n\n§eTip:§r Nutze dynamische Platzhalter wie §b%max_durability%§r, §b%weapon_damage%§r oder §b%enchantments%§r, und bette Übersetzungen und Tastenkombinationen mit §b<translate:translation.key>§r und §b<key:translation.key>§r ein (bsp. §b<key:key.forward>§r -> §b[W]§r).\n\n§eNotiz:§r Die vollständige Liste der Platzhalter findest du auf der Wiki-Seite des Mods! (WIP)",
   "customtooltips.option.style": "Stil",

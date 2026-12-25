@@ -1,5 +1,17 @@
 package com.stalemated.customtooltips.api.enums;
 
+/**
+ * Color and animation style applied to a tooltip's text.
+ */
 public enum TooltipStyle {
-    SOLID, STATIC_GRADIENT, SLIDE_GRADIENT, BREATHING_GRADIENT, RAINBOW
+    /** Single solid color. */
+    SOLID,
+    /** Static gradient across the text. */
+    STATIC_GRADIENT,
+    /** Animated gradient sliding along the text. */
+    SLIDE_GRADIENT,
+    /** Animated gradient pulsing between the configured colors. */
+    BREATHING_GRADIENT,
+    /** Animated rainbow cycle. */
+    RAINBOW
 }

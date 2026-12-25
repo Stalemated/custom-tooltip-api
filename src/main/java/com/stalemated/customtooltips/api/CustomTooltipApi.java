@@ -21,7 +21,7 @@ public class CustomTooltipApi {
      * Registers a built {@link TooltipEntry} into the active tooltip registry.
      * Tooltips registered this way are volatile and will be applied instantly.
      * <p>
-     * <b>Tip:</b> You can use {@code TooltipEntry.builder(...).register()} to build and register in a single chain.
+     * <b>Tip:</b> You can use {@code CustomTooltipApi.builder(...).register()} to build and register in a single chain.
      *
      * @param entry The TooltipEntry object to register.
      * @throws IllegalArgumentException If a tooltip with the same {@link TooltipBuilder#id(String) id} is already registered.

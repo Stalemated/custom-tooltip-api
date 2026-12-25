@@ -54,7 +54,7 @@
   "customtooltips.group.item_model": "Item Model",
 
   "customtooltips.option.target": "Target",
-  "customtooltips.option.target.desc": "Accepts exact IDs §c(minecraft:apple)§f, tags §6(#c:swords)§f, namespaces §e(minecraft:*)§f, regex §a(regex:.*_sword)§f, all items §b(*)§f and negation §c(!)§f.\n\n§eNote:§r§f Tags are world-specific and will only appear in the dropdown after loading a world.",
+  "customtooltips.option.target.desc": "Accepts exact IDs §c(minecraft:apple)§f, tags §6(#c:swords)§f, namespaces §e(minecraft:*)§f, regex §a(regex:.*_sword)§f, rarities §d(rarity:epic)§f, all items §b(*)§f and negation §c(!)§f.\n\n§eNote:§r§f Tags are world-specific and will only appear in the dropdown after loading a world.",
   "customtooltips.option.text": "Custom text",
   "customtooltips.option.text.desc": "Accepts multiple lines of text.\n\nInline color/formatting codes (e.g., §c&c§r, §l&l§r) only work with the Solid style. Use the toggles below for gradient text formatting. Write §b&&c§r to show §b&c§r as plain text.\n\n§eTip:§r Use dynamic placeholders like §b%max_durability%§r, §b%weapon_damage%§r or §b%enchantments%§r, and embed translations and keybinds using §b<translate:translation.key>§r and §b<key:translation.key>§r correspondingly (e.g. §b<key:key.forward>§r -> §b[W]§r).\n\n§eNote:§r Make sure you have setup your translations in a custom resource pack.",
   "customtooltips.option.style": "Style",
