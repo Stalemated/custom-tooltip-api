@@ -23,10 +23,18 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.Map;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class TooltipEntryTest {
+    @Test
+    void theIdOfAnEntryIsReadWithTheSameMethodInEveryVersion() {
+        String splitFromReplacements = "getIdent" + "ifier";
+
+        assertDoesNotThrow(() -> TooltipEntry.class.getMethod(splitFromReplacements));
+    }
+
     //? if fabric {
     @BeforeAll
     static void bootMinecraft() {

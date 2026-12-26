@@ -17,8 +17,8 @@ stonecutter parameters {
     }
 
     replacements {
-        string(current.parsed >= "1.21.11") {
-            replace("ResourceLocation", "Identifier")
+        regex(current.parsed >= "1.21.11") {
+            replace("\\bResourceLocation\\b", "Identifier", "\\bIdentifier\\b", "ResourceLocation")
         }
 
         string(current.parsed >= "26.1") {
