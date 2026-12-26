@@ -6,11 +6,11 @@
 
 ### Additions
 
-#### Global Options, all on by default, also when you update:
-- Item Model: shows a rotating model of the item next to its name, for equipment, every item, or the ones you choose. Entries can also show or hide it
-- Worn Armor: the model shows armor as worn instead of its icon, including armor from other mods
+#### Global Options, all on by default:
+- Item Model: shows a rotating model of the item next to its name, for equipment, every item, or the ones you choose
+- Worn Armor: the model shows armor as worn instead of its icon
 - Title Separator: a line under the item's name
-- Shadow
+- Shadow: a shadow is cast from the tooltip
 - Rarity Border: colors the border by rarity, unless an entry sets its own
 
 #### For entries:
@@ -20,7 +20,7 @@
 #### Compatibility:
 - EMI (1.1.19 or newer), JEI (15.8.0.17 or newer on 1.20.1) and REI. In EMI, also fluids and EMIffect's status effects
 - Tierify: items with a tier keep its frame and colors
-- Applied Energistics 2 terminals and ME Chests
+- AE2 terminals and ME Chests
 - Mods with their own item screens, like Modern Industrialization, Chipped, Patchouli, and the radial menus of Traveler's Tool Belt and Traveler's Backpack
 - Legendary Tooltips, Tooltip Overhaul, Obscure Tooltips and Simply Tooltips keep their own look
 
