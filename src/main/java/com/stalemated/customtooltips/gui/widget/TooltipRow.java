@@ -8,6 +8,7 @@ import com.stalemated.customtooltips.gui.TargetName;
 import com.stalemated.lib.helper.text.ScrollingTextRenderer;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 //? if >=26.1 {
 /*import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -51,7 +52,7 @@ public final class TooltipRow extends ContainerObjectSelectionList.Entry<Tooltip
         this.owner = owner;
         this.entry = entry;
         this.isDisabled = TooltipRegistry.isDisabled(entry);
-        this.target = TargetName.of(entry).getString() + (entry.apiEntry ? "  (" + entry.getIdentifier() + ")" : "");
+        this.target = ChatFormatting.BOLD + TargetName.of(entry).getString() + (entry.apiEntry ? ChatFormatting.RESET + "  (" + entry.getIdentifier() + ")" : "");
         this.summary = EntrySummary.of(entry);
         this.positionBox = new PositionBox(entry, index, owner.canMoveEntries());
         this.actions = new RowActionsWidget(owner.screen(), entry);
