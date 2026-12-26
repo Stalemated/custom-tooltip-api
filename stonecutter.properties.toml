@@ -2,7 +2,7 @@ mod.id = "customtooltips"
 mod.name = "Custom Tooltip API"
 mod.group = "com.stalemated.cta"
 mod.artifact = "custom_tooltip_api"
-mod.version = "6.1.0"
+mod.version = "6.1.0.3"
 mod.description = "A completely customizable, tag-based tooltip manager for developers and modpack makers."
 mod.author = "Stalemated"
 mod.sources = "https://github.com/Stalemated/custom-tooltip-api"
@@ -43,6 +43,7 @@ dev.ae2 = true
 dev.chipped = true
 dev.modern_industrialization = true
 dev.patchouli = true
+dev.travelers = true
 
 
 ["1.20.1"]
@@ -73,6 +74,8 @@ deps.resourcefullib = "maven.modrinth:resourceful-lib:UOdaYbhh"
 deps.modern_industrialization = "maven.modrinth:modern-industrialization:18Bcl0A4"
 deps.patchouli = "maven.modrinth:patchouli:nm6fiGRx"
 deps.botania = "maven.modrinth:botania:n4HwegBU"
+deps.travelertoolbelt = "maven.modrinth:traveler-tool-belt:5W5a4wy6"
+deps.travelersbackpack = "maven.modrinth:travelersbackpack:3asBYxI1"
 deps.fzzy_config = "maven.modrinth:fzzy-config:qkBkQTfU"
 deps.fabric_language_kotlin = "maven.modrinth:fabric-language-kotlin:ViT4gucI"
 deps.emi = "dev.emi:emi-fabric:1.1.24+1.20.1"
@@ -101,6 +104,7 @@ runtime.ae2 = ["ae2"]
 runtime.chipped = ["chipped", "athena", "resourcefullib"]
 runtime.modern_industrialization = ["modern_industrialization", "cloth_config"]
 runtime.patchouli = ["patchouli", "botania", "trinkets"]
+runtime.travelers = ["travelertoolbelt", "travelersbackpack", "forge_config_api_port", "trinkets", "cloth_config"]
 
 [forge."1.20.1"]
 mod.mc_compat = "[1.20.1]"
@@ -116,6 +120,8 @@ deps.simply_tooltips = "maven.modrinth:simply-tooltips:s87jNabF"
 deps.modernfix = "maven.modrinth:modernfix:3tOhOJc4"
 deps.ae2 = "maven.modrinth:ae2:QRpVsqDI"
 deps.guideme = "maven.modrinth:guideme:i7Tp1AHw"
+deps.travelertoolbelt = "maven.modrinth:traveler-tool-belt:dIIzttXf"
+deps.travelersbackpack = "maven.modrinth:travelersbackpack:GqbjKYf6"
 deps.emi = "dev.emi:emi-forge:1.1.24+1.20.1"
 deps.jei = "maven.modrinth:jei:8v3RFqan"
 deps.mezz_config = "maven.modrinth:mezzconfig:Jwr2EwNV"
@@ -130,6 +136,7 @@ runtime.jei = ["jei", "mezz_config"]
 runtime.rei = ["rei", "architectury", "cloth_config"]
 runtime.modernfix = ["modernfix"]
 runtime.ae2 = ["ae2", "guideme"]
+runtime.travelers = ["travelertoolbelt", "travelersbackpack"]
 
 
 ["1.20.4"]
@@ -197,6 +204,7 @@ deps.obscure_tooltips = "maven.modrinth:obscure-tooltips:o7tdcAy7"
 deps.fragmentum = "maven.modrinth:fragmentum:xaaQmZf2"
 deps.simply_tooltips = "maven.modrinth:simply-tooltips:JNwqmYnu"
 deps.modernfix = "maven.modrinth:modernfix:NnNX8LBn"
+deps.travelertoolbelt = "maven.modrinth:traveler-tool-belt:BFX1dvCw"
 deps.fzzy_config = "maven.modrinth:fzzy-config:zFccjYag"
 deps.fabric_language_kotlin = "maven.modrinth:fabric-language-kotlin:ViT4gucI"
 deps.emi = "dev.emi:emi-fabric:1.1.24+1.21.1"
@@ -212,6 +220,7 @@ runtime.emi = ["emi"]
 runtime.jei = ["jei", "mezz_config"]
 runtime.rei = ["rei", "architectury", "cloth_config"]
 runtime.modernfix = ["modernfix"]
+runtime.travelers = ["travelertoolbelt", "forge_config_api_port"]
 
 [neoforge."1.21.1"]
 mod.mc_compat = "[1.21, 1.21.1]"
@@ -226,6 +235,8 @@ deps.simply_tooltips = "maven.modrinth:simply-tooltips:Zb6dytvm"
 deps.modernfix = "maven.modrinth:modernfix:ujMe59ec"
 deps.ae2 = "maven.modrinth:ae2:7Ac6mXbf"
 deps.guideme = "maven.modrinth:guideme:QeYKsstN"
+deps.travelertoolbelt = "maven.modrinth:traveler-tool-belt:zSIKf8by"
+deps.travelersbackpack = "maven.modrinth:travelersbackpack:AhoYalvq"
 deps.fzzy_config = "maven.modrinth:fzzy-config:jRuOkBAG"
 deps.kotlin_for_forge = "maven.modrinth:kotlin-for-forge:9ZlVvei8"
 deps.emi = "dev.emi:emi-neoforge:1.1.24+1.21.1"
@@ -243,6 +254,7 @@ runtime.jei = ["jei", "mezz_config"]
 runtime.rei = ["rei", "architectury", "cloth_config"]
 runtime.modernfix = ["modernfix"]
 runtime.ae2 = ["ae2", "guideme"]
+runtime.travelers = ["travelertoolbelt", "travelersbackpack"]
 
 
 ["1.21.3"]

@@ -19,7 +19,7 @@ public final class RarityBorder {
         return color == null ? null : BorderColors.fadingFrom(color.getValue());
     }
 
-    private static Style nameStyle(Rarity rarity) {
+    static Style nameStyle(Rarity rarity) {
         //? if fabric && >=1.20.5 {
         /*return Style.EMPTY.withColor(rarity.color());
         *///?} elif fabric {

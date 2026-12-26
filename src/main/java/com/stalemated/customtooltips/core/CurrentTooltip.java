@@ -3,7 +3,9 @@ package com.stalemated.customtooltips.core;
 import com.stalemated.customtooltips.core.header.TitleSeparator;
 import com.stalemated.lib.util.state.SharedTooltipState;
 //? if <1.21.2 {
+import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 import net.minecraft.network.chat.Component;
 //?}
 import net.minecraft.network.chat.FormattedText;
@@ -55,9 +57,35 @@ public final class CurrentTooltip {
     }
 
     //? if <1.21.2 {
-    public static void renderLines(List<Component> lines, Runnable render) {
-        if (isStyled()) render.run();
-        else renderItem(ItemLines.stackOf(lines), render);
+    public static void renderLines(List<Component> lines, Consumer<List<Component>> render) {
+        if (isStyled() || lines.isEmpty()) {
+            render.accept(lines);
+            return;
+        }
+
+        ItemStack stack = ItemLines.stackOf(lines);
+        if (stack.isEmpty()) renderName(lines.get(0), name -> render.accept(withName(lines, name)));
+        else renderWithEntries(stack, () -> render.accept(lines));
+    }
+
+    public static void renderName(Component name, Consumer<Component> render) {
+        ItemStack stack = isStyled() ? ItemStack.EMPTY : ItemLines.stackNamed(name);
+        if (stack.isEmpty()) {
+            render.accept(name);
+            return;
+        }
+
+        Component shownName = ItemName.inTooltip(stack, name);
+        recordName(shownName);
+        renderWithEntries(stack, () -> render.accept(shownName));
+    }
+
+    private static List<Component> withName(List<Component> lines, Component name) {
+        if (name == lines.get(0)) return lines;
+
+        List<Component> named = new ArrayList<>(lines);
+        named.set(0, name);
+        return named;
     }
     //?}
 

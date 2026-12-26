@@ -45,12 +45,17 @@ public abstract class GuiGraphicsMixin {
     //? if <1.21.2 {
     @WrapMethod(method = "renderTooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;II)V")
     private void customtooltips$renderLinesWithEntry(Font font, List<Component> lines, Optional<TooltipComponent> image, int x, int y, Operation<Void> original) {
-        CurrentTooltip.renderLines(lines, () -> original.call(font, lines, image, x, y));
+        CurrentTooltip.renderLines(lines, shown -> original.call(font, shown, image, x, y));
+    }
+
+    @WrapMethod(method = "renderTooltip(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;II)V")
+    private void customtooltips$renderNameWithEntry(Font font, Component name, int x, int y, Operation<Void> original) {
+        CurrentTooltip.renderName(name, shown -> original.call(font, shown, x, y));
     }
 
     @WrapMethod(method = "renderComponentTooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;II)V")
     private void customtooltips$renderComponentLinesWithEntry(Font font, List<Component> lines, int x, int y, Operation<Void> original) {
-        CurrentTooltip.renderLines(lines, () -> original.call(font, lines, x, y));
+        CurrentTooltip.renderLines(lines, shown -> original.call(font, shown, x, y));
     }
     //?}
 

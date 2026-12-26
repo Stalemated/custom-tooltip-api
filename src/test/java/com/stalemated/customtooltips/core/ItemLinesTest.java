@@ -59,6 +59,23 @@ class ItemLinesTest {
     }
 
     @Test
+    void aModThatDrawsOnlyTheNameDrawsThatItem() {
+        Component name = Component.literal("Bow");
+        ItemLines.recordName(bow, name);
+
+        assertSame(bow, ItemLines.stackNamed(name));
+        assertTrue(ItemLines.stackNamed(Component.literal("Bow")).isEmpty());
+    }
+
+    @Test
+    void theNameOfAnotherItemDoesNotReplaceTheLinesBeingDrawn() {
+        ItemLines.record(bow, this.lines);
+        ItemLines.recordName(new ItemStack(Items.STICK), Component.literal("Stick"));
+
+        assertSame(bow, ItemLines.stackOf(this.lines));
+    }
+
+    @Test
     void linesMadeOnAnotherThreadDoNotReplaceTheOnesBeingDrawn() throws InterruptedException {
         ItemLines.record(bow, this.lines);
 

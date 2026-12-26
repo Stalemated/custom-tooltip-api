@@ -10,6 +10,7 @@
     "GuiGraphicsInvoker",
     "TooltipRenderUtilMixin",
     "RenderBuffersMixin",
+    "ItemStackMixin",
     "AbstractContainerScreenMixin",
     "GuiMixin",
     "StringControllerElementMixin",
