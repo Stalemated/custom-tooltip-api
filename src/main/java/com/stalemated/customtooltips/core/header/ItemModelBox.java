@@ -6,7 +6,6 @@ import com.mojang.math.Axis;
 import com.stalemated.customtooltips.config.CustomTooltipsConfigRegistry;
 import com.stalemated.customtooltips.core.TooltipColors;
 import com.stalemated.lib.client.ItemIcons;
-import com.stalemated.lib.util.math.ScrollClock;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.ItemStack;
 
@@ -20,7 +19,7 @@ public record ItemModelBox(ItemStack stack) {
     private static final float BORDER_OPACITY = 0.5f;
 
     private static final int FULL_TURN = 360;
-    private static final ScrollClock TURN_CLOCK = new ScrollClock();
+    private static final TurnClock TURN_CLOCK = new TurnClock();
     private static boolean turningItem;
 
     public static boolean isTurningItem() {
@@ -42,9 +41,7 @@ public record ItemModelBox(ItemStack stack) {
         }
     }
 
-    private void drawItem(GuiGraphics graphics, int x, int y) {
-        int degreesPerSecond = CustomTooltipsConfigRegistry.CONFIG.get().item_model_rotation_speed;
-        float degrees = degreesAfter(TURN_CLOCK.elapsedMillis(this.stack.getItem().hashCode()), degreesPerSecond);
+    private void drawIcon(GuiGraphics graphics, int x, int y, float degrees) {
         ModelCenter center = ModelCenters.of(this.stack);
 
         PoseStack pose = graphics.pose();
