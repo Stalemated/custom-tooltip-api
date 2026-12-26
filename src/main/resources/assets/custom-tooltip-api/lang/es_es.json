@@ -36,6 +36,8 @@
   "customtooltips.options_screen.option.item_model.value.off": "Apagado",
   "customtooltips.options_screen.option.item_model.value.equipment": "Equipo",
   "customtooltips.options_screen.option.item_model.value.all": "Todos",
+  "customtooltips.options_screen.option.item_model_worn_armor": "Armadura Puesta",
+  "customtooltips.options_screen.option.item_model_worn_armor.desc": "Muestra en la caja las armaduras como se ven puestas, en vez de su icono.\n\n§eNota:§r Si la armadura de un mod no se puede dibujar así, conserva su icono.",
   "customtooltips.options_screen.option.item_model_rotation_speed": "Velocidad de Giro",
   "customtooltips.options_screen.option.item_model_rotation_speed.desc": "Grados por segundo que gira el objeto de la caja. Con 0 se queda quieto.",
   "customtooltips.options_screen.option.item_model_targets": "Objetivos del Modelo",

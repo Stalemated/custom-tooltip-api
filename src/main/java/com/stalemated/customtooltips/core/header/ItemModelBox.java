@@ -4,6 +4,7 @@ package com.stalemated.customtooltips.core.header;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.stalemated.customtooltips.config.CustomTooltipsConfigRegistry;
+import com.stalemated.customtooltips.config.TooltipConfig;
 import com.stalemated.customtooltips.core.TooltipColors;
 import com.stalemated.lib.client.ItemIcons;
 import net.minecraft.client.gui.GuiGraphics;
@@ -31,11 +32,18 @@ public record ItemModelBox(ItemStack stack) {
         int top = y + MARGIN;
         graphics.fill(left + 1, top + 1, left + SIZE - 1, top + SIZE - 1, INSIDE);
         graphics.renderOutline(left, top, SIZE, SIZE, TooltipColors.scaleAlpha(tooltipBorder, BORDER_OPACITY));
+        drawItem(graphics, left + 1, top + 1);
+    }
+
+    private void drawItem(GuiGraphics graphics, int x, int y) {
+        TooltipConfig config = CustomTooltipsConfigRegistry.CONFIG.get();
+        float degrees = degreesAfter(TURN_CLOCK.elapsedMillis(this.stack.getItem()), config.item_model_rotation_speed);
+        if (config.item_model_worn_armor && WornArmor.draw(graphics, this.stack, x, y, degrees)) return;
         if (!ItemIcons.canDraw(this.stack)) return;
 
         turningItem = true;
         try {
-            drawItem(graphics, left + 1, top + 1);
+            drawIcon(graphics, x, y, degrees);
         } finally {
             turningItem = false;
         }

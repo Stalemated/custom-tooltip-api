@@ -13,18 +13,18 @@ final class ModelCenters {
     }
 
     static ModelCenter of(ItemStack stack) {
-        if (!looksLikeLast(stack)) {
+        if (!looksTheSame(lastStack, stack)) {
             lastCenter = measure(stack);
             lastStack = stack.copy();
         }
         return lastCenter;
     }
 
-    private static boolean looksLikeLast(ItemStack stack) {
+    static boolean looksTheSame(ItemStack last, ItemStack stack) {
         //? if >=1.20.5 {
-        /*return ItemStack.isSameItemSameComponents(lastStack, stack);
+        /*return ItemStack.isSameItemSameComponents(last, stack);
         *///?} else {
-        return ItemStack.isSameItemSameTags(lastStack, stack);
+        return ItemStack.isSameItemSameTags(last, stack);
         //?}
     }
 

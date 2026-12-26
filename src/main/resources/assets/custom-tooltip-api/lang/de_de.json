@@ -36,6 +36,8 @@
   "customtooltips.options_screen.option.item_model.value.off": "Aus",
   "customtooltips.options_screen.option.item_model.value.equipment": "Ausrüstung",
   "customtooltips.options_screen.option.item_model.value.all": "Alle",
+  "customtooltips.options_screen.option.item_model_worn_armor": "Getragene Rüstung",
+  "customtooltips.options_screen.option.item_model_worn_armor.desc": "Zeigt Rüstung im Kasten so, wie sie getragen aussieht, statt ihres Symbols.\n\n§eHinweis:§r Lässt sich die Rüstung einer Mod so nicht zeichnen, behält sie ihr Symbol.",
   "customtooltips.options_screen.option.item_model_rotation_speed": "Drehgeschwindigkeit",
   "customtooltips.options_screen.option.item_model_rotation_speed.desc": "Grad pro Sekunde, um die sich das Item im Kasten dreht. Bei 0 steht es still.",
   "customtooltips.options_screen.option.item_model_targets": "Ziele des Item-Modells",

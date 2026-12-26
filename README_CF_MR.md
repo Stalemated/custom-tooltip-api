@@ -12,7 +12,7 @@ You don't need to write any code, everything can be set up in game or in the con
 - **Placeholders:** `%durability%`, `%weapon_damage%`, `%enchantments%`, and others get replaced with the item's real values. `<key:key.jump>` shows the key the player has bound, like `[Space]`.
 - **Backgrounds and Borders:** Solid colors, gradients, or your own images (stretched, framed, or repeated), each with its own opacity. Animated images work too.
 - **Frames:** Put your own images on the corners of the tooltip and on the center of its top and bottom edges.
-- **Item Model:** Shows the item spinning in a box next to its name, for equipment, for every item, or only for the ones you choose.
+- **Item Model:** Shows the item spinning in a box next to its name, for equipment, for every item, or only for the ones you choose. Armor can also show the way it looks when you wear it, even if it comes from another mod.
 - **Separator, Shadow, and Rarity Border:** A line under the item's name, a shadow behind the tooltip, and a border with the color of the item's rarity.
 - **Conditions:** Show a tooltip only if the item is damaged, enchanted, or unbreakable, or only while holding a key (Shift by default). You can also hide all the vanilla text.
 - **Icon Alignment:** Keeps the icons from resource packs at the start of the line, so the position stays consistent!
@@ -28,7 +28,7 @@ Open it from Mod Menu (Fabric), from the mods list (Forge and NeoForge), or with
 
 ## Compatibility
 
-- **EMI** (1.1.19+), **JEI** (15.8.0.17+ on 1.20.1), and **REI:** Items have the same tooltip there as in your inventory.
+- **EMI** (1.1.19+), **JEI** (15.8.0.17+ on 1.20.1), and **REI:** Items have the same tooltip there as in your inventory. In EMI, fluids and status effects ([EMIffect](https://modrinth.com/mod/emiffect)) also get the look of the entries that apply to every item.
 - **Tierify** (Fabric 1.20.1): Backgrounds, borders, the item model, the separator, and the shadow also work in its tooltips. Each tier keeps its own frame and colors, even in recipe viewers.
 - **Legendary Tooltips**, **Tooltip Overhaul**, **Obscure Tooltips**, and **Simply Tooltips:** These mods have their own look, so CTA doesn't add its item model, separator, frames, shadow, or rarity border to the tooltips they draw. If you turn them off in their config, CTA adds them again.
 

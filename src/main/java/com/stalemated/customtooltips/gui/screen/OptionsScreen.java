@@ -28,7 +28,7 @@ public class OptionsScreen {
                                 //?}
                         )
                         //? if <1.21.2 {
-                        .group("item_model", grp -> grp.include("item_model", "item_model_rotation_speed"))
+                        .group("item_model", grp -> grp.include("item_model", "item_model_worn_armor", "item_model_rotation_speed"))
                         .listOption("item_model_targets")
                         //?}
                         .group("text_boxes", grp -> grp.include("enable_double_click_selection"))

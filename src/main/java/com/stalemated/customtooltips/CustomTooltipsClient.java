@@ -7,6 +7,9 @@ import com.stalemated.customtooltips.core.IconAligner;
 import com.stalemated.customtooltips.core.TooltipProcessor;
 import com.stalemated.customtooltips.core.background.TooltipBackgroundAtlas;
 import com.stalemated.customtooltips.core.frame.TooltipFrames;
+//? if <1.21.2 {
+import com.stalemated.customtooltips.core.header.WornArmor;
+//?}
 import com.stalemated.customtooltips.gui.screen.TooltipListScreen;
 import com.stalemated.customtooltips.registry.KeybindRegistry;
 import com.stalemated.customtooltips.resource.AssetChoices;
@@ -179,6 +182,9 @@ implements ClientModInitializer
     *///?}
 
     private static void onClientTick(Minecraft client) {
+        //? if <1.21.2 {
+        WornArmor.forgetOtherLevels(client.level);
+        //?}
         while (OPEN_CONFIG.consumeClick()) {
             //? if >=26.2 {
             /*client.gui.setScreen(new TooltipListScreen(client.gui.screen()));

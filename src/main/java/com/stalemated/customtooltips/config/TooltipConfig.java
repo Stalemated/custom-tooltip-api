@@ -26,6 +26,9 @@ public class TooltipConfig {
     @ItemDropdown
     public List<String> item_model_targets = new ArrayList<>();
 
+    @Comment("Shows armor in the box as it looks when worn, instead of its icon. Armor that cannot be drawn keeps its icon.")
+    public boolean item_model_worn_armor = false;
+
     @Comment("Degrees per second that the item in the box turns. 0 keeps it still.")
     @RangeInt(min = 0, max = 360)
     public int item_model_rotation_speed = 45;
