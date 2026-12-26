@@ -2,6 +2,10 @@ package com.stalemated.customtooltips.core;
 
 import com.stalemated.customtooltips.core.header.TitleSeparator;
 import com.stalemated.lib.util.state.SharedTooltipState;
+//? if <1.21.2 {
+import java.util.List;
+import net.minecraft.network.chat.Component;
+//?}
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.world.item.ItemStack;
 
@@ -49,6 +53,13 @@ public final class CurrentTooltip {
         }
         renderWithEntries(stack, render);
     }
+
+    //? if <1.21.2 {
+    public static void renderLines(List<Component> lines, Runnable render) {
+        if (isStyled()) render.run();
+        else renderItem(ItemLines.stackOf(lines), render);
+    }
+    //?}
 
     public static void renderWithoutItem(Runnable render) {
         renderWithEntries(ItemStack.EMPTY, render);

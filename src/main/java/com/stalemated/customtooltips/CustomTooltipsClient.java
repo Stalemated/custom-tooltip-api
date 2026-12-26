@@ -8,6 +8,7 @@ import com.stalemated.customtooltips.core.TooltipProcessor;
 import com.stalemated.customtooltips.core.background.TooltipBackgroundAtlas;
 import com.stalemated.customtooltips.core.frame.TooltipFrames;
 //? if <1.21.2 {
+import com.stalemated.customtooltips.core.ItemLines;
 import com.stalemated.customtooltips.core.header.WornArmor;
 //?}
 import com.stalemated.customtooltips.gui.screen.TooltipListScreen;
@@ -205,5 +206,8 @@ implements ClientModInitializer
         if (stack.isEmpty()) return;
         TooltipProcessor.processTooltipLines(stack, lines);
         if (!lines.isEmpty()) CurrentTooltip.recordName(lines.get(0));
+        //? if <1.21.2 {
+        ItemLines.record(stack, lines);
+        //?}
     }
 }

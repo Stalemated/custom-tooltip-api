@@ -9,6 +9,12 @@ import net.minecraft.client.gui.Font;
 *///?} else {
 import net.minecraft.client.gui.GuiGraphics;
 //?}
+//? if <1.21.2 {
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
+//?}
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 //? if >=1.21.6 {
@@ -33,6 +39,18 @@ public abstract class GuiGraphicsMixin {
     @WrapMethod(method = "renderTooltip(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;II)V")
     private void customtooltips$renderWithEntry(Font font, ItemStack stack, int x, int y, Operation<Void> original) {
         CurrentTooltip.renderItem(stack, () -> original.call(font, stack, x, y));
+    }
+    //?}
+
+    //? if <1.21.2 {
+    @WrapMethod(method = "renderTooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;II)V")
+    private void customtooltips$renderLinesWithEntry(Font font, List<Component> lines, Optional<TooltipComponent> image, int x, int y, Operation<Void> original) {
+        CurrentTooltip.renderLines(lines, () -> original.call(font, lines, image, x, y));
+    }
+
+    @WrapMethod(method = "renderComponentTooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;II)V")
+    private void customtooltips$renderComponentLinesWithEntry(Font font, List<Component> lines, int x, int y, Operation<Void> original) {
+        CurrentTooltip.renderLines(lines, () -> original.call(font, lines, x, y));
     }
     //?}
 
