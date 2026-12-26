@@ -15,10 +15,10 @@ public final class CurrentTooltip {
     }
 
     public static TooltipLook look() {
-        return isItem() ? itemLook : TooltipLook.VANILLA;
+        return isStyled() ? itemLook : TooltipLook.VANILLA;
     }
 
-    public static boolean isItem() {
+    public static boolean isStyled() {
         return itemLook != null;
     }
 
@@ -47,6 +47,14 @@ public final class CurrentTooltip {
             render.run();
             return;
         }
+        renderWithEntries(stack, render);
+    }
+
+    public static void renderWithoutItem(Runnable render) {
+        renderWithEntries(ItemStack.EMPTY, render);
+    }
+
+    private static void renderWithEntries(ItemStack stack, Runnable render) {
         render(TooltipLook.of(TooltipRegistry.activeEntries().match(stack, HoldKey.isDown()).shown(), stack), stack, render);
     }
 

@@ -55,6 +55,16 @@ class ActiveEntriesTest {
     }
 
     @Test
+    void somethingThatIsNotAnItemGetsOnlyTheEntriesForEveryItem() {
+        TooltipEntry everyItem = entryFor("*");
+        TooltipEntry allButSwords = entryFor("!minecraft:diamond_sword");
+        TooltipEntry sword = entryFor("minecraft:diamond_sword");
+        ActiveEntries active = new ActiveEntries(List.of(everyItem, allButSwords, sword), Set.of());
+
+        assertEquals(List.of(everyItem, allButSwords), active.match(ItemStack.EMPTY, false).shown());
+    }
+
+    @Test
     void aDisabledEntryIsSkipped() {
         TooltipEntry enabled = entryFor("minecraft:diamond_sword");
         TooltipEntry disabled = entryFor("minecraft:diamond_sword");

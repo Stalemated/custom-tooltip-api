@@ -44,6 +44,7 @@ class MixinConfigTest {
     private static final String MIXIN = Type.getDescriptor(Mixin.class);
     private static final List<String> OPTIONAL_HOOKS = List.of(
             "com.stalemated.customtooltips.mixin.client.compat.emi.EmiRenderHelperMixin",
+            "com.stalemated.customtooltips.mixin.client.compat.emi.SlotWidgetMixin",
             "com.stalemated.customtooltips.mixin.client.compat.jei.JeiRenderHelperMixin",
             "com.stalemated.customtooltips.mixin.client.compat.modernfix.SimpleItemModelViewMixin",
             "com.stalemated.customtooltips.mixin.client.compat.rei.ReiOverlayMixin",

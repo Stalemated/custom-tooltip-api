@@ -14,6 +14,7 @@
     "StringControllerElementMixin",
     "EditBoxMixin",
     "compat.emi.EmiRenderHelperMixin",
+    "compat.emi.SlotWidgetMixin",
     "compat.jei.JeiRenderHelperMixin",
     "compat.legendarytooltips.LegendaryTooltipsBorderMixin",
     "compat.modernfix.SimpleItemModelViewMixin",

@@ -25,7 +25,7 @@ public abstract class EmiRenderHelperMixin {
             Screen screen, EmiDrawContext context, List<ClientTooltipComponent> components, int x, int y, int maxWidth,
             ClientTooltipPositioner positioner, Operation<Void> original
     ) {
-        EmiCompat.renderTooltip(components, shown -> original.call(screen, context, shown, x, y, maxWidth, positioner));
+        EmiCompat.renderTooltip(components, x, y, shown -> original.call(screen, context, shown, x, y, maxWidth, positioner));
     }
     //?}
 }

@@ -35,21 +35,36 @@ class CurrentTooltipTest {
     }
 
     @Test
-    void onlyATooltipSetWhileAnItemIsShownBelongsToAnItem() {
-        AtomicBoolean itemWhileDrawing = new AtomicBoolean();
+    void onlyATooltipSetWhileAnItemIsShownIsStyled() {
+        AtomicBoolean styledWhileDrawing = new AtomicBoolean();
         AtomicReference<Runnable> itemTooltip = new AtomicReference<>();
-        Runnable recordItem = () -> itemWhileDrawing.set(CurrentTooltip.isItem());
+        Runnable recordStyled = () -> styledWhileDrawing.set(CurrentTooltip.isStyled());
 
-        CurrentTooltip.render(TooltipLook.VANILLA, NO_STACK, () -> itemTooltip.set(CurrentTooltip.drawLater(recordItem)));
-        Runnable buttonTooltip = CurrentTooltip.drawLater(recordItem);
+        CurrentTooltip.render(TooltipLook.VANILLA, NO_STACK, () -> itemTooltip.set(CurrentTooltip.drawLater(recordStyled)));
+        Runnable buttonTooltip = CurrentTooltip.drawLater(recordStyled);
 
         itemTooltip.get().run();
-        assertTrue(itemWhileDrawing.get());
+        assertTrue(styledWhileDrawing.get());
         buttonTooltip.run();
-        assertFalse(itemWhileDrawing.get());
+        assertFalse(styledWhileDrawing.get());
     }
 
     //? if fabric {
+    @Test
+    void aTooltipOfSomethingThatIsNotAnItemHasALookButNoItem() {
+        SharedConstants.tryDetectVersion();
+        Bootstrap.bootStrap();
+        AtomicBoolean drawn = new AtomicBoolean();
+
+        CurrentTooltip.renderWithoutItem(() -> {
+            drawn.set(true);
+            assertTrue(CurrentTooltip.isStyled());
+            assertTrue(CurrentTooltip.stack().isEmpty());
+        });
+        assertTrue(drawn.get());
+        assertFalse(CurrentTooltip.isStyled());
+    }
+
     @Test
     void anEmptyStackIsDrawnAsATooltipWithoutItem() {
         SharedConstants.tryDetectVersion();
@@ -58,7 +73,7 @@ class CurrentTooltipTest {
 
         CurrentTooltip.renderItem(ItemStack.EMPTY, () -> {
             drawn.set(true);
-            assertFalse(CurrentTooltip.isItem());
+            assertFalse(CurrentTooltip.isStyled());
         });
         assertTrue(drawn.get());
     }

@@ -23,6 +23,6 @@ public final class TooltipDecorations {
     }
 
     private static boolean isLeftToUs(TooltipDecoration decoration, List<TooltipMod> mods) {
-        return CurrentTooltip.isItem() && mods.stream().noneMatch(mod -> mod.draws(decoration, CurrentTooltip.stack()));
+        return CurrentTooltip.isStyled() && mods.stream().noneMatch(mod -> mod.draws(decoration, CurrentTooltip.stack()));
     }
 }

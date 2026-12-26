@@ -20,6 +20,7 @@ import net.minecraft.world.level.material.Fluids;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class EmiCompatTest {
@@ -59,6 +60,18 @@ class EmiCompatTest {
         itemOf.setAccessible(true);
 
         assertTrue(((ItemStack) itemOf.invoke(null, List.of(titleOf(EmiStack.of(Items.BOW))))).isEmpty());
+    }
+
+    @Test
+    void aHoveredFluidIsSomethingThatIsNotAnItem() {
+        assertTrue(EmiCompat.isNotAnItem(EmiStack.of(Fluids.WATER)));
+    }
+
+    @Test
+    void anItemOrNothingUnderTheMouseIsNotStyledAsSomethingElse() {
+        assertFalse(EmiCompat.isNotAnItem(EmiStack.of(Items.BOW)));
+        assertFalse(EmiCompat.isNotAnItem(EmiStack.EMPTY));
+        assertFalse(EmiCompat.isNotAnItem(new ListEmiIngredient(List.of(EmiStack.of(Items.OAK_PLANKS), EmiStack.of(Items.BIRCH_PLANKS)), 1)));
     }
 
     private static ClientTooltipComponent titleOf(EmiIngredient shown) {
