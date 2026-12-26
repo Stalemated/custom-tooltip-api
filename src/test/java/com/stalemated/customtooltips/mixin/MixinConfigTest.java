@@ -43,6 +43,8 @@ class MixinConfigTest {
     //? if emi && jei && rei && simply_tooltips {
     private static final String MIXIN = Type.getDescriptor(Mixin.class);
     private static final List<String> OPTIONAL_HOOKS = List.of(
+            //? if ae2
+            "com.stalemated.customtooltips.mixin.client.compat.ae2.MEStorageScreenMixin",
             "com.stalemated.customtooltips.mixin.client.compat.emi.EmiRenderHelperMixin",
             "com.stalemated.customtooltips.mixin.client.compat.emi.SlotWidgetMixin",
             "com.stalemated.customtooltips.mixin.client.compat.jei.JeiRenderHelperMixin",

@@ -39,6 +39,7 @@ dev.jei = false
 dev.rei = false
 dev.spellblades = true
 dev.modernfix = true
+dev.ae2 = true
 
 
 ["1.20.1"]
@@ -62,6 +63,7 @@ deps.obscure_tooltips = "curse.maven:obscure-tooltips-715660:7568505"
 deps.fragmentum = "maven.modrinth:fragmentum:ZAzQplZj"
 deps.simply_tooltips = "maven.modrinth:simply-tooltips:MAwQRftH"
 deps.modernfix = "maven.modrinth:modernfix:rPmgLeZC"
+deps.ae2 = "maven.modrinth:ae2:hRMIJ07u"
 deps.fzzy_config = "maven.modrinth:fzzy-config:qkBkQTfU"
 deps.fabric_language_kotlin = "maven.modrinth:fabric-language-kotlin:ViT4gucI"
 deps.emi = "dev.emi:emi-fabric:1.1.24+1.20.1"
@@ -86,6 +88,7 @@ runtime.jei = ["jei", "mezz_config"]
 runtime.rei = ["rei", "architectury", "cloth_config"]
 runtime.modernfix = ["modernfix"]
 runtime.spellblades = ["spellblades", "azurelib", "spell_engine", "spell_power", "extra_spell_attributes", "player_animator", "trinkets", "cloth_config"]
+runtime.ae2 = ["ae2"]
 
 [forge."1.20.1"]
 mod.mc_compat = "[1.20.1]"
@@ -99,6 +102,7 @@ deps.obscure_tooltips = "maven.modrinth:obscure-tooltips:sFFZXXl8"
 deps.fragmentum = "maven.modrinth:fragmentum:1nysmgB4"
 deps.simply_tooltips = "maven.modrinth:simply-tooltips:s87jNabF"
 deps.modernfix = "maven.modrinth:modernfix:3tOhOJc4"
+deps.ae2 = "maven.modrinth:ae2:QRpVsqDI"
 deps.emi = "dev.emi:emi-forge:1.1.24+1.20.1"
 deps.jei = "maven.modrinth:jei:8v3RFqan"
 deps.mezz_config = "maven.modrinth:mezzconfig:Jwr2EwNV"
@@ -112,6 +116,7 @@ runtime.emi = ["emi"]
 runtime.jei = ["jei", "mezz_config"]
 runtime.rei = ["rei", "architectury", "cloth_config"]
 runtime.modernfix = ["modernfix"]
+runtime.ae2 = ["ae2"]
 
 
 ["1.20.4"]
@@ -206,6 +211,7 @@ deps.obscure_tooltips = "maven.modrinth:obscure-tooltips:Yo2oNdw1"
 deps.fragmentum = "maven.modrinth:fragmentum:kCXNhuIV"
 deps.simply_tooltips = "maven.modrinth:simply-tooltips:Zb6dytvm"
 deps.modernfix = "maven.modrinth:modernfix:ujMe59ec"
+deps.ae2 = "maven.modrinth:ae2:7Ac6mXbf"
 deps.fzzy_config = "maven.modrinth:fzzy-config:jRuOkBAG"
 deps.kotlin_for_forge = "maven.modrinth:kotlin-for-forge:9ZlVvei8"
 deps.emi = "dev.emi:emi-neoforge:1.1.24+1.21.1"
@@ -222,6 +228,7 @@ runtime.emi = ["emi"]
 runtime.jei = ["jei", "mezz_config"]
 runtime.rei = ["rei", "architectury", "cloth_config"]
 runtime.modernfix = ["modernfix"]
+runtime.ae2 = ["ae2"]
 
 
 ["1.21.3"]
