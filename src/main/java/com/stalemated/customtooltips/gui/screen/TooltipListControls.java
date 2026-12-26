@@ -33,9 +33,10 @@ final class TooltipListControls {
     static EditBox createSearchBox(TooltipListScreen screen, Font font, String searchText) {
         int left = headerRight(screen.width) - TooltipListWidget.rowWidth(screen.width) + SPACING;
         int right = headerButtonX(screen.width, modEntriesExist() ? 1 : 0) - SPACING;
-        Component hint = Component.translatable("customtooltips.tooltip_list_screen.search");
+        Component label = Component.translatable("customtooltips.tooltip_list_screen.search");
+        String hint = font.plainSubstrByWidth(label.getString(), right - left - 2 * SPACING);
 
-        EditBox searchBox = new EditBox(font, left, HEADER_Y, right - left, BUTTON_SIZE, hint);
+        EditBox searchBox = new EditBox(font, left, HEADER_Y, right - left, BUTTON_SIZE, label);
         searchBox.setMaxLength(1024);
         searchBox.setValue(searchText);
         showHintWhileEmpty(searchBox, hint);
@@ -46,8 +47,8 @@ final class TooltipListControls {
         return searchBox;
     }
 
-    private static void showHintWhileEmpty(EditBox searchBox, Component hint) {
-        searchBox.setSuggestion(searchBox.getValue().isEmpty() ? hint.getString() : null);
+    private static void showHintWhileEmpty(EditBox searchBox, String hint) {
+        searchBox.setSuggestion(searchBox.getValue().isEmpty() ? hint : null);
     }
 
     static Button createSortButton(TooltipListScreen screen) {

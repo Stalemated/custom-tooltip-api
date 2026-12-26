@@ -41,8 +41,8 @@ dev.spellblades = true
 dev.modernfix = true
 dev.ae2 = true
 dev.chipped = true
-dev.modern_industrialization = true
-dev.patchouli = true
+dev.modern_industrialization = false
+dev.patchouli = false
 dev.travelers = true
 
 

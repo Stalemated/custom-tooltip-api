@@ -2,6 +2,8 @@ package com.stalemated.customtooltips.gui.screen;
 
 import com.stalemated.customtooltips.config.CustomTooltipsConfigRegistry;
 import com.stalemated.customtooltips.TooltipEntry;
+import com.stalemated.customtooltips.core.EntryOrder;
+import com.stalemated.customtooltips.gui.TooltipListChanges;
 import com.stalemated.customtooltips.gui.TooltipListToasts;
 import com.stalemated.customtooltips.gui.TooltipPreview;
 import com.stalemated.customtooltips.gui.widget.TooltipListWidget;
@@ -16,7 +18,11 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.MultiLineTextWidget;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
+//? if >=1.21.9 {
+/*import net.minecraft.client.input.MouseButtonEvent;
+*///?}
 import net.minecraft.network.chat.Component;
 
 public class TooltipListScreen extends Screen {
@@ -24,6 +30,7 @@ public class TooltipListScreen extends Screen {
     private static final int FOOTER_HEIGHT = 32;
     private static final int MAX_MESSAGE_WIDTH = 340;
     private static final int NO_ENTRY_EXPECTED = -1;
+    private static final int DROP_LINE_COLOR = 0xFF55FF55;
 
     private final Screen parent;
     private TooltipListWidget listWidget;
@@ -56,7 +63,7 @@ public class TooltipListScreen extends Screen {
     protected void init() {
         double scrollPosition = this.listWidget == null ? 0 : this.listWidget.scrollPosition();
 
-        this.listWidget = new TooltipListWidget(this.minecraft, this.width, this.height, LIST_TOP, this.height - FOOTER_HEIGHT, 25, this);
+        this.listWidget = new TooltipListWidget(this.minecraft, this.width, this.height, LIST_TOP, this.height - FOOTER_HEIGHT, this);
         this.addRenderableWidget(this.listWidget);
 
         this.emptyListMessage = new MultiLineTextWidget(Component.empty(), this.font)
@@ -98,10 +105,17 @@ public class TooltipListScreen extends Screen {
     }
 
     private Component emptyListText() {
+        if (this.listWidget.search().isForItem()) {
+            return withDescription("customtooltips.tooltip_list_screen.no_item_results", this.listWidget.search().item().getHoverName());
+        }
         if (!this.searchText.isEmpty()) return Component.translatable("customtooltips.tooltip_list_screen.no_results", this.searchText);
-        return Component.translatable("customtooltips.tooltip_list_screen.empty")
+        return withDescription("customtooltips.tooltip_list_screen.empty");
+    }
+
+    private static Component withDescription(String key, Object... args) {
+        return Component.translatable(key, args)
                 .append("\n\n")
-                .append(Component.translatable("customtooltips.tooltip_list_screen.empty.desc").withStyle(ChatFormatting.GRAY));
+                .append(Component.translatable(key + ".desc").withStyle(ChatFormatting.GRAY));
     }
 
     void expectNewEntry() {
@@ -120,9 +134,18 @@ public class TooltipListScreen extends Screen {
         if (this.showsModEntries) showModEntries(false);
         else refreshList();
 
-        if (this.listWidget.select(entry.getIdentifier())) return;
+        if (this.listWidget.highlight(entry.getIdentifier())) return;
         this.searchBox.setValue("");
-        this.listWidget.select(entry.getIdentifier());
+        this.listWidget.highlight(entry.getIdentifier());
+    }
+
+    public void moveEntry(TooltipEntry entry, int index) {
+        int from = CustomTooltipsConfigRegistry.CONFIG.get().entries.indexOf(entry);
+        if (from < 0 || from == index) return;
+        if (!TooltipListChanges.save(config -> EntryOrder.move(config.entries, from, index))) return;
+
+        refreshList();
+        this.listWidget.highlight(entry.getIdentifier());
     }
 
     public void setHoveredTooltip(List<Component> tooltipText, TooltipEntry tooltip) {
@@ -131,7 +154,22 @@ public class TooltipListScreen extends Screen {
     }
 
     private Component heading() {
-        return this.showsModEntries ? Component.translatable("customtooltips.tooltip_list_screen.mod_entries_title") : this.title;
+        if (this.showsModEntries) return Component.translatable("customtooltips.tooltip_list_screen.mod_entries_title");
+        if (!this.listWidget.search().isForItem()) return this.title;
+        return Component.translatable("customtooltips.tooltip_list_screen.item_title", this.listWidget.search().item().getHoverName());
+    }
+
+    //? if >=26.1 {
+    /*private void renderDropLine(GuiGraphicsExtractor context, int mouseY) {
+    *///?} else {
+    private void renderDropLine(GuiGraphics context, int mouseY) {
+    //?}
+        this.listWidget.followMouse(mouseY);
+        if (!this.listWidget.isMoving()) return;
+
+        int left = this.listWidget.getRowLeft() - 4;
+        int y = this.listWidget.dropLineY();
+        context.fill(left, y, left + this.listWidget.getRowWidth() + 4, y + 2, DROP_LINE_COLOR);
     }
 
     // Overrides
@@ -144,6 +182,8 @@ public class TooltipListScreen extends Screen {
         super.extractRenderState(context, mouseX, mouseY, delta);
         context.centeredText(this.font, heading(), this.width / 2, 8, 0xFFFFFFFF);
 
+        renderDropLine(context, mouseY);
+
         if (this.activeTooltipText != null) {
             TooltipPreview.render(this.activeTooltip, this.activeTooltipText, context, mouseX, mouseY);
         }
@@ -155,21 +195,47 @@ public class TooltipListScreen extends Screen {
 
         super.render(context, mouseX, mouseY, delta);
         context.drawCenteredString(this.font, heading(), this.width / 2, 8, 0xFFFFFFFF);
-        
+
+        renderDropLine(context, mouseY);
+
         if (this.activeTooltipText != null) {
             TooltipPreview.render(this.activeTooltip, this.activeTooltipText, context, mouseX, mouseY);
         }
     }
     //?}
 
-    //? if <1.20.4 {
     @Override
     public void tick() {
-        if (this.searchBox != null) {
-            this.searchBox.tick();
-        }
+        //? if <1.20.4 {
+        this.searchBox.tick();
+        //?}
+        this.listWidget.scrollWhileMoving();
+    }
+
+    //? if >=1.21.9 {
+    /*@Override
+    public boolean mouseReleased(MouseButtonEvent event) {
+        this.listWidget.drop();
+        return super.mouseReleased(event);
+    }
+    *///?} else {
+    @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        this.listWidget.drop();
+        return super.mouseReleased(mouseX, mouseY, button);
     }
     //?}
+
+    @Override
+    public void setFocused(GuiEventListener listener) {
+        if (this.listWidget != null && listener != this.listWidget) this.listWidget.releaseFocus();
+        super.setFocused(listener);
+    }
+
+    @Override
+    public boolean shouldCloseOnEsc() {
+        return !this.listWidget.cancelMoving();
+    }
 
     @Override
     public void onClose() {

@@ -8,12 +8,14 @@ import com.stalemated.customtooltips.core.TooltipRegistry;
 import com.stalemated.customtooltips.gui.screen.TooltipEditScreen;
 import com.stalemated.customtooltips.gui.screen.TooltipListScreen;
 import com.stalemated.customtooltips.gui.EditButtons;
+import com.stalemated.customtooltips.gui.EntrySummary;
 import com.stalemated.customtooltips.gui.GuiIcon;
 import com.stalemated.customtooltips.gui.TargetName;
 import com.stalemated.customtooltips.gui.TooltipClipboard;
 import com.stalemated.customtooltips.gui.TooltipListChanges;
 import com.stalemated.customtooltips.gui.TooltipListToasts;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -27,22 +29,33 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-//? if >=1.21.9 {
-/*import net.minecraft.client.input.MouseButtonEvent;
-*///?}
 
 public class RowActionsWidget {
-    private final List<Button> visibleButtons;
+    private static final int BUTTON_SIZE = 20;
+    private static final int BUTTON_STEP = 24;
+    private static final int DELETE_SLOT = 4;
+    private static final int DELETE_GAP = 8;
 
-    private final int BUTTON_STEP = 24;
+    private final List<Button> fixedButtons;
+    private final List<Button> hoverButtons;
 
     public RowActionsWidget(TooltipListScreen screen, TooltipEntry entry) {
+        Button enable = enableButton(screen, entry);
+        Button duplicate = duplicateButton(screen, entry);
+        Button copy = copyButton(entry);
+
+        this.fixedButtons = List.of(entry.apiEntry ? duplicate : editButton(entry), enable);
+        this.hoverButtons = entry.apiEntry ? List.of(copy) : List.of(copy, duplicate, deleteButton(screen, entry));
+    }
+
+    private static Button deleteButton(TooltipListScreen screen, TooltipEntry entry) {
         Minecraft client = Minecraft.getInstance();
         String identifier = entry.getIdentifier();
-        boolean isDisabled = TooltipRegistry.isDisabled(entry);
 
-        List<Button> buttons = new ArrayList<>();
-        buttons.add(Button.builder(GuiIcon.DELETE.text().withStyle(ChatFormatting.RED), button -> {
+        return rowButton(GuiIcon.DELETE.text().withStyle(ChatFormatting.RED), "delete_button", button -> {
+            int index = CustomTooltipsConfigRegistry.CONFIG.get().entries.indexOf(entry);
+            if (index < 0) return;
+
             //? if >=26.2 {
             /*Screen currentScreen = client.gui.screen();
             client.gui.setScreen(new ConfirmScreen(
@@ -51,11 +64,10 @@ public class RowActionsWidget {
             client.setScreen(new ConfirmScreen(
             //?}
                     (confirmed) -> {
-                        int index = CustomTooltipsConfigRegistry.CONFIG.get().entries.indexOf(entry);
-                        if (confirmed && index >= 0) {
+                        if (confirmed) {
                             TooltipListChanges.save(config -> {
                                 config.entries.remove(index);
-                                if (isDisabled) config.disabled_entries.remove(identifier);
+                                config.disabled_entries.remove(identifier);
                             });
                             screen.refreshList();
                         }
@@ -66,30 +78,32 @@ public class RowActionsWidget {
                         //?}
                     },
                     Component.translatable("customtooltips.tooltip_list_widget.delete_confirm.title"),
-                    Component.translatable("customtooltips.tooltip_list_widget.delete_confirm.message", TargetName.of(entry))
+                    Component.translatable("customtooltips.tooltip_list_widget.delete_confirm.message", index + 1, TargetName.of(entry), EntrySummary.of(entry))
             ));
-        })
-                .tooltip(Tooltip.create(Component.translatable("customtooltips.tooltip_list_widget.delete_button")))
-                .build());
+        });
+    }
 
-        //? if >=26.2 {
-        /*buttons.add(EditButtons.requireYacl(Button.builder(GuiIcon.EDIT.text(), btn -> client.gui.setScreen(TooltipEditScreen.edit(client.gui.screen(), entry)))
-        *///?} else {
-        buttons.add(EditButtons.requireYacl(Button.builder(GuiIcon.EDIT.text(), btn -> client.setScreen(TooltipEditScreen.edit(client.screen, entry)))
-        //?}
-                .tooltip(Tooltip.create(Component.translatable("customtooltips.tooltip_list_widget.edit_button")))
-                .build()));
+    private static Button editButton(TooltipEntry entry) {
+        Minecraft client = Minecraft.getInstance();
+        return EditButtons.requireYacl(rowButton(GuiIcon.EDIT.text(), "edit_button", button -> {
+            //? if >=26.2 {
+            /*client.gui.setScreen(TooltipEditScreen.edit(client.gui.screen(), entry));
+            *///?} else {
+            client.setScreen(TooltipEditScreen.edit(client.screen, entry));
+            //?}
+        }));
+    }
 
-        List<Button> apiButtons = new ArrayList<>();
-        apiButtons.add(Button.builder(GuiIcon.COPY.text(), btn -> {
+    private static Button copyButton(TooltipEntry entry) {
+        return rowButton(GuiIcon.COPY.text(), "copy_button", button -> {
             TooltipClipboard.copy(entry);
 
             TooltipListToasts.showCopiedToast(TargetName.of(entry));
-        })
-                .tooltip(Tooltip.create(Component.translatable("customtooltips.tooltip_list_widget.copy_button")))
-                .build());
+        });
+    }
 
-        apiButtons.add(Button.builder(GuiIcon.DUPLICATE.text(), btn -> {
+    private static Button duplicateButton(TooltipListScreen screen, TooltipEntry entry) {
+        return rowButton(GuiIcon.DUPLICATE.text(), "duplicate_button", button -> {
             TooltipEntry newEntry = entry.copy();
 
             newEntry.apiEntry = false;
@@ -100,37 +114,51 @@ public class RowActionsWidget {
 
             TooltipListToasts.showDuplicatedToast(TargetName.of(entry));
             screen.showNewEntry(newEntry);
-        })
-                .tooltip(Tooltip.create(Component.translatable("customtooltips.tooltip_list_widget.duplicate_button")))
-                .build());
+        });
+    }
 
-        apiButtons.add(Button.builder(getDisabledEntryIcon(isDisabled), btn -> {
+    private static Button enableButton(TooltipListScreen screen, TooltipEntry entry) {
+        String identifier = entry.getIdentifier();
+        boolean isDisabled = TooltipRegistry.isDisabled(entry);
+        Component icon = isDisabled ? GuiIcon.DISABLED.text().withStyle(ChatFormatting.RED) : GuiIcon.ENABLED.text().withStyle(ChatFormatting.GREEN);
+
+        return rowButton(icon, isDisabled ? "disabled_button" : "enabled_button", button -> {
             TooltipListChanges.save(config -> {
                 config.disabled_entries = LegacyApiIds.replaceIn(config.disabled_entries, TooltipRegistry.apiEntries());
                 if (isDisabled) config.disabled_entries.remove(identifier);
                 else config.disabled_entries.add(identifier);
             });
             screen.refreshList();
-        })
-                .tooltip(getDisabledEntryTooltip(isDisabled))
-                .build());
+        });
+    }
 
-        buttons.addAll(apiButtons);
-        this.visibleButtons = entry.apiEntry ? apiButtons : buttons;
+    private static Button rowButton(Component icon, String tooltipKey, Button.OnPress onPress) {
+        return Button.builder(icon, onPress)
+                .size(BUTTON_SIZE, BUTTON_SIZE)
+                .tooltip(Tooltip.create(Component.translatable("customtooltips.tooltip_list_widget." + tooltipKey)))
+                .build();
+    }
+
+    List<Button> buttons() {
+        List<Button> leftToRight = new ArrayList<>(this.fixedButtons);
+        leftToRight.addAll(this.hoverButtons);
+        Collections.reverse(leftToRight);
+        return leftToRight;
     }
 
     //? if >=26.1 {
-    /*public void render(GuiGraphicsExtractor context, int x, int y, int entryWidth, int mouseX, int mouseY, float tickDelta) {
+    /*public void render(GuiGraphicsExtractor context, int right, int y, boolean showsAll, int mouseX, int mouseY, float tickDelta) {
     *///?} else {
-    public void render(GuiGraphics context, int x, int y, int entryWidth, int mouseX, int mouseY, float tickDelta) {
+    public void render(GuiGraphics context, int right, int y, boolean showsAll, int mouseX, int mouseY, float tickDelta) {
     //?}
-        int currentX = x + entryWidth;
+        List<Button> buttons = new ArrayList<>(this.fixedButtons);
+        buttons.addAll(this.hoverButtons);
 
-        for (Button button : visibleButtons) {
-            currentX -= BUTTON_STEP;
-            button.setX(currentX);
+        for (int slot = 0; slot < buttons.size(); slot++) {
+            Button button = buttons.get(slot);
+            button.setX(right - BUTTON_SIZE - slot * BUTTON_STEP - (slot == DELETE_SLOT ? DELETE_GAP : 0));
             button.setY(y);
-            button.setWidth(20);
+            if (!showsAll && slot >= this.fixedButtons.size()) continue;
             //? if >=26.1 {
             /*button.extractRenderState(context, mouseX, mouseY, tickDelta);
             *///?} else {
@@ -139,31 +167,8 @@ public class RowActionsWidget {
         }
     }
 
-    //? if >=1.21.9 {
-    /*public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        for (Button btn : visibleButtons) {
-            if (btn.mouseClicked(event, doubleClick)) return true;
-        }
-        return false;
-    }
-    *///?} else {
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        for (Button btn : visibleButtons) {
-            if (btn.mouseClicked(mouseX, mouseY, button)) return true;
-        }
-        return false;
-    }
-    //?}
-
-    public int getWidth() {
-        return visibleButtons.size() * (BUTTON_STEP - 1);
-    }
-
-    private Component getDisabledEntryIcon(boolean isDisabled) {
-        return isDisabled ? GuiIcon.DISABLED.text().withStyle(ChatFormatting.RED) : GuiIcon.ENABLED.text().withStyle(ChatFormatting.GREEN);
-    }
-
-    private Tooltip getDisabledEntryTooltip(boolean isDisabled) {
-        return Tooltip.create(Component.translatable(isDisabled ? "customtooltips.tooltip_list_widget.disabled_button" : "customtooltips.tooltip_list_widget.enabled_button"));
+    public int width(boolean showsAll) {
+        int lastSlot = this.fixedButtons.size() - 1 + (showsAll ? this.hoverButtons.size() : 0);
+        return lastSlot * BUTTON_STEP + BUTTON_SIZE + (lastSlot == DELETE_SLOT ? DELETE_GAP : 0);
     }
 }

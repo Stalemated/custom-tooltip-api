@@ -1,71 +1,97 @@
 package com.stalemated.customtooltips.gui.widget;
 
 import com.stalemated.customtooltips.TooltipEntry;
+import com.stalemated.customtooltips.config.CustomTooltipsConfigRegistry;
 import com.stalemated.customtooltips.config.TooltipConfig;
+import com.stalemated.customtooltips.core.EntryOrder;
+import com.stalemated.customtooltips.core.EntrySearch;
 import com.stalemated.customtooltips.core.TooltipRegistry;
 import com.stalemated.customtooltips.core.sorting.SortMode;
 import com.stalemated.customtooltips.core.sorting.TooltipSorter;
-import com.stalemated.customtooltips.config.CustomTooltipsConfigRegistry;
-import com.stalemated.customtooltips.gui.TargetName;
 import com.stalemated.customtooltips.gui.screen.TooltipListScreen;
-import com.stalemated.lib.helper.text.ScrollingTextRenderer;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-//? if >=26.1 {
-/*import net.minecraft.client.gui.GuiGraphicsExtractor;
-*///?} else {
-import net.minecraft.client.gui.GuiGraphics;
-//?}
-import net.minecraft.client.gui.components.ObjectSelectionList;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
-import org.jetbrains.annotations.NotNull;
-//? if >=1.21.9 {
-/*import net.minecraft.client.input.MouseButtonEvent;
-*///?}
+import net.minecraft.client.gui.components.ContainerObjectSelectionList;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 
-public class TooltipListWidget extends ObjectSelectionList<TooltipListWidget.Entry> {
-
+public class TooltipListWidget extends ContainerObjectSelectionList<TooltipRow> {
+    private static final int ROW_HEIGHT = 25;
     private static final int MAX_ROW_WIDTH = 500;
 
     private final TooltipListScreen screen;
     private final int top;
     private final int bottom;
+    private EntrySearch search = EntrySearch.of("");
+    private String highlightedId;
+    private TooltipRow movingRow;
+    private int mouseY;
 
-    public TooltipListWidget(Minecraft client, int width, int height, int top, int bottom, int itemHeight, TooltipListScreen screen) {
+    public TooltipListWidget(Minecraft client, int width, int height, int top, int bottom, TooltipListScreen screen) {
         //? if >=1.20.4 {
-        /*super(client, width, bottom - top, top, itemHeight);
+        /*super(client, width, bottom - top, top, ROW_HEIGHT);
         *///?} else {
-        super(client, width, height, top, bottom, itemHeight);
+        super(client, width, height, top, bottom, ROW_HEIGHT);
         //?}
         this.screen = screen;
         this.top = top;
         this.bottom = bottom;
     }
 
+    TooltipListScreen screen() {
+        return this.screen;
+    }
+
+    public EntrySearch search() {
+        return this.search;
+    }
+
     public void updateEntries(String searchText) {
+        TooltipRow focusedRow = this.getFocused();
+        int focusedWidget = focusedRow == null ? -1 : focusedRow.children().indexOf(focusedRow.getFocused());
+        releaseFocus();
+
         this.clearEntries();
+        this.search = EntrySearch.of(searchText);
+        this.highlightedId = null;
+        this.movingRow = null;
+
         TooltipConfig config = CustomTooltipsConfigRegistry.CONFIG.get();
-        String lowerSearch = searchText != null ? searchText.toLowerCase() : "";
-
-        List<TooltipEntry> sortedEntries = new ArrayList<>();
-
-        if (this.screen.showsModEntries()) {
-            sortedEntries.addAll(TooltipRegistry.apiEntries());
-
-        } else {
-            if (config.entries != null) sortedEntries.addAll(config.entries);
-        }
-
-        TooltipSorter.sort(sortedEntries, config);
-
-        for (TooltipEntry entry : sortedEntries) {
-            if (lowerSearch.isEmpty() || entryMatchesSearch(entry, lowerSearch)) {
-                this.addEntry(new TooltipListWidget.Entry(entry));
-            }
+        List<TooltipEntry> entries = shownEntries(config);
+        TooltipSorter.sort(entries, config);
+        for (TooltipEntry entry : entries) {
+            if (this.search.matches(entry)) this.addEntry(new TooltipRow(this, entry, config.entries.indexOf(entry)));
         }
         this.setScrollAmount(scrollPosition());
+
+        if (focusedWidget >= 0) focus(focusedRow.entry(), focusedWidget);
+    }
+
+    private List<TooltipEntry> shownEntries(TooltipConfig config) {
+        List<TooltipEntry> entries = new ArrayList<>();
+        if (this.screen.showsModEntries() || this.search.isForItem()) entries.addAll(TooltipRegistry.apiEntries());
+        if (!this.screen.showsModEntries()) entries.addAll(config.entries);
+        return entries;
+    }
+
+    private void focus(TooltipEntry entry, int widget) {
+        int row = rowOf(entry.getIdentifier());
+        if (row < 0) return;
+
+        TooltipRow focusedRow = this.children().get(row);
+        this.setFocused(focusedRow);
+        focusedRow.setFocused(focusedRow.children().get(widget));
+    }
+
+    public void releaseFocus() {
+        TooltipRow focusedRow = this.getFocused();
+        if (focusedRow != null) focusedRow.setFocused(null);
+        this.setFocused(null);
+    }
+
+    @Override
+    public void setFocused(GuiEventListener listener) {
+        super.setFocused(this.children().contains(listener) ? listener : null);
     }
 
     public double scrollPosition() {
@@ -76,28 +102,104 @@ public class TooltipListWidget extends ObjectSelectionList<TooltipListWidget.Ent
         //?}
     }
 
-    public boolean select(String entryId) {
-        for (int row = 0; row < this.children().size(); row++) {
-            Entry entry = this.children().get(row);
-            if (!entry.tooltipEntry.getIdentifier().equals(entryId)) continue;
+    public boolean highlight(String entryId) {
+        int row = rowOf(entryId);
+        if (row < 0) return false;
 
-            this.setSelected(entry);
-            if (this.getRowTop(row) < this.top || this.getRowBottom(row) > this.bottom) this.centerScrollOn(entry);
-            return true;
-        }
-        return false;
+        this.highlightedId = entryId;
+        int hiddenAbove = this.top - this.getRowTop(row);
+        int hiddenBelow = this.getRowBottom(row) - this.bottom;
+        if (hiddenAbove > 0) this.setScrollAmount(scrollPosition() - hiddenAbove);
+        else if (hiddenBelow > 0) this.setScrollAmount(scrollPosition() + hiddenBelow);
+        return true;
     }
 
-    private boolean entryMatchesSearch(TooltipEntry entry, String lowerSearch) {
-        if (entry.target != null && entry.target.toLowerCase().contains(lowerSearch)) return true;
-        if (entry.apiEntry && entry.getIdentifier().toLowerCase().contains(lowerSearch)) return true;
+    boolean isHighlighted(TooltipEntry entry) {
+        return entry.getIdentifier().equals(this.highlightedId);
+    }
 
-        if (entry.text != null) {
-            for (String line : entry.text) {
-                if (line.toLowerCase().contains(lowerSearch)) return true;
-            }
+    private int rowOf(String entryId) {
+        for (int row = 0; row < this.children().size(); row++) {
+            if (this.children().get(row).entry().getIdentifier().equals(entryId)) return row;
         }
-        return false;
+        return -1;
+    }
+
+    boolean canMoveEntries() {
+        return CustomTooltipsConfigRegistry.CONFIG.get().sort_mode == SortMode.MANUAL_ORDER;
+    }
+
+    boolean startMoving(TooltipRow row) {
+        if (!canMoveEntries()) return false;
+        this.movingRow = row;
+        return true;
+    }
+
+    public boolean isMoving() {
+        return this.movingRow != null;
+    }
+
+    public boolean cancelMoving() {
+        boolean wasMoving = isMoving();
+        this.movingRow = null;
+        return wasMoving;
+    }
+
+    boolean isMoving(TooltipRow row) {
+        return this.movingRow == row;
+    }
+
+    public void followMouse(int mouseY) {
+        this.mouseY = mouseY;
+    }
+
+    public void scrollWhileMoving() {
+        if (isMoving()) this.setScrollAmount(scrollPosition() + RowDrag.scrollStep(this.mouseY, this.top, this.bottom));
+    }
+
+    public int dropLineY() {
+        int line = this.getRowTop(0) + gapUnderMouse() * ROW_HEIGHT - 3;
+        return Math.max(this.top, Math.min(line, this.bottom - 2));
+    }
+
+    public void drop() {
+        if (!isMoving()) return;
+
+        TooltipEntry entry = this.movingRow.entry();
+        int gap = gapInConfig(gapUnderMouse());
+        this.movingRow = null;
+        this.screen.moveEntry(entry, EntryOrder.indexAfterDrop(indexInConfig(entry), gap));
+    }
+
+    private int gapUnderMouse() {
+        return RowDrag.gapAt(this.mouseY - this.getRowTop(0), ROW_HEIGHT, this.children().size());
+    }
+
+    private int gapInConfig(int gap) {
+        List<TooltipRow> rows = this.children();
+        for (int row = gap; row < rows.size(); row++) {
+            if (!rows.get(row).entry().apiEntry) return indexInConfig(rows.get(row).entry());
+        }
+        return indexInConfig(rows.get(rows.size() - 1).entry()) + 1;
+    }
+
+    private static int indexInConfig(TooltipEntry entry) {
+        return CustomTooltipsConfigRegistry.CONFIG.get().entries.indexOf(entry);
+    }
+
+    boolean moveToNeighbour(TooltipRow row, int direction) {
+        if (!canMoveEntries()) return false;
+
+        int neighbour = this.children().indexOf(row) + direction;
+        boolean isInList = neighbour >= 0 && neighbour < this.children().size();
+        if (isInList && !this.children().get(neighbour).entry().apiEntry) this.screen.moveEntry(row.entry(), indexInConfig(this.children().get(neighbour).entry()));
+        return true;
+    }
+
+    boolean moveToTypedPosition(TooltipEntry entry, String position) {
+        EntryOrder.typedIndex(position, CustomTooltipsConfigRegistry.CONFIG.get().entries.size())
+                .ifPresent(index -> this.screen.moveEntry(entry, index));
+        return true;
     }
 
     @Override
@@ -116,91 +218,4 @@ public class TooltipListWidget extends ObjectSelectionList<TooltipListWidget.Ent
     @Override
     protected int getScrollbarPosition() { return this.width - 5; }
     //?}
-
-    public class Entry extends ObjectSelectionList.Entry<TooltipListWidget.Entry> {
-        private final TooltipEntry tooltipEntry;
-        private final RowActionsWidget rowActions;
-        private final ReorderActionsWidget reorderActions;
-        private final ScrollingTextRenderer scrollingText;
-
-        public Entry(TooltipEntry tooltipEntry) {
-            this.tooltipEntry = tooltipEntry;
-            this.rowActions = new RowActionsWidget(TooltipListWidget.this.screen, tooltipEntry);
-            this.reorderActions = new ReorderActionsWidget(TooltipListWidget.this.screen::refreshList, tooltipEntry);
-            this.scrollingText = new ScrollingTextRenderer();
-        }
-
-        //? if >=26.1 {
-        /*@Override
-        public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
-            renderRow(context, getContentX(), getContentY(), getContentWidth(), getContentHeight(), mouseX, mouseY, tickDelta);
-        }
-        *///?} elif >=1.21.9 {
-        /*@Override
-        public void renderContent(GuiGraphics context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
-            renderRow(context, getContentX(), getContentY(), getContentWidth(), getContentHeight(), mouseX, mouseY, tickDelta);
-        }
-        *///?} else {
-        @Override
-        public void render(GuiGraphics context, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean hovered, float tickDelta) {
-            renderRow(context, x, y, entryWidth, entryHeight, mouseX, mouseY, tickDelta);
-        }
-        //?}
-
-        //? if >=26.1 {
-        /*private void renderRow(GuiGraphicsExtractor context, int x, int y, int entryWidth, int entryHeight, int mouseX, int mouseY, float tickDelta) {
-        *///?} else {
-        private void renderRow(GuiGraphics context, int x, int y, int entryWidth, int entryHeight, int mouseX, int mouseY, float tickDelta) {
-        //?}
-            boolean isDisabled = TooltipRegistry.isDisabled(this.tooltipEntry);
-            String targetText = TargetName.of(this.tooltipEntry).getString();
-            if (this.tooltipEntry.apiEntry) targetText += "  (" + this.tooltipEntry.getIdentifier() + ")";
-
-            rowActions.render(context, x, y, entryWidth, mouseX, mouseY, tickDelta);
-
-            int textStartX = x;
-            if (CustomTooltipsConfigRegistry.CONFIG.get().sort_mode == SortMode.MANUAL_ORDER && !TooltipListWidget.this.screen.showsModEntries() && !this.tooltipEntry.apiEntry) {
-                reorderActions.render(context, x, y, mouseX, mouseY, tickDelta);
-                textStartX += 48; // 2 buttons * 24px
-            }
-
-            int buttonsStartX = x + entryWidth - rowActions.getWidth() - 5;
-            int availableTextWidth = buttonsStartX - textStartX - 5;
-
-            context.enableScissor(textStartX, y, buttonsStartX, y + entryHeight);
-            //? if >=26.1 {
-            /*scrollingText.extract(context, targetText, textStartX + 4, y + 6, availableTextWidth, isDisabled);
-            *///?} else {
-            scrollingText.render(context, targetText, textStartX + 4, y + 6, availableTextWidth, isDisabled);
-            //?}
-            context.disableScissor();
-
-            boolean isHoveringOverText = mouseX >= textStartX && mouseX < buttonsStartX && mouseY >= y && mouseY < y + entryHeight;
-            if (isHoveringOverText) {
-                List<Component> hoverTooltip = new ArrayList<>(this.tooltipEntry.getTextComponents(ItemStack.EMPTY));
-                TooltipListWidget.this.screen.setHoveredTooltip(hoverTooltip, this.tooltipEntry);
-            }
-        }
-
-        //? if >=1.21.9 {
-        /*@Override
-        public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-            if (rowActions.mouseClicked(event, doubleClick)) return true;
-            if (!tooltipEntry.apiEntry && reorderActions.mouseClicked(event, doubleClick)) return true;
-            return super.mouseClicked(event, doubleClick);
-        }
-        *///?} else {
-        @Override
-        public boolean mouseClicked(double mouseX, double mouseY, int button) {
-            if (rowActions.mouseClicked(mouseX, mouseY, button)) return true;
-            if (!tooltipEntry.apiEntry && reorderActions.mouseClicked(mouseX, mouseY, button)) return true;
-            return super.mouseClicked(mouseX, mouseY, button);
-        }
-        //?}
-
-        @Override
-        public @NotNull Component getNarration() {
-            return Component.translatable("customtooltips.tooltip_list_widget.entry.narration", TargetName.of(this.tooltipEntry));
-        }
-    }
 }
