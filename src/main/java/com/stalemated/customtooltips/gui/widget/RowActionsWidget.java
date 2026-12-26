@@ -2,9 +2,11 @@ package com.stalemated.customtooltips.gui.widget;
 
 import com.stalemated.customtooltips.config.CustomTooltipsConfigRegistry;
 import com.stalemated.customtooltips.TooltipEntry;
+import com.stalemated.customtooltips.core.EntryOrder;
 import com.stalemated.customtooltips.core.LegacyApiIds;
 import com.stalemated.customtooltips.core.TooltipRegistry;
 import com.stalemated.customtooltips.gui.screen.TooltipEditScreen;
+import com.stalemated.customtooltips.gui.screen.TooltipListScreen;
 import com.stalemated.customtooltips.gui.EditButtons;
 import com.stalemated.customtooltips.gui.GuiIcon;
 import com.stalemated.customtooltips.gui.TargetName;
@@ -34,7 +36,7 @@ public class RowActionsWidget {
 
     private final int BUTTON_STEP = 24;
 
-    public RowActionsWidget(Runnable refreshList, TooltipEntry entry) {
+    public RowActionsWidget(TooltipListScreen screen, TooltipEntry entry) {
         Minecraft client = Minecraft.getInstance();
         String identifier = entry.getIdentifier();
         boolean isDisabled = TooltipRegistry.isDisabled(entry);
@@ -55,7 +57,7 @@ public class RowActionsWidget {
                                 config.entries.remove(index);
                                 if (isDisabled) config.disabled_entries.remove(identifier);
                             });
-                            refreshList.run();
+                            screen.refreshList();
                         }
                         //? if >=26.2 {
                         /*client.gui.setScreen(currentScreen);
@@ -93,10 +95,11 @@ public class RowActionsWidget {
             newEntry.apiEntry = false;
             newEntry.apiId = null;
 
-            if (!TooltipListChanges.save(config -> config.entries.add(newEntry))) return;
+            int position = EntryOrder.positionBelow(CustomTooltipsConfigRegistry.CONFIG.get().entries, entry);
+            if (!TooltipListChanges.save(config -> config.entries.add(position, newEntry))) return;
 
             TooltipListToasts.showDuplicatedToast(TargetName.of(entry));
-            refreshList.run();
+            screen.showNewEntry(newEntry);
         })
                 .tooltip(Tooltip.create(Component.translatable("customtooltips.tooltip_list_widget.duplicate_button")))
                 .build());
@@ -107,7 +110,7 @@ public class RowActionsWidget {
                 if (isDisabled) config.disabled_entries.remove(identifier);
                 else config.disabled_entries.add(identifier);
             });
-            refreshList.run();
+            screen.refreshList();
         })
                 .tooltip(getDisabledEntryTooltip(isDisabled))
                 .build());

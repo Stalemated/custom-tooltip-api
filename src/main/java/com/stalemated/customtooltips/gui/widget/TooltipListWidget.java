@@ -27,7 +27,11 @@ import org.jetbrains.annotations.NotNull;
 
 public class TooltipListWidget extends ObjectSelectionList<TooltipListWidget.Entry> {
 
+    private static final int MAX_ROW_WIDTH = 500;
+
     private final TooltipListScreen screen;
+    private final int top;
+    private final int bottom;
 
     public TooltipListWidget(Minecraft client, int width, int height, int top, int bottom, int itemHeight, TooltipListScreen screen) {
         //? if >=1.20.4 {
@@ -36,6 +40,8 @@ public class TooltipListWidget extends ObjectSelectionList<TooltipListWidget.Ent
         super(client, width, height, top, bottom, itemHeight);
         //?}
         this.screen = screen;
+        this.top = top;
+        this.bottom = bottom;
     }
 
     public void updateEntries(String searchText) {
@@ -45,7 +51,7 @@ public class TooltipListWidget extends ObjectSelectionList<TooltipListWidget.Ent
 
         List<TooltipEntry> sortedEntries = new ArrayList<>();
 
-        if (TooltipListScreen.showsApiEntries()) {
+        if (this.screen.showsModEntries()) {
             sortedEntries.addAll(TooltipRegistry.apiEntries());
 
         } else {
@@ -59,6 +65,27 @@ public class TooltipListWidget extends ObjectSelectionList<TooltipListWidget.Ent
                 this.addEntry(new TooltipListWidget.Entry(entry));
             }
         }
+        this.setScrollAmount(scrollPosition());
+    }
+
+    public double scrollPosition() {
+        //? if >=1.21.4 {
+        /*return this.scrollAmount();
+        *///?} else {
+        return this.getScrollAmount();
+        //?}
+    }
+
+    public boolean select(String entryId) {
+        for (int row = 0; row < this.children().size(); row++) {
+            Entry entry = this.children().get(row);
+            if (!entry.tooltipEntry.getIdentifier().equals(entryId)) continue;
+
+            this.setSelected(entry);
+            if (this.getRowTop(row) < this.top || this.getRowBottom(row) > this.bottom) this.centerScrollOn(entry);
+            return true;
+        }
+        return false;
     }
 
     private boolean entryMatchesSearch(TooltipEntry entry, String lowerSearch) {
@@ -75,9 +102,11 @@ public class TooltipListWidget extends ObjectSelectionList<TooltipListWidget.Ent
 
     @Override
     public int getRowWidth() {
-        int rowWidth = Math.toIntExact(Math.round(this.width * 0.9));
-        int maxRowWidth = 500;
-        return Math.min(rowWidth, maxRowWidth);
+        return rowWidth(this.width);
+    }
+
+    public static int rowWidth(int screenWidth) {
+        return Math.min(Math.toIntExact(Math.round(screenWidth * 0.9)), MAX_ROW_WIDTH);
     }
 
     //? if >=1.21.4 {
@@ -96,7 +125,7 @@ public class TooltipListWidget extends ObjectSelectionList<TooltipListWidget.Ent
 
         public Entry(TooltipEntry tooltipEntry) {
             this.tooltipEntry = tooltipEntry;
-            this.rowActions = new RowActionsWidget(TooltipListWidget.this.screen::refreshList, tooltipEntry);
+            this.rowActions = new RowActionsWidget(TooltipListWidget.this.screen, tooltipEntry);
             this.reorderActions = new ReorderActionsWidget(TooltipListWidget.this.screen::refreshList, tooltipEntry);
             this.scrollingText = new ScrollingTextRenderer();
         }
@@ -130,7 +159,7 @@ public class TooltipListWidget extends ObjectSelectionList<TooltipListWidget.Ent
             rowActions.render(context, x, y, entryWidth, mouseX, mouseY, tickDelta);
 
             int textStartX = x;
-            if (CustomTooltipsConfigRegistry.CONFIG.get().sort_mode == SortMode.MANUAL_ORDER && !TooltipListScreen.showsApiEntries() && !this.tooltipEntry.apiEntry) {
+            if (CustomTooltipsConfigRegistry.CONFIG.get().sort_mode == SortMode.MANUAL_ORDER && !TooltipListWidget.this.screen.showsModEntries() && !this.tooltipEntry.apiEntry) {
                 reorderActions.render(context, x, y, mouseX, mouseY, tickDelta);
                 textStartX += 48; // 2 buttons * 24px
             }

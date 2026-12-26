@@ -1,15 +1,16 @@
 package com.stalemated.customtooltips.gui.screen;
 
 import com.stalemated.customtooltips.config.CustomTooltipsConfigRegistry;
+import com.stalemated.customtooltips.core.TooltipRegistry;
+import com.stalemated.customtooltips.core.sorting.SortMode;
 import com.stalemated.customtooltips.gui.EditButtons;
 import com.stalemated.customtooltips.gui.GuiIcon;
 import com.stalemated.customtooltips.gui.TargetName;
 import com.stalemated.customtooltips.gui.TooltipClipboard;
 import com.stalemated.customtooltips.gui.TooltipListChanges;
 import com.stalemated.customtooltips.gui.TooltipListToasts;
-import java.util.ArrayList;
+import com.stalemated.customtooltips.gui.widget.TooltipListWidget;
 import java.util.List;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.Button;
@@ -22,74 +23,101 @@ final class TooltipListControls {
 
     private static final int BUTTON_SIZE = 20;
     private static final int SPACING = 4;
-    private static final int START_Y = 24;
-    private static final int ACTION_BAR_BUTTON_AMOUNT = 4;
+    private static final int HEADER_Y = 24;
+    private static final int MAX_HEADER_BUTTON_WIDTH = 96;
+    private static final int MAX_FOOTER_BUTTON_WIDTH = 130;
 
     private TooltipListControls() {
     }
 
     static EditBox createSearchBox(TooltipListScreen screen, Font font, String searchText) {
-        int screenWidth = screen.width;
-        int searchBarWidth = Math.min(3 * screenWidth / 4 - getButtonsWidth() - SPACING, screenWidth / 2);
-        int startX = screenWidth / 4;
+        int left = headerRight(screen.width) - TooltipListWidget.rowWidth(screen.width) + SPACING;
+        int right = headerButtonX(screen.width, modEntriesExist() ? 1 : 0) - SPACING;
+        Component hint = Component.translatable("customtooltips.tooltip_list_screen.search");
 
-        EditBox searchBox = new EditBox(font, startX, START_Y, searchBarWidth, BUTTON_SIZE, Component.translatable("customtooltips.tooltip_list_screen.search"));
-        searchBox.setValue(searchText);
-        searchBox.setResponder(screen::search);
+        EditBox searchBox = new EditBox(font, left, HEADER_Y, right - left, BUTTON_SIZE, hint);
         searchBox.setMaxLength(1024);
+        searchBox.setValue(searchText);
+        showHintWhileEmpty(searchBox, hint);
+        searchBox.setResponder(text -> {
+            showHintWhileEmpty(searchBox, hint);
+            screen.search(text);
+        });
         return searchBox;
     }
 
-    static List<Button> createActionButtons(TooltipListScreen screen) {
-        List<Button> buttons = new ArrayList<>();
+    private static void showHintWhileEmpty(EditBox searchBox, Component hint) {
+        searchBox.setSuggestion(searchBox.getValue().isEmpty() ? hint.getString() : null);
+    }
 
-        buttons.add(EditButtons.requireYacl(
-                iconButton(screen, 3, GuiIcon.OPTIONS.text(), Component.translatable("customtooltips.tooltip_list_screen.options"),
-                        button -> openScreen(OptionsScreen.create(screen))),
-                "customtooltips.tooltip_list_screen.options_yacl_missing"));
-
-        buttons.add(iconButton(screen, 2, getSortIcon(), getSortTooltip(), button -> {
+    static Button createSortButton(TooltipListScreen screen) {
+        Button sortButton = headerButton(screen, modEntriesExist() ? 1 : 0, button -> {
             TooltipListChanges.save(config -> config.sort_mode = config.sort_mode.next());
 
-            button.setMessage(getSortIcon());
-            button.setTooltip(Tooltip.create(getSortTooltip()));
+            labelSortButton(button);
             screen.refreshList();
-        }));
+        });
+        labelSortButton(sortButton);
+        return sortButton;
+    }
 
-        buttons.add(iconButton(screen, 1, getApiEntriesIcon(), getApiEntriesTooltip(), button -> {
-            TooltipListScreen.toggleApiEntries();
+    private static void labelSortButton(Button button) {
+        SortMode mode = CustomTooltipsConfigRegistry.CONFIG.get().sort_mode;
+        button.setMessage(Component.translatable("customtooltips.tooltip_list_screen.sort_button", Component.translatable(mode.translationKey())));
+        button.setTooltip(Tooltip.create(Component.translatable(mode.translationKey() + ".desc")));
+    }
 
-            button.setMessage(getApiEntriesIcon());
-            button.setTooltip(Tooltip.create(getApiEntriesTooltip()));
-            screen.refreshList();
-        }));
+    static Button createModEntriesButton(TooltipListScreen screen) {
+        Button modEntriesButton = headerButton(screen, 0, button -> screen.showModEntries(!screen.showsModEntries()));
+        modEntriesButton.visible = modEntriesExist();
+        labelModEntriesButton(modEntriesButton, screen.showsModEntries());
+        return modEntriesButton;
+    }
 
-        buttons.add(iconButton(screen, 4, GuiIcon.PASTE.text(), Component.translatable("customtooltips.tooltip_list_screen.paste_button"), button ->
-                TooltipClipboard.paste().ifPresent(pasted -> {
-                    if (!TooltipListChanges.save(config -> config.entries.add(pasted))) return;
-                    screen.refreshList();
+    static void labelModEntriesButton(Button button, boolean showsModEntries) {
+        String key = "customtooltips.tooltip_list_screen." + (showsModEntries ? "own_entries_button" : "mod_entries_button");
+        button.setMessage(Component.translatable(key, TooltipRegistry.apiEntries().size()));
+        button.setTooltip(Tooltip.create(Component.translatable(key + ".desc")));
+    }
 
-                    TooltipListToasts.showPastedToast(TargetName.of(pasted));
-                })));
-
-        return buttons;
+    private static boolean modEntriesExist() {
+        return !TooltipRegistry.apiEntries().isEmpty();
     }
 
     static List<Button> createFooterButtons(TooltipListScreen screen) {
-        List<Button> buttons = new ArrayList<>();
-        int btnWidth = 150;
-        int btnY = screen.height - 28;
+        int width = Math.min((screen.width - BUTTON_SIZE - 7 * SPACING) / 3, MAX_FOOTER_BUTTON_WIDTH);
+        int addX = (screen.width - 3 * width - BUTTON_SIZE - 3 * SPACING) / 2;
+        int pasteX = addX + width + SPACING;
+        int optionsX = pasteX + BUTTON_SIZE + SPACING;
+        int doneX = optionsX + width + SPACING;
+        int y = screen.height - 26;
 
-        buttons.add(EditButtons.requireYacl(Button.builder(Component.translatable("customtooltips.tooltip_list_screen.add_new_tooltip"),
-                        button -> openScreen(TooltipEditScreen.add(screen)))
-                .bounds(screen.width / 2 - 155, btnY, btnWidth, BUTTON_SIZE)
-                .build()));
+        return List.of(
+                EditButtons.requireYacl(Button.builder(Component.translatable("customtooltips.tooltip_list_screen.add_new_tooltip"), button -> {
+                    screen.expectNewEntry();
+                    openScreen(TooltipEditScreen.add(screen));
+                }).bounds(addX, y, width, BUTTON_SIZE).build()),
+                Button.builder(GuiIcon.PASTE.text(), button -> paste(screen))
+                        .bounds(pasteX, y, BUTTON_SIZE, BUTTON_SIZE)
+                        .tooltip(Tooltip.create(Component.translatable("customtooltips.tooltip_list_screen.paste_button")))
+                        .build(),
+                EditButtons.requireYacl(Button.builder(Component.translatable("customtooltips.tooltip_list_screen.options"),
+                                button -> openScreen(OptionsScreen.create(screen)))
+                        .bounds(optionsX, y, width, BUTTON_SIZE)
+                        .build(), "customtooltips.tooltip_list_screen.options_yacl_missing"),
+                Button.builder(Component.translatable("gui.done"), button -> screen.onClose())
+                        .bounds(doneX, y, width, BUTTON_SIZE)
+                        .build()
+        );
+    }
 
-        buttons.add(Button.builder(Component.translatable("gui.done"), button -> screen.onClose())
-                .bounds(screen.width / 2 + 5, btnY, btnWidth, BUTTON_SIZE)
-                .build());
+    private static void paste(TooltipListScreen screen) {
+        TooltipClipboard.paste().ifPresentOrElse(pasted -> {
+            if (!TooltipListChanges.save(config -> config.entries.add(pasted))) return;
 
-        return buttons;
+            screen.showNewEntry(pasted);
+            TooltipListToasts.showPastedToast(TargetName.of(pasted));
+        }, TooltipListToasts::showNothingToPasteToast);
     }
 
     private static void openScreen(Screen screen) {
@@ -100,47 +128,22 @@ final class TooltipListControls {
         //?}
     }
 
-    private static Button iconButton(TooltipListScreen screen, int slot, Component icon, Component tooltip, Button.OnPress onPress) {
-        return Button.builder(icon, onPress)
-                .bounds(getButtonStartX(slot, screen.width), START_Y, BUTTON_SIZE, BUTTON_SIZE)
-                .tooltip(Tooltip.create(tooltip))
+    private static Button headerButton(TooltipListScreen screen, int slot, Button.OnPress onPress) {
+        return Button.builder(Component.empty(), onPress)
+                .bounds(headerButtonX(screen.width, slot), HEADER_Y, headerButtonWidth(screen.width), BUTTON_SIZE)
                 .build();
     }
 
-    private static int getButtonStartX(int slot, int screenWidth) {
-        return screenWidth - (SPACING * slot) - (BUTTON_SIZE * slot);
+    private static int headerButtonX(int screenWidth, int slot) {
+        int width = headerButtonWidth(screenWidth);
+        return headerRight(screenWidth) - width - slot * (width + SPACING);
     }
 
-    private static int getButtonsWidth() {
-        return ACTION_BAR_BUTTON_AMOUNT * BUTTON_SIZE + ACTION_BAR_BUTTON_AMOUNT * SPACING;
+    private static int headerButtonWidth(int screenWidth) {
+        return Math.min(TooltipListWidget.rowWidth(screenWidth) / 4, MAX_HEADER_BUTTON_WIDTH);
     }
 
-    private static Component getSortIcon() {
-        return switch (CustomTooltipsConfigRegistry.CONFIG.get().sort_mode) {
-            case MANUAL_ORDER -> GuiIcon.CLOCK.text().withStyle(ChatFormatting.GOLD);
-            case NAME_AND_TAG -> Component.literal("AZ").withStyle(ChatFormatting.GOLD);
-            case DISABLED_FIRST -> GuiIcon.DISABLED.text().withStyle(ChatFormatting.RED);
-        };
-    }
-
-    private static Component getSortTooltip() {
-        Component modeText = switch (CustomTooltipsConfigRegistry.CONFIG.get().sort_mode) {
-            case MANUAL_ORDER -> Component.translatable("customtooltips.tooltip_list_screen.sort_manual");
-            case NAME_AND_TAG -> Component.translatable("customtooltips.tooltip_list_screen.sort_name");
-            case DISABLED_FIRST -> Component.translatable("customtooltips.tooltip_list_screen.sort_disabled");
-        };
-        return Component.translatable("customtooltips.tooltip_list_screen.sort_order").append("\n").append(modeText.copy().withStyle(ChatFormatting.GRAY));
-    }
-
-    private static Component getApiEntriesIcon() {
-        return GuiIcon.CODE.text().withStyle(TooltipListScreen.showsApiEntries() ? ChatFormatting.GREEN : ChatFormatting.GRAY);
-    }
-
-    private static Component getApiEntriesTooltip() {
-        return Component.translatable("customtooltips.tooltip_list_screen.toggle_api_entries")
-                .append("\n")
-                .append(Component.translatable(TooltipListScreen.showsApiEntries() ? "customtooltips.tooltip_list_screen.showing_api_entries" : "customtooltips.tooltip_list_screen.showing_normal")
-                        .withStyle(ChatFormatting.GRAY)
-                );
+    private static int headerRight(int screenWidth) {
+        return (screenWidth + TooltipListWidget.rowWidth(screenWidth)) / 2 - 2;
     }
 }

@@ -23,10 +23,10 @@ public final class TooltipListToasts {
     private TooltipListToasts() {
     }
 
-    public static void showKeybindMissingToast() {
+    public static void showNothingToPasteToast() {
         addHint(
-                Component.translatable("customtooltips.toast.keybind_missing.title"),
-                Component.translatable("customtooltips.toast.keybind_missing.desc")
+                Component.translatable("customtooltips.toast.nothing_to_paste.title"),
+                Component.translatable("customtooltips.toast.nothing_to_paste.desc")
         );
     }
 

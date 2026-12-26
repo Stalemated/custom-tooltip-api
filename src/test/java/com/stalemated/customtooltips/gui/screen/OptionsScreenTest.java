@@ -21,11 +21,13 @@ import java.util.Set;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class OptionsScreenTest {
     @Test
     void theOptionsScreenBuilds() throws Exception {
-        SLibTesting.assertScreenBuilds(optionsScreen(), englishLang());
+        SLibTesting.assertScreenBuilds(optionsScreen(true), englishLang());
     }
 
     @Test
@@ -52,13 +54,30 @@ class OptionsScreenTest {
         assertEquals(List.of(), unnamed);
     }
 
+    @Test
+    void theKeybindTipShowsOnlyWhileTheKeyIsNotSet() {
+        assertTrue(groupNames(optionsScreen(true)).contains("customtooltips.options_screen.group.keybind"));
+        assertFalse(groupNames(optionsScreen(false)).contains("customtooltips.options_screen.group.keybind"));
+    }
+
+    private static List<String> groupNames(YaclScreenBuilder screen) {
+        return screen.buildLib().categories().stream()
+                .flatMap(category -> category.groups().stream())
+                .map(group -> group.name().getString())
+                .toList();
+    }
+
     private static Stream<Component> optionNames(OptionGroup group) {
         if (group instanceof ListOption<?>) return Stream.of(group.name());
         return group.options().stream().map(option -> option.name());
     }
 
     private static YaclScreenBuilder optionsScreen() {
-        return OptionsScreen.builder(null, new InMemoryConfigManager<>(new TooltipConfig(), TooltipConfig::new, null));
+        return optionsScreen(false);
+    }
+
+    private static YaclScreenBuilder optionsScreen(boolean suggestsKeybind) {
+        return OptionsScreen.builder(null, new InMemoryConfigManager<>(new TooltipConfig(), TooltipConfig::new, null), suggestsKeybind);
     }
 
     private static Set<String> englishKeys() throws Exception {
