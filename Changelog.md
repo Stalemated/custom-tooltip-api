@@ -2,32 +2,50 @@
 
 ## 6.1.0
 
-**CTA can now draw item models, separators, shadows and frames in your tooltips, and everything it draws also shows in EMI, JEI and REI. It needs S-Lib 4.2.0 or later.**
+**CTA now needs S-Lib 4.2.0 or later. If you use Smart Tooltip Scroll, update it to 3.1.0: older versions can't wrap or scroll long names next to the item model.**
 
 ### Additions
 
-#### New Options screen, opened from the tooltip list. All of these start turned off:
-- Item model: a rotating model of the item in a box next to its name, for equipment, for every item, or for the items and tags you choose. Each entry can also show or hide it
-- Title separator: a line under the item's name, in the color of the tooltip's border
+#### Global Options, all on by default, also when you update:
+- Item Model: shows a rotating model of the item next to its name, for equipment, every item, or the ones you choose. Entries can also show or hide it
+- Worn Armor: the model shows armor as worn instead of its icon, including armor from other mods
+- Title Separator: a line under the item's name
 - Shadow
-- Rarity border: the border takes the color of the item's rarity, unless an entry sets its own
+- Rarity Border: colors the border by rarity, unless an entry sets its own
 
-#### Also new:
-- Frames: decorate the corners of a tooltip and the center of its top and bottom edges with your own images. Drop them into `config/custom_tooltip_api/frames/` and pick one in the edit screen. The README on GitHub explains how to make them
-- Entries can target items by rarity, for example `rarity:epic` or `!rarity:common`
-- Compatibility with EMI (1.1.19 or newer), JEI (15.8.0.17 or newer on 1.20.1) and REI
-- Tierify tooltips can have the item model, the separator and the shadow, and items with a tier keep Tierify's frame and colors in EMI, JEI and REI
+#### For entries:
+- Frames: your own images on the corners, top and bottom of the tooltip. They go in `config/custom_tooltip_api/frames/`, and the README on GitHub explains how to make them
+- Rarity targets, like `rarity:epic` or `!rarity:common`
+
+#### Compatibility:
+- EMI (1.1.19 or newer), JEI (15.8.0.17 or newer on 1.20.1) and REI. In EMI, also fluids and EMIffect's status effects
+- Tierify: items with a tier keep its frame and colors
+- Applied Energistics 2 terminals and ME Chests
+- Mods with their own item screens, like Modern Industrialization, Chipped, Patchouli, and the radial menus of Traveler's Tool Belt and Traveler's Backpack
+- Legendary Tooltips, Tooltip Overhaul, Obscure Tooltips and Simply Tooltips keep their own look
 
 ### Changes
 
-- "Align Icons" and "Double Click to select text" are now in the Options screen
-- Legendary Tooltips, Tooltip Overhaul, Obscure Tooltips and Simply Tooltips keep their own look: CTA doesn't add its new decorations on top of what they draw
-- If you use Smart Tooltip Scroll, update it to 3.1.0. Older versions can't wrap or scroll long names when the item model or the separator is on
+- Entries are moved by dragging them, typing their position, or with Shift + Up or Down. The arrow buttons were removed
+- Each row shows the position, text and changes of its entry, with a red warning if the target is invalid
+- Searching an item id, like `minecraft:diamond_sword`, lists every entry that applies to it
+- Copy, duplicate and delete only show on the hovered row
+- The list keeps its place after editing, and highlights new entries. Duplicates go under the original
+- "From Mods" replaces the code icon and lists the entries of other mods
+- "Align Icons", "Double Click to select text" and the keybind reminder were moved to Global Options. "Align Icons" is on by default in new configs
+- The tabs of the edit screen are now "Target & Text" and "Look"
+- New entries start without text instead of "Default Text"
+
+### Fixes
+
+- The list showing up empty when searching while scrolled down
+- Long searches being cut to 32 characters after editing an entry
 
 ### API
 
-- `frame`, `itemModel`, `dynamicFrame` and `dynamicBorderColors` in the tooltip builder. The dynamic ones pick the frame or the border for each item while its tooltip is drawn
-- `TooltipHeader` lets mods that wrap, center or scroll the item's name do it without losing the item model and the separator
+- `frame`, `itemModel`, `dynamicFrame` and `dynamicBorderColors` in `TooltipBuilder`
+- `TooltipHeader`, for mods that wrap, center or scroll the item's name
+- `getIdentifier()` and `legacyApiIdentifier()` in `TooltipEntry` have the same name in every version. They were `getResourceLocation()` and `legacyApiResourceLocation()` on Forge 1.20.1 and on 1.21.1
 
 ## 6.0.0
 

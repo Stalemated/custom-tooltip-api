@@ -22,13 +22,17 @@ You don't need to write any code, everything can be set up in game or in the con
 Open it from Mod Menu (Fabric), from the mods list (Forge and NeoForge), or with the **Open Config** key, which has to be bound in the controls first.
 
 - Hold `Ctrl` while editing to see a live preview of your tooltip
-- The **Options** button has the settings that apply to every tooltip: item model, separator, shadow, rarity border, and icon alignment. They're all off by default
-- Entries can be reordered, sorted, duplicated, disabled, and copied to your clipboard to share them
+- **Global Options** has the settings that apply to every tooltip: item model, separator, shadow, rarity border, and icon alignment. They're all on by default
+- Entries can be moved, sorted, duplicated, disabled, and copied to your clipboard to share them. To move one, drag it by the dots on its left, or type its new position and press Enter
+- Type the full id of an item in the search box (`minecraft:diamond_sword`) to see every tooltip that applies to it, in order
+- If other mods add tooltips, **From Mods** shows them. You can disable them, or duplicate one to make your own version
 - If several entries match the same item, all of their text shows up. For the background, border, frame, and item model, the entry further down the list wins
 
 ## Compatibility
 
 - **EMI** (1.1.19+), **JEI** (15.8.0.17+ on 1.20.1), and **REI:** Items have the same tooltip there as in your inventory. In EMI, fluids and status effects ([EMIffect](https://modrinth.com/mod/emiffect)) also get the look of the entries that apply to every item.
+- **Applied Energistics 2:** Items in terminals and ME Chests have the same tooltip as in your inventory.
+- **Mods with their own item screens**, like Modern Industrialization, Chipped, and Patchouli: Their item tooltips get your look too.
 - **Tierify** (Fabric 1.20.1): Backgrounds, borders, the item model, the separator, and the shadow also work in its tooltips. Each tier keeps its own frame and colors, even in recipe viewers.
 - **Legendary Tooltips**, **Tooltip Overhaul**, **Obscure Tooltips**, and **Simply Tooltips:** These mods have their own look, so CTA doesn't add its item model, separator, frames, shadow, or rarity border to the tooltips they draw. If you turn them off in their config, CTA adds them again.
 
@@ -46,7 +50,7 @@ If you add or change an image or a font, press F3+T to load it without restartin
 
 ## For Mod Developers
 
-You can add tooltips and placeholders from code, with text and looks that change with each item (energy, mana, tiers...). Players see your tooltips in their list, where they can disable them or override how they look. The [README on GitHub](https://github.com/Stalemated/custom-tooltip-api/blob/HEAD/README.md) has code examples.
+You can add tooltips and placeholders from code, with text and looks that change with each item (energy, mana, tiers...). Players see your tooltips under **From Mods** in their list, where they can disable them or override how they look. The [README on GitHub](https://github.com/Stalemated/custom-tooltip-api/blob/HEAD/README.md) has code examples.
 
 ## Dependencies
 
