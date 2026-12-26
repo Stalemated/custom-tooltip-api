@@ -48,7 +48,7 @@ public class TooltipListWidget extends ContainerObjectSelectionList<TooltipRow> 
 
     public void updateEntries(String searchText) {
         TooltipRow focusedRow = this.getFocused();
-        int focusedWidget = focusedRow == null ? -1 : focusedRow.children().indexOf(focusedRow.getFocused());
+        int focusedWidget = focusedRow == null ? -1 : focusedRow.focusedWidgetIndex();
         releaseFocus();
 
         this.clearEntries();
@@ -91,7 +91,7 @@ public class TooltipListWidget extends ContainerObjectSelectionList<TooltipRow> 
 
     @Override
     public void setFocused(GuiEventListener listener) {
-        super.setFocused(this.children().contains(listener) ? listener : null);
+        super.setFocused(listener instanceof TooltipRow row && this.children().contains(row) ? row : null);
     }
 
     public double scrollPosition() {

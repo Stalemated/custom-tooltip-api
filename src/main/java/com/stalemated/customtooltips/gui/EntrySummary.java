@@ -5,6 +5,7 @@ import com.stalemated.customtooltips.api.enums.ItemModelDisplay;
 import com.stalemated.customtooltips.core.TooltipLook;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -32,7 +33,7 @@ public final class EntrySummary {
         if (entry.dynamicTextProvider != null) return translated("customtooltips.tooltip_list_widget.dynamic_text");
 
         List<String> lines = entry.getTextComponents(ItemStack.EMPTY).stream()
-                .map(line -> ChatFormatting.stripFormatting(line.getString()))
+                .map(line -> Objects.requireNonNull(ChatFormatting.stripFormatting(line.getString())))
                 .filter(line -> !line.isBlank())
                 .toList();
         return lines.isEmpty() ? translated("customtooltips.tooltip_list_widget.no_text") : String.join(" / ", lines);

@@ -135,6 +135,10 @@ public final class TooltipRow extends ContainerObjectSelectionList.Entry<Tooltip
         }
     }
 
+    int focusedWidgetIndex() {
+        return this.getFocused() instanceof AbstractWidget widget ? this.widgets.indexOf(widget) : -1;
+    }
+
     private boolean isReachedWithKeyboard() {
         return this.isFocused() && Minecraft.getInstance().getLastInputType().isKeyboard();
     }
