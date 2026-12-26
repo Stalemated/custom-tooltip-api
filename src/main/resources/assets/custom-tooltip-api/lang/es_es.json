@@ -27,8 +27,10 @@
   "customtooltips.tooltip_list_screen.yacl_missing": "Instala YACL (Yet Another Config Lib) para editar tooltips",
   "customtooltips.tooltip_list_screen.options_yacl_missing": "Instala YACL (Yet Another Config Lib) para cambiar las opciones aquí, o edita config/custom_tooltip_api/config.json5",
 
-  "customtooltips.tooltip_edit_screen.title": "Editar Tooltip [Mantén CTRL para vista previa]",
-  "customtooltips.tooltip_edit_screen.title_background": "Opciones del Fondo del Tooltip",
+  "customtooltips.tooltip_edit_screen.title": "Editar Tooltip",
+  "customtooltips.tooltip_edit_screen.text_tab": "Objetivo y Texto",
+  "customtooltips.tooltip_edit_screen.look_tab": "Aspecto",
+  "customtooltips.tooltip_edit_screen.preview_hint": "Mantén Ctrl para ver este tooltip",
 
   "customtooltips.options_screen.title": "Opciones Globales",
   "customtooltips.options_screen.group.tooltip": "Tooltip",

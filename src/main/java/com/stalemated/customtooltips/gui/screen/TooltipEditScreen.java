@@ -28,17 +28,11 @@ import net.minecraft.world.item.ItemStack;
 public class TooltipEditScreen {
 
     public static Screen edit(Screen parent, TooltipEntry entry) {
-        return create(parent, CustomTooltipsConfigRegistry.CONFIG.editListElement(config -> config.entries, entry, TooltipEditScreen::defaultEntry));
+        return create(parent, CustomTooltipsConfigRegistry.CONFIG.editListElement(config -> config.entries, entry, TooltipEntry::new));
     }
 
     public static Screen add(Screen parent) {
-        return create(parent, CustomTooltipsConfigRegistry.CONFIG.addListElement(config -> config.entries, TooltipEditScreen::defaultEntry));
-    }
-
-    private static TooltipEntry defaultEntry() {
-        TooltipEntry entry = new TooltipEntry();
-        entry.text = new ArrayList<>(List.of("Default Text"));
-        return entry;
+        return create(parent, CustomTooltipsConfigRegistry.CONFIG.addListElement(config -> config.entries, TooltipEntry::new));
     }
 
     private static Screen create(Screen parent, ConfigManager<TooltipEntry> entryManager) {
@@ -62,12 +56,14 @@ public class TooltipEditScreen {
         TooltipEntry preview = entryManager.cloneConfig(entryManager.get());
         TextColor white = TextColor.fromLegacyFormat(ChatFormatting.WHITE);
         Color vanillaBackground = new Color(VanillaTooltipColors.BACKGROUND, true);
+        Component previewHint = Component.translatable("customtooltips.tooltip_edit_screen.preview_hint").withStyle(ChatFormatting.GRAY);
 
         return YaclScreenBuilder.create(parent, Component.translatable("customtooltips.tooltip_edit_screen.title"), CustomTooltips.MOD_ID)
                 .livePreview(entryManager, preview, TooltipEntry::invalidateCaches)
                 .onRender((context, mouseX, mouseY, partialTick) -> renderPreview(preview, context, mouseX, mouseY))
                 .category(entryManager, "tooltip", cat ->
-                        cat.name(Component.translatable("customtooltips.tooltip_edit_screen.title"))
+                        cat.name(Component.translatable("customtooltips.tooltip_edit_screen.text_tab"))
+                        .label(previewHint)
                         .group("target", grp -> grp.include("target"))
                         .listOption("text")
                         .group("style_colors", grp ->
@@ -78,7 +74,7 @@ public class TooltipEditScreen {
                                         "style", "STATIC_GRADIENT", "SLIDE_GRADIENT", "BREATHING_GRADIENT")
                         )
                         .group("position_animation", grp ->
-                                grp.include("position", "lineOffset", "tickrate", "animationOffset", "reverseAnimation")
+                                grp.include("position", "lineOffset", "emptyLineBefore", "hideVanillaLines", "tickrate", "animationOffset", "reverseAnimation")
                         )
                         .group("formatting", grp ->
                                 grp.collapsed(true)
@@ -86,12 +82,12 @@ public class TooltipEditScreen {
                                 .include("bold", "italic", "underlined", "strikethrough", "obfuscated")
                         )
                         .group("conditions", grp ->
-                                grp.include("requireKeybind", "emptyLineBefore", "hideVanillaLines",
-                                            "showOnlyIfDamaged", "showOnlyIfEnchanted", "showOnlyIfUnbreakable")
+                                grp.include("requireKeybind", "showOnlyIfDamaged", "showOnlyIfEnchanted", "showOnlyIfUnbreakable")
                         )
                 )
                 .category(entryManager, "background", cat ->
-                        cat.name(Component.translatable("customtooltips.tooltip_edit_screen.title_background"))
+                        cat.name(Component.translatable("customtooltips.tooltip_edit_screen.look_tab"))
+                        .label(previewHint)
                         .group("background", grp ->
                                 grp.include("backgroundType", "backgroundOpacity")
                                 .listElement("backgroundColors", 0, "backgroundTopColor", vanillaBackground)
